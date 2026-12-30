@@ -144,7 +144,7 @@ strlcat(char *dst, const char *src, size_t dstsize)
 {
     size_t srclen; /* src string length not including NUL */
     size_t dstlen; /* dst string length not including NUL */
-    size_t catlen; /* amount from src we can copy */
+    size_t catlen; /* amount from src we can copy not including NUL */
 
     /*
      * firewall
@@ -176,9 +176,9 @@ strlcat(char *dst, const char *src, size_t dstsize)
     }
 
     /*
-     * determine the amount data we can copy
+     * determine the length of data we can copy not including NUL
      */
-    catlen = dstsize - dstlen;
+    catlen = dstsize - dstlen - 1;
 
     /*
      * perform the concatenation

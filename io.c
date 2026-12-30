@@ -88,7 +88,6 @@ endmsg(void)
                     msgbuf[0] = '\0';
                     mpos = 0;
                     newpos = 0;
-                    msgbuf[0] = '\0';
                     return ESCAPE;
                 }
             }

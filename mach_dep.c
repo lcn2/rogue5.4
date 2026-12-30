@@ -20,12 +20,6 @@
  *                      people will be playing; otherwise the score file
  *                      gets hogged by just a few people.
  *      NUMSCORES       Number of scores in the score file (default 10).
- *      MAXLOAD         What (if any) the maximum load average should be
- *                      when people are playing.  Since it is divided
- *                      by 10, to specify a load limit of 4.0, MAXLOAD
- *                      should be "40".  If defined, then
- *      CHECKTIME       How often/if it should check during the game
- *                      for high load average.
  */
 
 #include <signal.h>
@@ -49,22 +43,6 @@
 
 #define NOOP(x) (x += 0)
 
-#ifdef CHECKTIME
-static int num_checks = 0; /* times we've gone over in checkout() */
-
-#  define MAX_MSGS 3
-// clang-format off
-char *msgs[MAX_MSGS + PAD] = { /* +1 for paranoia */
-    "The load is too high to be playing.  Please leave in %0.1f minutes",
-    "Please save your game.  You have %0.1f minutes",
-    "Last warning.  You have %0.1f minutes to leave",
-    "You took too longer than %0.1f minutes", /* not printed */
-    NULL /* paranoia */
-};
-// clang-format on
-
-#endif /* CHECKTIME */
-
 static int lock_fd = -1;    /* rogue lock file descriptor, <0 ==> rogue lock file not open */
 static bool locked = false; /* true ==> locked, false ==> not locked */
 
@@ -76,19 +54,6 @@ static bool locked = false; /* true ==> locked, false ==> not locked */
 void
 init_check(void)
 {
-#if defined(MAXLOAD)
-    if (too_much()) {
-        printf("Sorry, %s, but the system is too loaded now.\n", whoami);
-        printf("Try again later.  Meanwhile, why not enjoy a%s %s?\n", vowelstr(fruit), fruit);
-        fflush(stdout);
-        if (author()) {
-            printf("However, since you're a good guy, it's up to you\n");
-            fflush(stdout);
-        } else {
-            exit(30); /*coo*/
-        }
-    }
-#endif
 }
 
 /*
@@ -250,11 +215,6 @@ setup(void)
     md_onsignal_autosave(); /* most signals that can be caught will save the rogue game */
 #endif
 
-#ifdef CHECKTIME
-    md_start_checkout_timer(CHECKTIME * 60);
-    num_checks = 0;
-#endif
-
     raw();    /* Raw mode */
     noecho(); /* Echo off */
     keypad(stdscr, 1);
@@ -284,113 +244,6 @@ playltchars(void)
         md_setdsuspchar(md_suspchar());
     }
 }
-
-/*
- * start_score:
- *      Start the scoring sequence
- */
-
-void
-start_score(void)
-{
-#ifdef CHECKTIME
-    md_stop_checkout_timer();
-#endif
-}
-
-#if defined(MAXLOAD)
-/*
- * too_much:
- *      See if the system is being used too much for this game
- */
-int
-too_much(void)
-{
-#  ifdef MAXLOAD
-    double avec[3];
-#  else
-    int cnt;
-#  endif
-
-#  ifdef MAXLOAD
-    md_loadav(avec);
-    if (avec[1] > (MAXLOAD / 10.0)) {
-        return true;
-    }
-#  endif
-    return false;
-}
-
-/*
- * author:
- *      See if a user is an author of the program
- */
-int
-author(void)
-{
-#  ifdef MASTER
-    if (wizard) {
-        return true;
-    }
-#  endif
-    switch (md_getuid()) {
-    case -1:
-        return true;
-    default:
-        return false;
-    }
-}
-#endif
-
-#ifdef CHECKTIME
-/*
- * checkout:
- *      Check each CHECKTIME seconds to see if the load is too high
- */
-
-void
-checkout(int sig)
-{
-    int checktime;
-
-    if (too_much()) {
-        if (author()) {
-            num_checks = 1;
-            chmsg("The load is rather high, O exalted one");
-        } else if (num_checks++ >= MAX_MSGS) {
-            fatal("Sorry.  You took too long.  You are dead\n");
-        }
-        checktime = (CHECKTIME * 60) / num_checks;
-        chmsg(msgs[num_checks - 1], ((double)checktime / 60.0));
-    } else {
-        if (num_checks) {
-            num_checks = 0;
-            chmsg("The load has dropped back down.  You have a reprieve");
-        }
-        checktime = (CHECKTIME * 60);
-    }
-
-    md_start_checkout_timer(checktime);
-}
-
-/*
- * chmsg:
- *      checkout()'s version of msg.  If we are in the middle of a
- *      shell, do a printf instead of a msg to avoid the refresh.
- */
-/* VARARGS1 */
-
-chmsg(char *fmt, int arg)
-{
-    if (!in_shell) {
-        msg(fmt, arg);
-    } else {
-        printf(fmt, arg);
-        putchar('\n');
-        fflush(stdout);
-    }
-}
-#endif
 
 /*
  * lock_sc:
