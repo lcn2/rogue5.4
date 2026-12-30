@@ -261,7 +261,7 @@ get_str(void *vopt, WINDOW *win)
     char *sp;
     int oy, ox;
     int c;
-    static char buf[MAXSTR + 1]; /* +1 for paranoia */
+    static char buf[MAXSTR + PAD]; /* +1 for paranoia */
 
     getyx(win, oy, ox);
     wrefresh(win);

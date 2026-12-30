@@ -33,7 +33,7 @@ typedef struct {
 
 char *s_vowelstr(char *str);
 
-static char prbuf[MAXLINE + 1]; /* buffer for sprintfs */
+static char printbuf[MAXLINE + PAD]; /* buffer for sprintfs */
 
 // clang-format off
 static MONST    monsters[] = {
@@ -159,14 +159,14 @@ s_killname(int monst, int doart)
             article = false;
         }
     }
-    memset(prbuf, 0, sizeof(prbuf));
+    memset(printbuf, 0, sizeof(printbuf));
     if (doart && article) {
-        snprintf(prbuf, sizeof(prbuf), "a%s ", s_vowelstr(sp));
+        snprintf(printbuf, sizeof(printbuf), "a%s ", s_vowelstr(sp));
     } else {
-        prbuf[0] = '\0';
+        printbuf[0] = '\0';
     }
-    strcat(prbuf, sp);
-    return prbuf;
+    strcat(printbuf, sp);
+    return printbuf;
 }
 
 /*

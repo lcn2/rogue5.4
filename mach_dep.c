@@ -54,7 +54,7 @@ static int num_checks = 0; /* times we've gone over in checkout() */
 
 #  define MAX_MSGS 3
 // clang-format off
-char *msgs[MAX_MSGS + 1] = { /* +1 for paranoia */
+char *msgs[MAX_MSGS + PAD] = { /* +1 for paranoia */
     "The load is too high to be playing.  Please leave in %0.1f minutes",
     "Please save your game.  You have %0.1f minutes",
     "Last warning.  You have %0.1f minutes to leave",
@@ -150,7 +150,7 @@ open_score(void)
      * initialize the score file if the score file is not open
      */
     if (scoreboard == NULL) {
-        SCORE top_scores[NUMSCORES + 1]; /* scores from the score file, +1 for paranoia */
+        SCORE top_scores[NUMSCORES + PAD]; /* scores from the score file, +1 for paranoia */
 #if defined(SIGHUP)
         void (*sig_hup)(int);
 #endif

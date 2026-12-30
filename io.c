@@ -117,7 +117,7 @@ endmsg(void)
 void
 doadd(const char *fmt, va_list args)
 {
-    static char buf[MAXSTR + 1]; /* +1 for paranoia */
+    static char buf[MAXSTR + PAD]; /* +1 for paranoia */
 
     /*
      * Do the printf into buf

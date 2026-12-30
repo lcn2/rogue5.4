@@ -263,7 +263,7 @@ pack_char(void)
 int
 inventory(const THING *list, int type)
 {
-    static char inv_temp[MAXSTR + 1]; /* +1 for paranoia */
+    static char inv_temp[MAXSTR + PAD]; /* +1 for paranoia */
 
     n_objs = 0;
     for (; list != NULL; list = next(list)) {

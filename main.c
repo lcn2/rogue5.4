@@ -61,7 +61,7 @@ static char *usage = "usage: %s [\"\"] [-S] [-r] [-s [ score_file ] | -d | -V | 
                      "\n"
                      "rogue version: %s %s (chongo was here)";
 
-char whoami[MAX_USERNAME + 1] = {'\0'}; /* Name of player, +1 for paranoia */
+char whoami[MAX_USERNAME + PAD] = {'\0'}; /* Name of player, +1 for paranoia */
 
 /*
  * main:
@@ -247,7 +247,9 @@ main(int argc, char **argv)
                     exit(4); /*ooo*/
                 }
                 strncpy(score_path, optarg, len + 1);
+#if PAD > 0
                 score_path[len] = '\0'; /* paranoia */
+#endif
             }
 
             /*

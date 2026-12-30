@@ -432,7 +432,7 @@ fire_bolt(const coord *start, coord *dir, const char *name)
 const char *
 charge_str(const THING *obj)
 {
-    static char buf[STICK_BUF + 1]; /* +1 for paranoia */
+    static char buf[STICK_BUF + PAD]; /* +1 for paranoia */
 
     memset(buf, 0, sizeof(buf)); /* paranoia */
     if (!(obj->o_flags & ISKNOW)) {

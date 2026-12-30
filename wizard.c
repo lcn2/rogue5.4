@@ -394,7 +394,7 @@ passwd(void)
 {
     char *sp;
     int c;
-    static char buf[MAXSTR + 1]; /* +1 for paranoia */
+    static char buf[MAXSTR + PAD]; /* +1 for paranoia */
 
     memset(buf, 0, sizeof(buf)); /* paranoia */
     msg("wizard's Password: ");

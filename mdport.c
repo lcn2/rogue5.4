@@ -541,7 +541,7 @@ md_getusername(void)
 char *
 md_gethomedir(void)
 {
-    static char homedir[PATH_MAX + 1]; /* home directory path, +1 for paranoia */
+    static char homedir[PATH_MAX + PAD]; /* home directory path, +1 for paranoia */
     char *h = NULL;
     size_t len;
     char slash = '/';
@@ -708,7 +708,7 @@ directory_exists(char *dirname)
 char *
 md_getrealname(uid_t uid)
 {
-    static char uidstr[MAX_USERNAME + 1]; /* +1 for paranoia */
+    static char uidstr[MAX_USERNAME + PAD]; /* +1 for paranoia */
     struct passwd *pw;
 
     /*
