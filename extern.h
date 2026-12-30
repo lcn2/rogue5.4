@@ -37,13 +37,13 @@
  *
  * By default, paranoia padding is just 1.
  */
-#if defined(NDEBUG)
-#  define PAD		(0)
-#elif defined(KILOPAD)
-#  define PAD		(1024)
-#else
-#  define PAD		(1)
-#endif
+#  if defined(NDEBUG)
+#    define PAD (0)
+#  elif defined(KILOPAD)
+#    define PAD (1024)
+#  else
+#    define PAD (1)
+#  endif
 
 #  if defined(NON_BSD_RN_GENERATOR)
 /*
@@ -87,7 +87,7 @@ extern char home[MAXSTR + PAD];       /* home path plus trailing /, +1 for paran
 extern char lock_path[MAXSTR + PAD];  /* rogue lock file path, +1 for paranoia */
 extern char file_name[MAXSTR + PAD];  /* rogue save file path, +1 for paranoia */
 extern char score_path[MAXSTR + PAD]; /* rogue score file path, +1 for paranoia */
-extern int signal_quit;             /* True if terminating signal will quit the game, False will save game state */
+extern int signal_quit;               /* True if terminating signal will quit the game, False will save game state */
 
 /*
  * Function types
