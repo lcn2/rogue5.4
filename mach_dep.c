@@ -115,7 +115,7 @@ open_score(void)
      * initialize the score file if the score file is not open
      */
     if (scoreboard == NULL) {
-        SCORE top_scores[NUMSCORES + 1]; /* scores from the score file, +1 for paranoia */
+        SCORE top_scores[NUMSCORES + PAD]; /* scores from the score file, +1 for paranoia */
 #if defined(SIGHUP)
         void (*sig_hup)(int);
 #endif

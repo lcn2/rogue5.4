@@ -197,7 +197,7 @@ ring_eat(int hand)
 const char *
 ring_num(const THING *obj)
 {
-    static char buf[RING_BUF + 1]; /* +1 for paranoia */
+    static char buf[RING_BUF + PAD]; /* +1 for paranoia */
 
     if (!(obj->o_flags & ISKNOW)) {
         return "";

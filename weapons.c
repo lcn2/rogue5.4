@@ -206,7 +206,7 @@ hit_monster(int y, int x, const THING *obj)
 const char *
 num(int n1, int n2, int type)
 {
-    static char numbuf[NUMBUF_LEN + 1]; /* +1 for paranoia */
+    static char numbuf[NUMBUF_LEN + PAD]; /* +1 for paranoia */
 
     memset(numbuf, 0, sizeof(numbuf)); /* paranoia */
     snprintf(numbuf, NUMBUF_LEN, n1 < 0 ? "%d" : "+%d", n1);

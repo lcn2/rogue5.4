@@ -26,9 +26,9 @@
 #include "config.h"
 #include "score.h"
 
-char whoami[MAX_USERNAME + 1] = {'\0'}; /* Name of player, +1 for paranoia */
+char whoami[MAX_USERNAME + PAD] = {'\0'}; /* Name of player, +1 for paranoia */
 
-static SCORE top_scores[NUMSCORES + 1]; /* scores from the score file, +1 for paranoia */
+static SCORE top_scores[NUMSCORES + PAD]; /* scores from the score file, +1 for paranoia */
 
 static char *reason[] = {
     "killed",
@@ -171,7 +171,7 @@ do_comm(void)
     SCORE *scp;
     static int modified = false; /* true ==> top score table modified but not yet written to disk */
     int added = false;           /* true ==> new score was inserted into top score table */
-    char buf[SHORTSTR + 1];      /* command buffer, +1 for paranoia */
+    char buf[SHORTSTR + PAD];    /* command buffer, +1 for paranoia */
     char *ret = NULL;            /* fgets() return */
 
     /*
@@ -284,7 +284,7 @@ add_score(void)
 {
     uid_t id = 0;
     SCORE new;
-    char buf[BUFSIZ + 1]; /* +1 for paranoia */
+    char buf[BUFSIZ + PAD]; /* +1 for paranoia */
     int tmp = 0;
     int answer = false;
     int i;
@@ -609,7 +609,7 @@ del_score(void)
 {
     SCORE *scp;
     int num;
-    char buf[BUFSIZ + 1]; /* +1 for paranoia */
+    char buf[BUFSIZ + PAD]; /* +1 for paranoia */
 
     for (;;) {
         printf("Which score? ");

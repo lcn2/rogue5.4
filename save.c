@@ -176,7 +176,7 @@ auto_save(int sig)
 void
 save_file(FILE *savef)
 {
-    char buf[80 + 1]; /* +1 for paranoia */
+    char buf[80 + PAD]; /* +1 for paranoia */
 
     md_chmod(file_name, 0400);
     encwrite(version, strlen(version) + 1, savef);
@@ -552,10 +552,10 @@ encread(char *start, size_t size, FILE *inf)
 void
 rd_score(SCORE *top_score)
 {
-    char scoreline[MAXSCORELINE + 1]; /* +1 for paranoia */
-    SCORE score;                      /* scanned score */
-    bool failed = false;              /* true ==> score file scan failed */
-    int ret;                          /* scanf return value */
+    char scoreline[MAXSCORELINE + PAD]; /* +1 for paranoia */
+    SCORE score;                        /* scanned score */
+    bool failed = false;                /* true ==> score file scan failed */
+    int ret;                            /* scanf return value */
     int i;
 
     if (scoreboard == NULL) {
@@ -601,7 +601,7 @@ rd_score(SCORE *top_score)
 void
 wr_score(SCORE *top_score)
 {
-    char scoreline[MAXSCORELINE + 1]; /* +1 for paranoia */
+    char scoreline[MAXSCORELINE + PAD]; /* +1 for paranoia */
     int i;
 
     if (scoreboard == NULL) {

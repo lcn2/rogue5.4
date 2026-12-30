@@ -373,13 +373,13 @@ struct room {
  */
 #  define MAX_DMG_STR 14
 struct stats {
-    int s_str;                   /* Strength */
-    int s_exp;                   /* Experience */
-    int s_class;                 /* Base class */
-    int s_arm;                   /* Armor class */
-    int s_hpt;                   /* Hit points */
-    char s_dmg[MAX_DMG_STR + 1]; /* String describing damage done, +1 for paranoia */
-    int s_maxhp;                 /* Max hit points */
+    int s_str;                     /* Strength */
+    int s_exp;                     /* Experience */
+    int s_class;                   /* Base class */
+    int s_arm;                     /* Armor class */
+    int s_hpt;                     /* Hit points */
+    char s_dmg[MAX_DMG_STR + PAD]; /* String describing damage done, +1 for paranoia */
+    int s_maxhp;                   /* Max hit points */
 };
 
 /*
@@ -402,22 +402,22 @@ union thing {
         int _t_reserved;
     } _t;
     struct {
-        union thing *_l_next, *_l_prev;         /* Next pointer in link */
-        int _o_type;                            /* What kind of object it is */
-        coord _o_pos;                           /* Where it lives on the screen */
-        char *_o_text;                          /* What it says if you read it */
-        int _o_launch;                          /* What you need to launch it */
-        int _o_packch;                          /* What character it is in the pack */
-        char _o_damage[MAX_THING_DMG_STR + 1];  /* Damage if used like sword, +1 for paranoia */
-        char _o_hurldmg[MAX_THING_DMG_STR + 1]; /* Damage if thrown, +1 for paranoia */
-        int _o_count;                           /* count for plural objects */
-        int _o_which;                           /* Which object of a type it is */
-        int _o_hplus;                           /* Pluses to hit */
-        int _o_dplus;                           /* Pluses to damage */
-        int _o_arm;                             /* Armor protection */
-        int _o_flags;                           /* information about objects */
-        int _o_group;                           /* group number for this object */
-        char *_o_label;                         /* Label for object */
+        union thing *_l_next, *_l_prev;           /* Next pointer in link */
+        int _o_type;                              /* What kind of object it is */
+        coord _o_pos;                             /* Where it lives on the screen */
+        char *_o_text;                            /* What it says if you read it */
+        int _o_launch;                            /* What you need to launch it */
+        int _o_packch;                            /* What character it is in the pack */
+        char _o_damage[MAX_THING_DMG_STR + PAD];  /* Damage if used like sword, +1 for paranoia */
+        char _o_hurldmg[MAX_THING_DMG_STR + PAD]; /* Damage if thrown, +1 for paranoia */
+        int _o_count;                             /* count for plural objects */
+        int _o_which;                             /* Which object of a type it is */
+        int _o_hplus;                             /* Pluses to hit */
+        int _o_dplus;                             /* Pluses to damage */
+        int _o_arm;                               /* Armor protection */
+        int _o_flags;                             /* information about objects */
+        int _o_group;                             /* group number for this object */
+        char *_o_label;                           /* Label for object */
     } _o;
 };
 
@@ -495,7 +495,7 @@ typedef struct STONE STONE;
 extern int after, again, allscore, door_stop, fight_flush, firstmove,
     has_hit, inv_describe, jump, kamikaze, lower_msg, move_on, msg_esc;
 
-extern int pack_used[MAXPACK + 1]; /* +1 for paranoia */
+extern int pack_used[MAXPACK + PAD]; /* +1 for paranoia */
 
 extern int passgo, playing, q_comm, running, save_msg, see_floor, seenstairs,
     stat_msg, terse, to_death, tombstone, amulet, count, dir_ch, food_left,
@@ -505,8 +505,8 @@ extern int passgo, playing, q_comm, running, save_msg, see_floor, seenstairs,
     l_last_dir, numscores, total, between, group, cNWOOD, cNMETAL,
     cNSTONES, cNCOLORS, rogo_name_required;
 
-extern char file_name[MAXSTR + 1]; /* +1 for paranoia */
-extern char huh[MAXSTR + 1];       /* +1 for paranoia */
+extern char file_name[MAXSTR + PAD]; /* +1 for paranoia */
+extern char huh[MAXSTR + PAD];       /* +1 for paranoia */
 extern char *Numname, outbuf[], *ws_type[], *s_names[];
 
 extern const char *ws_made[], *inv_t_name[], *p_colors[], *r_stones[], version[],
@@ -524,31 +524,31 @@ extern WINDOW *hw;
 
 extern coord delta, oldpos, stairs;
 
-extern PLACE places[(MAXLINES * MAXCOLS) + 1]; /* +1 for paranoia */
+extern PLACE places[(MAXLINES * MAXCOLS) + PAD]; /* +1 for paranoia */
 
 extern THING *cur_armor, *cur_ring[], *cur_weapon, *l_last_pick, *last_pick, *lvl_obj, *mlist, player;
 
 extern const struct h_list helpstr[];
 
 extern struct room *oldrp;
-extern struct room passages[MAXPASS + 1]; /* +1 for paranoia */
-extern struct room rooms[MAXROOMS + 1];   /* +1 for paranoia */
+extern struct room passages[MAXPASS + PAD]; /* +1 for paranoia */
+extern struct room rooms[MAXROOMS + PAD];   /* +1 for paranoia */
 
 extern struct stats max_stats;
 
-extern struct monster monsters[MAXMONSTERS + 1]; /* +1 for paranoia */
+extern struct monster monsters[MAXMONSTERS + PAD]; /* +1 for paranoia */
 
-extern struct obj_info arm_info[MAXARMORS + 1];       /* +1 for paranoia */
-extern struct obj_info pot_info[MAXPOTIONS + 1];      /* +1 for paranoia */
-extern struct obj_info ring_info[MAXRINGS + 1];       /* +1 for paranoia */
-extern struct obj_info arm_info[MAXARMORS + 1];       /* +1 for paranoia */
-extern struct obj_info pot_info[MAXPOTIONS + 1];      /* +1 for paranoia */
-extern struct obj_info scr_info[MAXSCROLLS + 1];      /* +1 for paranoia */
-extern struct obj_info things[NUMTHINGS + 1];         /* +1 for paranoia */
-extern struct obj_info ws_info[MAXSTICKS + 1];        /* +1 for paranoia */
-extern struct obj_info weap_info[MAXWEAPONS + 1 + 1]; /* +1 for fake entry for dragon's breath, +1 for paranoia */
+extern struct obj_info arm_info[MAXARMORS + PAD];       /* +1 for paranoia */
+extern struct obj_info pot_info[MAXPOTIONS + PAD];      /* +1 for paranoia */
+extern struct obj_info ring_info[MAXRINGS + PAD];       /* +1 for paranoia */
+extern struct obj_info arm_info[MAXARMORS + PAD];       /* +1 for paranoia */
+extern struct obj_info pot_info[MAXPOTIONS + PAD];      /* +1 for paranoia */
+extern struct obj_info scr_info[MAXSCROLLS + PAD];      /* +1 for paranoia */
+extern struct obj_info things[NUMTHINGS + PAD];         /* +1 for paranoia */
+extern struct obj_info ws_info[MAXSTICKS + PAD];        /* +1 for paranoia */
+extern struct obj_info weap_info[MAXWEAPONS + 1 + PAD]; /* +1 for fake entry for dragon's breath, +1 for paranoia */
 
-extern struct delayed_action d_list[MAXDAEMONS + 1]; /* +1 for paranoia */
+extern struct delayed_action d_list[MAXDAEMONS + PAD]; /* +1 for paranoia */
 
 extern const STONE stones[];
 

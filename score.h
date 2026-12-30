@@ -15,6 +15,7 @@
 
 #  include <time.h>
 #  include <stdint.h>
+#  include "extern.h"
 
 /*
  * maximum username length

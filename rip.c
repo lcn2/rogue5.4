@@ -176,7 +176,7 @@ score(int amount, int flags, int monst)
     /*
      * initialize top_scores array
      */
-    top_scores = calloc(numscores + 1, sizeof(SCORE)); /* +1 for paranoia */
+    top_scores = calloc(numscores + PAD, sizeof(SCORE)); /* +1 for paranoia */
     if (top_scores == NULL) {
         return;
     }

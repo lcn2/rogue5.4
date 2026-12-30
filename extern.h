@@ -28,6 +28,23 @@
 #  define MAXLINES 32 /* maximum number of screen lines used */
 #  define MAXCOLS 80  /* maximum number of screen columns used */
 
+/*
+ * Paranoia padding for buffers can be turned off (set to 0) by NDEBUG,
+ * and expanded to 1024 by KILOPAD when NDEBUG isn't defined.
+ *
+ * Defining PAD explicitly on the compile line will override
+ * both use of NDEBUG, and KILOPAD.
+ *
+ * By default, paranoia padding is just 1.
+ */
+#  if defined(NDEBUG)
+#    define PAD (0)
+#  elif defined(KILOPAD)
+#    define PAD (1024)
+#  else
+#    define PAD (1)
+#  endif
+
 #  if defined(NON_BSD_RN_GENERATOR)
 /*
  * NOTE: The RN is a poor way to generate pseudo-random numbers.
@@ -59,18 +76,18 @@
 #  define PFBUF_LEN (2 * MAXSTR)
 extern int got_ltc, in_shell;
 extern int wizard;
-extern char fruit[MAXSTR + 1];    /* +1 for paranoia */
-extern char prbuf[PFBUF_LEN + 1]; /* +1 for paranoia */
+extern char fruit[MAXSTR + PAD];    /* +1 for paranoia */
+extern char prbuf[PFBUF_LEN + PAD]; /* +1 for paranoia */
 extern int orig_dsusp;
 extern FILE *scoreboard;
 extern int numscores;
 extern char *Numname;
 extern int allscore;
-extern char home[MAXSTR + 1];       /* home path plus trailing /, +1 for paranoia */
-extern char lock_path[MAXSTR + 1];  /* rogue lock file path, +1 for paranoia */
-extern char file_name[MAXSTR + 1];  /* rogue save file path, +1 for paranoia */
-extern char score_path[MAXSTR + 1]; /* rogue score file path, +1 for paranoia */
-extern int signal_quit;             /* True if terminating signal will quit the game, False will save game state */
+extern char home[MAXSTR + PAD];       /* home path plus trailing /, +1 for paranoia */
+extern char lock_path[MAXSTR + PAD];  /* rogue lock file path, +1 for paranoia */
+extern char file_name[MAXSTR + PAD];  /* rogue save file path, +1 for paranoia */
+extern char score_path[MAXSTR + PAD]; /* rogue score file path, +1 for paranoia */
+extern int signal_quit;               /* True if terminating signal will quit the game, False will save game state */
 
 /*
  * Function types
