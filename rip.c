@@ -564,7 +564,7 @@ total_winner(void)
     standend();
     addstr("\nYou have joined the elite ranks of those who have escaped the\n");
     addstr("Dungeons of Doom alive.  You journey home and sell all your loot at\n");
-    addstr("a great profit and are admitted to the Fighters' Guild.\n");
+    addstr("a great profit, and are admitted to the Fighters' Guild!\n");
     mvaddstr(LINES - 1, 0, " --More--");
     refresh();
     wait_for(stdscr, ' ');
