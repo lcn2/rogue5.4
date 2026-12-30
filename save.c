@@ -553,9 +553,9 @@ void
 rd_score(SCORE *top_score)
 {
     char scoreline[MAXSCORELINE + PAD]; /* +1 for paranoia */
-    SCORE score;                      /* scanned score */
-    bool failed = false;              /* true ==> score file scan failed */
-    int ret;                          /* scanf return value */
+    SCORE score;                        /* scanned score */
+    bool failed = false;                /* true ==> score file scan failed */
+    int ret;                            /* scanf return value */
     int i;
 
     if (scoreboard == NULL) {

@@ -171,7 +171,7 @@ do_comm(void)
     SCORE *scp;
     static int modified = false; /* true ==> top score table modified but not yet written to disk */
     int added = false;           /* true ==> new score was inserted into top score table */
-    char buf[SHORTSTR + PAD];      /* command buffer, +1 for paranoia */
+    char buf[SHORTSTR + PAD];    /* command buffer, +1 for paranoia */
     char *ret = NULL;            /* fgets() return */
 
     /*

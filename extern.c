@@ -57,22 +57,22 @@ int  pack_used[MAXPACK + PAD] = {         /* Is the character used in the pack? 
 };
 // clang-format on
 
-int dir_ch;                           /* Direction from last get_dir() call */
+int dir_ch;                             /* Direction from last get_dir() call */
 char home[MAXSTR + PAD] = {'\0'};       /* User's home directory plus a trailing /, +1 for paranoia */
 char file_name[MAXSTR + PAD] = {'\0'};  /* rogue save file path, +1 for paranoia */
 char lock_path[MAXSTR + PAD] = {'\0'};  /* rogue lock file path, +1 for paranoia */
 char score_path[MAXSTR + PAD] = {'\0'}; /* rogue score file path, +1 for paranoia */
-int signal_quit = false;              /* True if terminating signal will quit the game, False will save game state */
+int signal_quit = false;                /* True if terminating signal will quit the game, False will save game state */
 char huh[MAXSTR + PAD];                 /* The last message printed, +1 for paranoia */
 const char *p_colors[MAXPOTIONS + PAD]; /* Colors of the potions, +1 for paranoia */
 char prbuf[PFBUF_LEN + PAD] = {'\0'};   /* buffer for snprintfs, +1 for paranoia */
 const char *r_stones[MAXRINGS + PAD];   /* Stone settings of the rings, +1 for paranoia */
-int runch;                            /* Direction player is running */
+int runch;                              /* Direction player is running */
 char *s_names[MAXSCROLLS + PAD];        /* Names of the scrolls, +1 for paranoia */
-int take;                             /* Thing she is taking */
-const char *ws_made[MAXSTICKS];       /* What sticks are made of */
-char *ws_type[MAXSTICKS];             /* Is it a wand or a staff */
-int orig_dsusp;                       /* Original dsusp char */
+int take;                               /* Thing she is taking */
+const char *ws_made[MAXSTICKS];         /* What sticks are made of */
+char *ws_type[MAXSTICKS];               /* Is it a wand or a staff */
+int orig_dsusp;                         /* Original dsusp char */
 char fruit[MAXSTR + PAD] =              /* Favorite fruit, +1 for paranoia */
     {'s', 'l', 'i', 'm', 'e', '-', 'm', 'o', 'l', 'd', '\0'};
 // clang-format off
@@ -184,7 +184,7 @@ WINDOW *hw = NULL; /* used as a scratch window */
 
 struct stats max_stats = INIT_STATS; /* The maximum for the player */
 
-struct room *oldrp;              /* Roomin(&oldpos) */
+struct room *oldrp;                /* Roomin(&oldpos) */
 struct room rooms[MAXROOMS + PAD]; /* One for each room -- A level, +1 for paranoia */
 // clang-format off
 struct room passages[MAXPASS + PAD] =     /* One for each passage, +1 for paranoia */

@@ -373,13 +373,13 @@ struct room {
  */
 #  define MAX_DMG_STR 14
 struct stats {
-    int s_str;                   /* Strength */
-    int s_exp;                   /* Experience */
-    int s_class;                 /* Base class */
-    int s_arm;                   /* Armor class */
-    int s_hpt;                   /* Hit points */
+    int s_str;                     /* Strength */
+    int s_exp;                     /* Experience */
+    int s_class;                   /* Base class */
+    int s_arm;                     /* Armor class */
+    int s_hpt;                     /* Hit points */
     char s_dmg[MAX_DMG_STR + PAD]; /* String describing damage done, +1 for paranoia */
-    int s_maxhp;                 /* Max hit points */
+    int s_maxhp;                   /* Max hit points */
 };
 
 /*
@@ -402,22 +402,22 @@ union thing {
         int _t_reserved;
     } _t;
     struct {
-        union thing *_l_next, *_l_prev;         /* Next pointer in link */
-        int _o_type;                            /* What kind of object it is */
-        coord _o_pos;                           /* Where it lives on the screen */
-        char *_o_text;                          /* What it says if you read it */
-        int _o_launch;                          /* What you need to launch it */
-        int _o_packch;                          /* What character it is in the pack */
+        union thing *_l_next, *_l_prev;           /* Next pointer in link */
+        int _o_type;                              /* What kind of object it is */
+        coord _o_pos;                             /* Where it lives on the screen */
+        char *_o_text;                            /* What it says if you read it */
+        int _o_launch;                            /* What you need to launch it */
+        int _o_packch;                            /* What character it is in the pack */
         char _o_damage[MAX_THING_DMG_STR + PAD];  /* Damage if used like sword, +1 for paranoia */
         char _o_hurldmg[MAX_THING_DMG_STR + PAD]; /* Damage if thrown, +1 for paranoia */
-        int _o_count;                           /* count for plural objects */
-        int _o_which;                           /* Which object of a type it is */
-        int _o_hplus;                           /* Pluses to hit */
-        int _o_dplus;                           /* Pluses to damage */
-        int _o_arm;                             /* Armor protection */
-        int _o_flags;                           /* information about objects */
-        int _o_group;                           /* group number for this object */
-        char *_o_label;                         /* Label for object */
+        int _o_count;                             /* count for plural objects */
+        int _o_which;                             /* Which object of a type it is */
+        int _o_hplus;                             /* Pluses to hit */
+        int _o_dplus;                             /* Pluses to damage */
+        int _o_arm;                               /* Armor protection */
+        int _o_flags;                             /* information about objects */
+        int _o_group;                             /* group number for this object */
+        char *_o_label;                           /* Label for object */
     } _o;
 };
 
