@@ -1624,7 +1624,7 @@ int
 rs_save_file(FILE *savef)
 {
 #if !defined(NON_BSD_RN_GENERATOR)
-    unsigned int new_seed;
+    unsigned int new_seed = 0;
 #endif
 
     encclearerr();

@@ -242,11 +242,11 @@ main(int argc, char **argv)
                  * to print the scores from that particular score file path.
                  */
                 len = strlen(optarg);
-                if (len > MAXSTR) {
+                if (len > sizeof (score_path)-1) {
                     fprintf(stderr, "ERROR: score path length: %d > MAXSTR: %d\n", len, MAXSTR);
                     exit(4); /*ooo*/
                 }
-                strncpy(score_path, optarg, len + 1);
+                (void) strlcpy(score_path, optarg, sizeof (score_path));
                 score_path[len] = '\0'; /* paranoia */
             }
 
