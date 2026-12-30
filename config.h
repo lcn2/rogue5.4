@@ -47,20 +47,6 @@
 /* #undef MASTER */
 
 /*
- * CHECKTIME - number of minutes between load average checks
- *
- * When CHECKTIME defined as a number, the game checks your system load
- * average, and will warn, then kick you out when the system load is too high.
- *
- * define - minutes between load average checks
- * undef - do not check load average
- *
- * Suggestion: undef
- */
-/* #define CHECKTIME 5 */
-#  undef CHECKTIME
-
-/*
  * HAVE_ERASECHAR - if ncurses has the erasechar() function
  *
  * define - ncurses has the erasechar() function
@@ -92,16 +78,5 @@
  */
 #  define HAVE_KILLCHAR
 /* #undef HAVE_KILLCHAR */
-
-/*
- * MAXLOAD - if a maximum 5 minute load average game play limit should be used
- *
- * define - limit game play based on 5 minute load average, value is in 0.1 load average units
- * undef - do not limit game play based on load average
- *
- * Suggestion: undef
- */
-/* #define MAXLOAD 40 */
-#  undef MAXLOAD
 
 #endif

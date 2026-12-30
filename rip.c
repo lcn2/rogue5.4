@@ -174,11 +174,6 @@ score(int amount, int flags, int monst)
     md_tstphold();
 
     /*
-     * Start the scoring sequence
-     */
-    start_score();
-
-    /*
      * initialize top_scores array
      */
     top_scores = calloc(numscores + 1, sizeof(SCORE)); /* +1 for paranoia */

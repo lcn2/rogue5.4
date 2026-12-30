@@ -218,7 +218,9 @@ md_onsignal_default(void)
 #if defined(SIGPIPE)
     signal(SIGPIPE, SIG_DFL);
 #endif
-/* SIGALRM is managed by md_start_checkout_timer(), and md_stop_checkout_timer() */
+#if defined(SIGALRM)
+    signal(SIGALRM, SIG_DFL);
+#endif
 #if defined(SIGTERM)
     signal(SIGTERM, SIG_DFL);
 #endif
@@ -301,7 +303,9 @@ md_onsignal_exit(void)
 #if defined(SIGPIPE)
     signal(SIGPIPE, signal_exit);
 #endif
-/* SIGALRM is managed by md_start_checkout_timer(), and md_stop_checkout_timer() */
+#if defined(SIGALRM)
+    signal(SIGALRM, signal_exit);
+#endif
 #if defined(SIGTERM)
     signal(SIGTERM, signal_exit);
 #endif
@@ -385,7 +389,9 @@ md_onsignal_autosave(void)
 #if defined(SIGPIPE)
     signal(SIGPIPE, auto_save);
 #endif
-/* SIGALRM is managed by md_start_checkout_timer(), and md_stop_checkout_timer() */
+#if defined(SIGALRM)
+    signal(SIGALRM, auto_save);
+#endif
 #if defined(SIGTERM)
     signal(SIGTERM, auto_save);
 #endif
@@ -1687,12 +1693,6 @@ md_readchar(WINDOW *win)
     return (ch & 0x7F);
 }
 
-void
-md_loadav(double *avg)
-{
-    getloadavg(avg, 3);
-}
-
 #ifndef NSIG
 #  define NSIG 32
 #endif
@@ -1741,19 +1741,3 @@ md_tstpsignal(void)
     kill(0, SIGSTOP); /* send actual STOP signal and suspend process */
 #endif
 }
-
-#if defined(CHECKTIME)
-void
-md_start_checkout_timer(int time)
-{
-    signal(SIGALRM, checkout);
-    alarm(time);
-}
-
-void
-md_stop_checkout_timer(void)
-{
-    signal(SIGALRM, SIG_IGN);
-}
-
-#endif
