@@ -37,6 +37,14 @@
 #    define SCOREPATH ".rogue.scr"
 #  endif
 
+#if defined(NDEBUG)
+#  define PAD		(0)
+#elif defined(KILOPAD)
+#  define PAD		(1024)
+#else
+#  define PAD		(1)
+#endif
+
 /*
  * Maximum number of different things
  */

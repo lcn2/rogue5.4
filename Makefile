@@ -125,7 +125,7 @@ H=@
 ############################
 
 CSTD= -std=gnu17
-CCWARN=
+CCWARN= -Wall -pedantic
 CPPFLAGS= -DLOCKPATH='"${ROGUEDIR}/${LOCKFILE_BASENAME}"' \
 	  -DSAVEPATH='"${ROGUEDIR}/${SAVEFILE_BASENAME}"' \
 	  -DSCOREPATH='"${ROGUEDIR}/${SCOREFILE_BASENAME}"'
