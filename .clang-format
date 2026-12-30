@@ -64,11 +64,11 @@ BreakBeforeBraces: Linux
 #
 IndentWidth: 4
 
-# Always use tab to indent
+# Never use tab to indent
 #
 # LLVM: UseTab:          Never
 #
-UseTab: Always
+UseTab: Never
 
 # Align escaped newlines as far left as possible, using the last line of the
 # preprocessor directive as the reference if it is the longest.

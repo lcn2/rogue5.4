@@ -1,5 +1,5 @@
 .\"
-.\" @(#)rogue.me	6.2 (Berkeley) 4/28/86
+.\" @(#)rogue.me        6.2 (Berkeley) 4/28/86
 .\"
 .\" Rogue: Exploring the Dungeons of Doom
 .\" Copyright (C) 1980-1983, 1985, 1986 Michael Toy, Ken Arnold and Glenn Wichman
@@ -132,12 +132,12 @@ Figure 1 is a sample of what a rogue screen might look like.
 .TS
 center;
 ce0 ce0 ce0 ce0 ce0 ce0 ce0 ce0 ce0 ce0 ce0 ce.
--	-	-	-	-	-	-	-	-	-	-	-
-|	.	.	.	.	.	.	.	.	.	.	+
-|	.	.	@	.	.	.	.	]	.	.	|
-|	.	.	.	.	B	.	.	.	.	.	|
-|	.	.	.	.	.	.	.	.	.	.	|
--	-	-	-	-	+	-	-	-	-	-	-
+-       -       -       -       -       -       -       -       -       -       -       -
+|       .       .       .       .       .       .       .       .       .       .       +
+|       .       .       @       .       .       .       .       ]       .       .       |
+|       .       .       .       .       B       .       .       .       .       .       |
+|       .       .       .       .       .       .       .       .       .       .       |
+-       -       -       -       -       +       -       -       -       -       -       -
 .TE
 
 
@@ -573,14 +573,14 @@ Here is a list of the various armor types and their normal armor protection:
 .TS
 box center;
 l r.
-\ \ \fIType	Protection\fP
-None	0
-Leather armor	2
-Studded leather / Ring mail	3
-Scale mail	4
-Chain mail	5
-Banded mail / Splint mail	6
-Plate mail	7
+\ \ \fIType     Protection\fP
+None    0
+Leather armor   2
+Studded leather / Ring mail     3
+Scale mail      4
+Chain mail      5
+Banded mail / Splint mail       6
+Plate mail      7
 .TE
 .)b
 .lp

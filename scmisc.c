@@ -1,7 +1,7 @@
 /*
  * copies of several routines needed for score
  *
- * @(#)smisc.c	4.7 (Berkeley) 02/05/99
+ * @(#)smisc.c  4.7 (Berkeley) 02/05/99
  *
  * Rogue: Exploring the Dungeons of Doom
  * Copyright (C) 1980-1983, 1985, 1999 Michael Toy, Ken Arnold and Glenn Wichman
@@ -36,13 +36,13 @@ char *s_vowelstr(char *str);
 static char prbuf[MAXLINE + 1]; /* buffer for sprintfs */
 
 // clang-format off
-static MONST	monsters[] = {
-	{ "aquator" }, { "bat" }, { "centaur" }, { "dragon" }, { "emu" },
-	{ "venus flytrap" }, { "griffin" }, { "hobgoblin" }, { "ice monster" },
-	{ "jabberwock" }, { "kobold" }, { "leprechaun" }, { "medusa" },
-	{ "nymph" }, { "orc" }, { "phantom" }, { "quasit" }, { "rattlesnake" },
-	{ "snake" }, { "troll" }, { "ur-vile" }, { "vampire" }, { "wraith" },
-	{ "xeroc" }, { "yeti" }, { "zombie" }
+static MONST    monsters[] = {
+        { "aquator" }, { "bat" }, { "centaur" }, { "dragon" }, { "emu" },
+        { "venus flytrap" }, { "griffin" }, { "hobgoblin" }, { "ice monster" },
+        { "jabberwock" }, { "kobold" }, { "leprechaun" }, { "medusa" },
+        { "nymph" }, { "orc" }, { "phantom" }, { "quasit" }, { "rattlesnake" },
+        { "snake" }, { "troll" }, { "ur-vile" }, { "vampire" }, { "wraith" },
+        { "xeroc" }, { "yeti" }, { "zombie" }
 };
 // clang-format on
 
@@ -61,7 +61,7 @@ extern int insert_score(SCORE *new);
 
 /*
  * s_encwrite:
- *	Perform an encrypted write
+ *      Perform an encrypted write
  */
 void
 s_encwrite(char *start, size_t size, FILE *outf)
@@ -75,21 +75,21 @@ s_encwrite(char *start, size_t size, FILE *outf)
     fb = 0;
 
     while (size--) {
-	putc(*start++ ^ *e1 ^ *e2 ^ fb, outf);
-	temp = *e1++;
-	fb += temp * *e2++;
-	if (*e1 == '\0') {
-	    e1 = encstr;
-	}
-	if (*e2 == '\0') {
-	    e2 = statlist;
-	}
+        putc(*start++ ^ *e1 ^ *e2 ^ fb, outf);
+        temp = *e1++;
+        fb += temp * *e2++;
+        if (*e1 == '\0') {
+            e1 = encstr;
+        }
+        if (*e2 == '\0') {
+            e2 = statlist;
+        }
     }
 }
 
 /*
  * s_encread:
- *	Perform an encrypted read
+ *      Perform an encrypted read
  */
 
 void
@@ -103,28 +103,28 @@ s_encread(char *start, size_t size, int inf)
     fb = 0;
 
     if ((read_size = read(inf, start, size)) == 0 || read_size == -1) {
-	return;
+        return;
     }
 
     e1 = encstr;
     e2 = statlist;
 
     while (size--) {
-	*start++ ^= *e1 ^ *e2 ^ fb;
-	temp = *e1++;
-	fb += temp * *e2++;
-	if (*e1 == '\0') {
-	    e1 = encstr;
-	}
-	if (*e2 == '\0') {
-	    e2 = statlist;
-	}
+        *start++ ^= *e1 ^ *e2 ^ fb;
+        temp = *e1++;
+        fb += temp * *e2++;
+        if (*e1 == '\0') {
+            e1 = encstr;
+        }
+        if (*e2 == '\0') {
+            e2 = statlist;
+        }
     }
 }
 
 /*
  * s_killname:
- *	Convert a code to a monster name
+ *      Convert a code to a monster name
  */
 char *
 s_killname(int monst, int doart)
@@ -135,35 +135,35 @@ s_killname(int monst, int doart)
     article = true;
     switch (monst) {
     case 'a':
-	sp = "arrow";
-	break;
+        sp = "arrow";
+        break;
     case 'b':
-	sp = "bolt";
-	break;
+        sp = "bolt";
+        break;
     case 'd':
-	sp = "dart";
-	break;
+        sp = "dart";
+        break;
     case 's':
-	sp = "starvation";
-	article = false;
-	break;
+        sp = "starvation";
+        article = false;
+        break;
     case 'h':
-	sp = "hypothermia";
-	article = false;
-	break;
+        sp = "hypothermia";
+        article = false;
+        break;
     default:
-	if (isupper(monst)) {
-	    sp = monsters[monst - 'A'].m_name;
-	} else {
-	    sp = "God";
-	    article = false;
-	}
+        if (isupper(monst)) {
+            sp = monsters[monst - 'A'].m_name;
+        } else {
+            sp = "God";
+            article = false;
+        }
     }
     memset(prbuf, 0, sizeof(prbuf));
     if (doart && article) {
-	snprintf(prbuf, sizeof(prbuf), "a%s ", s_vowelstr(sp));
+        snprintf(prbuf, sizeof(prbuf), "a%s ", s_vowelstr(sp));
     } else {
-	prbuf[0] = '\0';
+        prbuf[0] = '\0';
     }
     strcat(prbuf, sp);
     return prbuf;
@@ -172,7 +172,7 @@ s_killname(int monst, int doart)
 /*
  * s_vowelstr:
  *      For printfs: if string starts with a vowel, return "n" for an
- *	"an".
+ *      "an".
  */
 char *
 s_vowelstr(char *str)
@@ -188,8 +188,8 @@ s_vowelstr(char *str)
     case 'O':
     case 'u':
     case 'U':
-	return "n";
+        return "n";
     default:
-	return "";
+        return "";
     }
 }

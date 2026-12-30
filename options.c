@@ -3,7 +3,7 @@
  * this command were not necessary, but it is the only way to keep the
  * wolves off of my back.
  *
- * @(#)options.c	4.24 (Berkeley) 05/10/83
+ * @(#)options.c        4.24 (Berkeley) 05/10/83
  *
  * Rogue: Exploring the Dungeons of Doom
  * Copyright (C) 1980-1983, 1985, 1999 Michael Toy, Ken Arnold and Glenn Wichman
@@ -48,36 +48,36 @@ void pr_optname(const OPTION *op);
 
 // clang-format off
 static const OPTION optlist[] = {
-    {"terse",	 "Terse output",
-		 &terse,	put_bool,	get_bool	},
-    {"flush",	 "Flush typeahead during battle",
-		 &fight_flush,	put_bool,	get_bool	},
-    {"jump",	 "Show position only at end of run",
-		 &jump,		put_bool,	get_bool	},
+    {"terse",    "Terse output",
+                 &terse,        put_bool,       get_bool        },
+    {"flush",    "Flush typeahead during battle",
+                 &fight_flush,  put_bool,       get_bool        },
+    {"jump",     "Show position only at end of run",
+                 &jump,         put_bool,       get_bool        },
     {"seefloor", "Show the lamp-illuminated floor",
-		 &see_floor,	put_bool,	get_sf		},
-    {"passgo",	"Follow turnings in passageways",
-		 &passgo,	put_bool,	get_bool	},
+                 &see_floor,    put_bool,       get_sf          },
+    {"passgo",  "Follow turnings in passageways",
+                 &passgo,       put_bool,       get_bool        },
     {"tombstone", "Print out tombstone when killed",
-		 &tombstone,	put_bool,	get_bool	},
-    {"inven",	"Inventory style",
-		 &inv_type,	put_inv_t,	get_inv_t	},
-    {"name",	 "Name",
-		 whoami,	put_str,	get_str		},
-    {"fruit",	 "Fruit",
-		 fruit,		put_str,	get_str		},
-    {"file",	 "Save file",
-		 file_name,	put_str,	get_str		},
-    {"score",	 "Score file",
-		 score_path,	put_str,	get_str		},
-    {"lock",	 "Lock file",
-		 lock_path,	put_str,	get_str		}
+                 &tombstone,    put_bool,       get_bool        },
+    {"inven",   "Inventory style",
+                 &inv_type,     put_inv_t,      get_inv_t       },
+    {"name",     "Name",
+                 whoami,        put_str,        get_str         },
+    {"fruit",    "Fruit",
+                 fruit,         put_str,        get_str         },
+    {"file",     "Save file",
+                 file_name,     put_str,        get_str         },
+    {"score",    "Score file",
+                 score_path,    put_str,        get_str         },
+    {"lock",     "Lock file",
+                 lock_path,     put_str,        get_str         }
 };
 // clang-format on
 
 /*
  * option:
- *	Print and then set options from the terminal
+ *      Print and then set options from the terminal
  */
 
 void
@@ -91,30 +91,30 @@ option(void)
      * Display current values of options
      */
     for (op = optlist; op <= &optlist[NUM_OPTS - 1]; op++) {
-	pr_optname(op);
-	(*op->o_putfunc)(op->o_opt);
-	waddch(hw, '\n');
+        pr_optname(op);
+        (*op->o_putfunc)(op->o_opt);
+        waddch(hw, '\n');
     }
     /*
      * Set values
      */
     wmove(hw, 0, 0);
     for (op = optlist; op <= &optlist[NUM_OPTS - 1]; op++) {
-	pr_optname(op);
-	retval = (*op->o_getfunc)(op->o_opt, hw);
-	if (retval) {
-	    if (retval == QUIT) {
-		break;
-	    } else if (op > optlist) { /* MINUS */
-		wmove(hw, (int)(op - optlist) - 1, 0);
-		op -= 2;
-	    } else /* trying to back up beyond the top */
-	    {
-		putchar('\007');
-		wmove(hw, 0, 0);
-		op--;
-	    }
-	}
+        pr_optname(op);
+        retval = (*op->o_getfunc)(op->o_opt, hw);
+        if (retval) {
+            if (retval == QUIT) {
+                break;
+            } else if (op > optlist) { /* MINUS */
+                wmove(hw, (int)(op - optlist) - 1, 0);
+                op -= 2;
+            } else /* trying to back up beyond the top */
+            {
+                putchar('\007');
+                wmove(hw, 0, 0);
+                op--;
+            }
+        }
     }
     /*
      * Switch back to original screen
@@ -130,7 +130,7 @@ option(void)
 
 /*
  * pr_optname:
- *	Print out the option name prompt
+ *      Print out the option name prompt
  */
 
 void
@@ -141,7 +141,7 @@ pr_optname(const OPTION *op)
 
 /*
  * put_bool
- *	Put out a boolean
+ *      Put out a boolean
  */
 
 void
@@ -152,7 +152,7 @@ put_bool(void *b)
 
 /*
  * put_str:
- *	Put out a string
+ *      Put out a string
  */
 
 void
@@ -163,7 +163,7 @@ put_str(void *str)
 
 /*
  * put_inv_t:
- *	Put out an inventory type
+ *      Put out an inventory type
  */
 
 void
@@ -174,7 +174,7 @@ put_inv_t(void *ip)
 
 /*
  * get_bool:
- *	Allow changing a boolean option and print it out
+ *      Allow changing a boolean option and print it out
  */
 int
 get_bool(void *vp, WINDOW *win)
@@ -187,31 +187,31 @@ get_bool(void *vp, WINDOW *win)
     getyx(win, oy, ox);
     waddstr(win, *bp ? "True" : "False");
     while (op_bad) {
-	wmove(win, oy, ox);
-	wrefresh(win);
-	switch (wreadchar(win)) {
-	case 't':
-	case 'T':
-	    *bp = true;
-	    op_bad = false;
-	    break;
-	case 'f':
-	case 'F':
-	    *bp = false;
-	    op_bad = false;
-	    break;
-	case '\n':
-	case '\r':
-	    op_bad = false;
-	    break;
-	case ESCAPE:
-	    return QUIT;
-	case '-':
-	    return MINUS;
-	default:
-	    wmove(win, oy, ox + 10);
-	    waddstr(win, "(T or F)");
-	}
+        wmove(win, oy, ox);
+        wrefresh(win);
+        switch (wreadchar(win)) {
+        case 't':
+        case 'T':
+            *bp = true;
+            op_bad = false;
+            break;
+        case 'f':
+        case 'F':
+            *bp = false;
+            op_bad = false;
+            break;
+        case '\n':
+        case '\r':
+            op_bad = false;
+            break;
+        case ESCAPE:
+            return QUIT;
+        case '-':
+            return MINUS;
+        default:
+            wmove(win, oy, ox + 10);
+            waddstr(win, "(T or F)");
+        }
     }
     wmove(win, oy, ox);
     waddstr(win, *bp ? "True" : "False");
@@ -221,8 +221,8 @@ get_bool(void *vp, WINDOW *win)
 
 /*
  * get_sf:
- *	Change value and handle transition problems from see_floor to
- *	!see_floor.
+ *      Change value and handle transition problems from see_floor to
+ *      !see_floor.
  */
 int
 get_sf(void *vp, WINDOW *win)
@@ -234,23 +234,23 @@ get_sf(void *vp, WINDOW *win)
     was_sf = see_floor;
     retval = get_bool(bp, win);
     if (retval == QUIT) {
-	return (QUIT);
+        return (QUIT);
     }
     if (was_sf != see_floor) {
-	if (!see_floor) {
-	    see_floor = true;
-	    erase_lamp(&hero, proom);
-	    see_floor = false;
-	} else {
-	    look(false);
-	}
+        if (!see_floor) {
+            see_floor = true;
+            erase_lamp(&hero, proom);
+            see_floor = false;
+        } else {
+            look(false);
+        }
     }
     return (NORM);
 }
 
 /*
  * get_str:
- *	Set a string option
+ *      Set a string option
  */
 #define MAXINP 50 /* max string to read from terminal or environment */
 
@@ -269,94 +269,94 @@ get_str(void *vopt, WINDOW *win)
      * loop reading in the string, and put it in a temporary buffer
      */
     for (sp = buf; (c = wreadchar(win)) != '\n' && c != '\r' && c != ESCAPE; wclrtoeol(win), wrefresh(win)) {
-	if (c == -1) {
-	    continue;
-	}
-	/* Check erase and avoid stty erase vs terminal emulator key conflicts. */
-	else if (c == '\b' || c == 0x7F || c == erasechar()) {
-	    if (sp > buf) {
-		int hx, hy, width;
-		getyx(win, hy, hx);
-		sp--;
-		width = strlen(unctrl(*sp));
-		mvwaddstr(win, hy, hx - width, "  ");
-		wmove(win, hy, hx - width);
-	    }
-	    continue;
-	} else if (c == killchar()) /* process kill character */
-	{
-	    sp = buf;
-	    wmove(win, oy, ox);
-	    continue;
-	} else if (sp == buf) {
-	    if (c == '-' && win != stdscr) {
-		break;
-	    } else if (c == '~') {
-		strlcpy(buf, home, MAXSTR);
-		waddstr(win, buf);
-		sp += strlen(buf);
-		continue;
-	    }
-	}
-	if (sp >= &buf[MAXINP] || !(isprint(c) || c == ' ')) {
-	    putchar(CTRL('G'));
-	} else {
-	    *sp++ = (char)c;
-	    waddstr(win, unctrl(c));
-	}
+        if (c == -1) {
+            continue;
+        }
+        /* Check erase and avoid stty erase vs terminal emulator key conflicts. */
+        else if (c == '\b' || c == 0x7F || c == erasechar()) {
+            if (sp > buf) {
+                int hx, hy, width;
+                getyx(win, hy, hx);
+                sp--;
+                width = strlen(unctrl(*sp));
+                mvwaddstr(win, hy, hx - width, "  ");
+                wmove(win, hy, hx - width);
+            }
+            continue;
+        } else if (c == killchar()) /* process kill character */
+        {
+            sp = buf;
+            wmove(win, oy, ox);
+            continue;
+        } else if (sp == buf) {
+            if (c == '-' && win != stdscr) {
+                break;
+            } else if (c == '~') {
+                strlcpy(buf, home, MAXSTR);
+                waddstr(win, buf);
+                sp += strlen(buf);
+                continue;
+            }
+        }
+        if (sp >= &buf[MAXINP] || !(isprint(c) || c == ' ')) {
+            putchar(CTRL('G'));
+        } else {
+            *sp++ = (char)c;
+            waddstr(win, unctrl(c));
+        }
     }
     *sp = '\0';
     if (sp > buf) { /* only change option if something has been typed */
-	size_t len = strlen(buf);
+        size_t len = strlen(buf);
 
-	/*
-	 * case: changing rogue name
-	 */
-	if (opt == whoami) {
+        /*
+         * case: changing rogue name
+         */
+        if (opt == whoami) {
 
-	    /* never write beyond the end of the rogue name */
-	    if (len > MAX_USERNAME) {
-		len = MAX_USERNAME;
-	    }
+            /* never write beyond the end of the rogue name */
+            if (len > MAX_USERNAME) {
+                len = MAX_USERNAME;
+            }
 
-	    /*
-	     * if $ROGOSEED was used at startup, changing rogue MUST start with "rogo-"
-	     */
-	    if (rogo_name_required) {
-		/* case: $ROGOSEED was used at startup */
-		if (strncmp("rogo-", buf, sizeof("rogo-") - 1) == 0) {
-		    /* rogue name starts with "rogo-", so rogue name change is OK */
-		    strucpy(opt, buf, len);
-		}
-	    } else {
-		/* case: $ROGOSEED wasn't used at startup, so rogue name change is OK */
-		strucpy(opt, buf, len);
-	    }
+            /*
+             * if $ROGOSEED was used at startup, changing rogue MUST start with "rogo-"
+             */
+            if (rogo_name_required) {
+                /* case: $ROGOSEED was used at startup */
+                if (strncmp("rogo-", buf, sizeof("rogo-") - 1) == 0) {
+                    /* rogue name starts with "rogo-", so rogue name change is OK */
+                    strucpy(opt, buf, len);
+                }
+            } else {
+                /* case: $ROGOSEED wasn't used at startup, so rogue name change is OK */
+                strucpy(opt, buf, len);
+            }
 
-	    /*
-	     * case: changing something else other than the rogue name
-	     */
-	} else {
-	    strucpy(opt, buf, len);
-	}
+            /*
+             * case: changing something else other than the rogue name
+             */
+        } else {
+            strucpy(opt, buf, len);
+        }
     }
     mvwprintw(win, oy, ox, "%s\n", opt);
     wrefresh(win);
     if (win == stdscr) {
-	mpos += (int)(sp - buf);
+        mpos += (int)(sp - buf);
     }
     if (c == '-') {
-	return MINUS;
+        return MINUS;
     } else if (c == ESCAPE) {
-	return QUIT;
+        return QUIT;
     } else {
-	return NORM;
+        return NORM;
     }
 }
 
 /*
  * get_inv_t
- *	Get an inventory type name
+ *      Get an inventory type name
  */
 int
 get_inv_t(void *vp, WINDOW *win)
@@ -369,36 +369,36 @@ get_inv_t(void *vp, WINDOW *win)
     getyx(win, oy, ox);
     waddstr(win, inv_t_name[*ip]);
     while (op_bad) {
-	wmove(win, oy, ox);
-	wrefresh(win);
-	switch (wreadchar(win)) {
-	case 'o':
-	case 'O':
-	    *ip = INV_OVER;
-	    op_bad = false;
-	    break;
-	case 's':
-	case 'S':
-	    *ip = INV_SLOW;
-	    op_bad = false;
-	    break;
-	case 'c':
-	case 'C':
-	    *ip = INV_CLEAR;
-	    op_bad = false;
-	    break;
-	case '\n':
-	case '\r':
-	    op_bad = false;
-	    break;
-	case ESCAPE:
-	    return QUIT;
-	case '-':
-	    return MINUS;
-	default:
-	    wmove(win, oy, ox + 15);
-	    waddstr(win, "(O, S, or C)");
-	}
+        wmove(win, oy, ox);
+        wrefresh(win);
+        switch (wreadchar(win)) {
+        case 'o':
+        case 'O':
+            *ip = INV_OVER;
+            op_bad = false;
+            break;
+        case 's':
+        case 'S':
+            *ip = INV_SLOW;
+            op_bad = false;
+            break;
+        case 'c':
+        case 'C':
+            *ip = INV_CLEAR;
+            op_bad = false;
+            break;
+        case '\n':
+        case '\r':
+            op_bad = false;
+            break;
+        case ESCAPE:
+            return QUIT;
+        case '-':
+            return MINUS;
+        default:
+            wmove(win, oy, ox + 15);
+            waddstr(win, "(O, S, or C)");
+        }
     }
     mvwprintw(win, oy, ox, "%s\n", inv_t_name[*ip]);
     return NORM;
@@ -407,7 +407,7 @@ get_inv_t(void *vp, WINDOW *win)
 #ifdef MASTER
 /*
  * get_num:
- *	Get a numeric option
+ *      Get a numeric option
  */
 int
 get_num(void *vp, WINDOW *win)
@@ -417,7 +417,7 @@ get_num(void *vp, WINDOW *win)
     static char buf[MAXSTR];
 
     if ((i = get_str(buf, win)) == NORM) {
-	*opt = atoi(buf);
+        *opt = atoi(buf);
     }
     return i;
 }
@@ -425,11 +425,11 @@ get_num(void *vp, WINDOW *win)
 
 /*
  * parse_opts:
- *	Parse options from string, usually taken from the environment.
- *	The string is a series of comma separated values, with booleans
- *	being stated as "name" (true) or "noname" (false), and strings
- *	being "name=....", with the string being defined up to a comma
- *	or the end of the entire option string.
+ *      Parse options from string, usually taken from the environment.
+ *      The string is a series of comma separated values, with booleans
+ *      being stated as "name" (true) or "noname" (false), and strings
+ *      being "name=....", with the string being defined up to a comma
+ *      or the end of the entire option string.
  */
 
 void
@@ -440,113 +440,113 @@ parse_opts(char *str)
     int len;
     const char **i;
     char *start;
-    size_t cap;	 /* maximum string length of the option string, excluding the NUL */
+    size_t cap;  /* maximum string length of the option string, excluding the NUL */
     size_t used; /* length already stored in the option string */
 
     while (*str) {
-	/*
-	 * Get option name
-	 */
-	for (sp = str; isalpha((unsigned char)*sp); sp++) {
-	    continue;
-	}
-	len = (int)(sp - str);
-	/*
-	 * Look it up and deal with it
-	 */
-	for (op = optlist; op <= &optlist[NUM_OPTS - 1]; op++) {
-	    if (EQSTR(str, op->o_name, len)) {
-		if (op->o_putfunc == put_bool) { /* if option is a boolean */
-		    *(int *)op->o_opt = true;	 /* NOSTRICT */
-		} else				 /* string option */
-		{
-		    /*
-		     * Skip to start of string value
-		     */
-		    for (str = sp + (*sp ? 1 : 0); *str == '='; str++) { /* never step past the NUL byte */
-			continue;
-		    }
-		    cap = (op->o_opt == (void *)whoami) ? MAX_USERNAME : MAXSTR;
-		    used = 0;
-		    if (*str == '~') {
-			strlcpy((char *)op->o_opt, home, cap + 1); /* NOSTRICT */
-			used = strlen((char *)op->o_opt);	   /* NOSTRICT */
-			start = (char *)op->o_opt + used;	   /* NOSTRICT */
-			while (*++str == '/') {
-			    continue;
-			}
-		    } else {
-			start = (char *)op->o_opt; /* NOSTRICT */
-		    }
-		    /*
-		     * Skip to end of string value
-		     *
-		     * NOTE: Do not look beyond the NUL byte when the value is empty.
-		     */
-		    for (sp = str; *sp && *sp != ','; sp++) {
-			continue;
-		    }
-		    /*
-		     * check for type of inventory
-		     */
-		    if (op->o_putfunc == put_inv_t) {
-			/* do not modify the environment string: compare the 1st letter case insensitively */
-			for (i = inv_t_name; i <= &inv_t_name[INV_CLEAR]; i++) {
-			    if (sp > str && toupper((unsigned char)*str) == (*i)[0] &&
-				strncmp(str + 1, (*i) + 1, sp - str - 1) == 0) {
-				inv_type = (int)(i - inv_t_name);
-				break;
-			    }
-			}
-		    } else {
-			size_t vlen = (size_t)(sp - str);
+        /*
+         * Get option name
+         */
+        for (sp = str; isalpha((unsigned char)*sp); sp++) {
+            continue;
+        }
+        len = (int)(sp - str);
+        /*
+         * Look it up and deal with it
+         */
+        for (op = optlist; op <= &optlist[NUM_OPTS - 1]; op++) {
+            if (EQSTR(str, op->o_name, len)) {
+                if (op->o_putfunc == put_bool) { /* if option is a boolean */
+                    *(int *)op->o_opt = true;    /* NOSTRICT */
+                } else                           /* string option */
+                {
+                    /*
+                     * Skip to start of string value
+                     */
+                    for (str = sp + (*sp ? 1 : 0); *str == '='; str++) { /* never step past the NUL byte */
+                        continue;
+                    }
+                    cap = (op->o_opt == (void *)whoami) ? MAX_USERNAME : MAXSTR;
+                    used = 0;
+                    if (*str == '~') {
+                        strlcpy((char *)op->o_opt, home, cap + 1); /* NOSTRICT */
+                        used = strlen((char *)op->o_opt);          /* NOSTRICT */
+                        start = (char *)op->o_opt + used;          /* NOSTRICT */
+                        while (*++str == '/') {
+                            continue;
+                        }
+                    } else {
+                        start = (char *)op->o_opt; /* NOSTRICT */
+                    }
+                    /*
+                     * Skip to end of string value
+                     *
+                     * NOTE: Do not look beyond the NUL byte when the value is empty.
+                     */
+                    for (sp = str; *sp && *sp != ','; sp++) {
+                        continue;
+                    }
+                    /*
+                     * check for type of inventory
+                     */
+                    if (op->o_putfunc == put_inv_t) {
+                        /* do not modify the environment string: compare the 1st letter case insensitively */
+                        for (i = inv_t_name; i <= &inv_t_name[INV_CLEAR]; i++) {
+                            if (sp > str && toupper((unsigned char)*str) == (*i)[0] &&
+                                strncmp(str + 1, (*i) + 1, sp - str - 1) == 0) {
+                                inv_type = (int)(i - inv_t_name);
+                                break;
+                            }
+                        }
+                    } else {
+                        size_t vlen = (size_t)(sp - str);
 
-			if (vlen > cap - used) {
-			    vlen = cap - used;
-			}
-			/* an empty value leaves the current (default) value alone */
-			if (vlen > 0 || used > 0) {
-			    strucpy(start, str, vlen);
-			}
-		    }
-		}
-		break;
-	    }
-	    /*
-	     * check for "noname" for booleans
-	     */
-	    else if (op->o_putfunc == put_bool && EQSTR(str, "no", 2) && EQSTR(str + 2, op->o_name, len - 2)) {
-		*(int *)op->o_opt = false; /* NOSTRICT */
-		break;
-	    }
-	}
+                        if (vlen > cap - used) {
+                            vlen = cap - used;
+                        }
+                        /* an empty value leaves the current (default) value alone */
+                        if (vlen > 0 || used > 0) {
+                            strucpy(start, str, vlen);
+                        }
+                    }
+                }
+                break;
+            }
+            /*
+             * check for "noname" for booleans
+             */
+            else if (op->o_putfunc == put_bool && EQSTR(str, "no", 2) && EQSTR(str + 2, op->o_name, len - 2)) {
+                *(int *)op->o_opt = false; /* NOSTRICT */
+                break;
+            }
+        }
 
-	/*
-	 * skip to start of next option name
-	 */
-	while (*sp && !isalpha((unsigned char)*sp)) {
-	    sp++;
-	}
-	str = sp;
+        /*
+         * skip to start of next option name
+         */
+        while (*sp && !isalpha((unsigned char)*sp)) {
+            sp++;
+        }
+        str = sp;
     }
 }
 
 /*
  * strucpy:
- *	Copy string using unctrl for things
+ *      Copy string using unctrl for things
  */
 
 void
 strucpy(char *s1, const char *s2, size_t len)
 {
     if (len > MAXINP) {
-	len = MAXINP;
+        len = MAXINP;
     }
     while (len--) {
-	if (isprint((int)*s2) || *s2 == ' ') {
-	    *s1++ = *s2;
-	}
-	s2++;
+        if (isprint((int)*s2) || *s2 == ' ') {
+            *s1++ = *s2;
+        }
+        s2++;
     }
     *s1 = '\0';
 }

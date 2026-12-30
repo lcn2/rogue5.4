@@ -24,12 +24,12 @@ Berkeley, California 94720</h3>
 <h2 align=center><i>ABSTRACT</i></h2>
 
 <blockquote>
-	<blockquote>
-		<p align="justify"><b><i><font size="2">Rogue</font></i></b><font size="2"> is a visual CRT based fantasy game which runs under the
-							UNIX† timesharing system. This paper describes how
-		to play rogue, and gives a few hints for those who might otherwise get
-		lost in the Dungeons of Doom. </font></p>
-	</blockquote>
+        <blockquote>
+                <p align="justify"><b><i><font size="2">Rogue</font></i></b><font size="2"> is a visual CRT based fantasy game which runs under the
+                                                        UNIX† timesharing system. This paper describes how
+                to play rogue, and gives a few hints for those who might otherwise get
+                lost in the Dungeons of Doom. </font></p>
+        </blockquote>
 </blockquote>
 
 <h2 align="justify"><b>1. Introduction</b></h2>
@@ -121,38 +121,38 @@ mean:<br>
 &nbsp;</p>
 
 <table border="0" width="100%" id="table1" cellspacing="3" cellpadding="3">
-	<tr>
-		<td width="7%" valign="top">
-		<p align="justify">Level</td>
-		<td>
-		<p align="justify">This number indicates how deep you
+        <tr>
+                <td width="7%" valign="top">
+                <p align="justify">Level</td>
+                <td>
+                <p align="justify">This number indicates how deep you
 have gone in the dungeon. It starts at one and goes up as
 you go deeper into the dungeon.</td>
-	</tr>
-	<tr>
-		<td valign="top">
-		<p align="justify">Gold</td>
-		<td>
-		<p align="justify">The number of gold pieces you have managed to find and keep with you
-		so far.</td>
-	</tr>
-	<tr>
-		<td valign="top">
-		<p align="justify">Hp</td>
-		<td>
-		<p align="justify">Your current and maximum health points.
+        </tr>
+        <tr>
+                <td valign="top">
+                <p align="justify">Gold</td>
+                <td>
+                <p align="justify">The number of gold pieces you have managed to find and keep with you
+                so far.</td>
+        </tr>
+        <tr>
+                <td valign="top">
+                <p align="justify">Hp</td>
+                <td>
+                <p align="justify">Your current and maximum health points.
 Health points indicate how much damage you can take before
 you die. The more you get hit in a fight, the lower they
 get. You can regain health points by resting. The number in
 parentheses is the maximum number your health points can
 reach.</p>
 
-		</td>
-	</tr>
-	<tr>
-		<td valign="top">
-		<p align="justify">Str</td>
-		<td>
+                </td>
+        </tr>
+        <tr>
+                <td valign="top">
+                <p align="justify">Str</td>
+                <td>
 
 <p align="justify">Your current strength and maximum ever
 strength. This can be any integer less than or equal to 31,
@@ -161,32 +161,32 @@ the stronger you are. The number in the parentheses is the
 maximum strength you have attained so far this
 game.</p>
 
-		</td>
-	</tr>
-	<tr>
-		<td valign="top">
-		<p align="justify">Arm</td>
-		<td>
-		<p align="justify">Your current armor protection. This
+                </td>
+        </tr>
+        <tr>
+                <td valign="top">
+                <p align="justify">Arm</td>
+                <td>
+                <p align="justify">Your current armor protection. This
 number indicates how effective your armor is in stopping
 blows from unfriendly creatures. The higher this number is,
 the more effective the armor.</p>
 
-		</td>
-	</tr>
-	<tr>
-		<td valign="top">
-		<p align="justify">Exp</td>
-		<td>
-		<p align="justify">These two numbers give your current
+                </td>
+        </tr>
+        <tr>
+                <td valign="top">
+                <p align="justify">Exp</td>
+                <td>
+                <p align="justify">These two numbers give your current
 experience level and experience points. As you do things,
 you gain experience points. At certain experience point
 totals, you gain an experience level. The more experienced
 you are, the better you are able to fight and to withstand
 magical attacks.</p>
 
-		</td>
-	</tr>
+                </td>
+        </tr>
 </table>
 
 <p align="justify">&nbsp;</p>
@@ -207,104 +207,104 @@ level as you have explored it so far. Each symbol on the
 screen repre- sents something. Here is a list of what the
 various symbols mean:</p>
 <table border="0" width="100%" id="table2" cellspacing="3" cellpadding="3">
-	<tr>
-		<td width="7%" align="center" valign="top">
-		<p align="justify">@</td>
-		<td>
-		<p align="justify">This symbol represents you, the adventurer.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">- |</td>
-		<td>
-		<p align="justify">These symbols represent the walls of rooms.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">+</td>
-		<td>
-		<p align="justify">A door to/from a room.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">.</td>
-		<td>
-		<p align="justify">The floor of a room.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">#</td>
-		<td>
-		<p align="justify">The floor of a passage between rooms.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">*</td>
-		<td>
-		<p align="justify">A pile or pot of gold.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">)</td>
-		<td>
-		<p align="justify">A weapon of some sort.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">]</td>
-		<td>
-		<p align="justify">A piece of armor.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">!</td>
-		<td>
-		<p align="justify">A flask containing a magic potion.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">?</td>
-		<td>
-		<p align="justify">A piece of paper, usually a magic scroll.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">=</td>
-		<td>
-		<p align="justify">A ring with magic properties</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">/</td>
-		<td>
-		<p align="justify">A magical staff or wand</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">^</td>
-		<td>
-		<p align="justify">A trap, watch out for these.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">%</td>
-		<td>
-		<p align="justify">A staircase to other levels</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">:</td>
-		<td>
-		<p align="justify">A piece of food.</td>
-	</tr>
-	<tr>
-		<td align="center" valign="top">
-		<p align="justify">A-Z</td>
-		<td>
-		<p align="justify">The uppercase letters represent the various
-		inhabitants of the Dungeons of Doom. Watch out, they can be nasty and
-		vicious.</td>
-	</tr>
+        <tr>
+                <td width="7%" align="center" valign="top">
+                <p align="justify">@</td>
+                <td>
+                <p align="justify">This symbol represents you, the adventurer.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">- |</td>
+                <td>
+                <p align="justify">These symbols represent the walls of rooms.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">+</td>
+                <td>
+                <p align="justify">A door to/from a room.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">.</td>
+                <td>
+                <p align="justify">The floor of a room.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">#</td>
+                <td>
+                <p align="justify">The floor of a passage between rooms.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">*</td>
+                <td>
+                <p align="justify">A pile or pot of gold.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">)</td>
+                <td>
+                <p align="justify">A weapon of some sort.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">]</td>
+                <td>
+                <p align="justify">A piece of armor.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">!</td>
+                <td>
+                <p align="justify">A flask containing a magic potion.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">?</td>
+                <td>
+                <p align="justify">A piece of paper, usually a magic scroll.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">=</td>
+                <td>
+                <p align="justify">A ring with magic properties</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">/</td>
+                <td>
+                <p align="justify">A magical staff or wand</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">^</td>
+                <td>
+                <p align="justify">A trap, watch out for these.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">%</td>
+                <td>
+                <p align="justify">A staircase to other levels</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">:</td>
+                <td>
+                <p align="justify">A piece of food.</td>
+        </tr>
+        <tr>
+                <td align="center" valign="top">
+                <p align="justify">A-Z</td>
+                <td>
+                <p align="justify">The uppercase letters represent the various
+                inhabitants of the Dungeons of Doom. Watch out, they can be nasty and
+                vicious.</td>
+        </tr>
 </table>
 
 
@@ -322,314 +322,314 @@ command.<br>
 <div align="center">
 
 <table border="0" cellspacing="3" cellpadding="3" id="table3">
-	<tr>
-		<td valign="top" align="left">
-		<p>?</td>
-		<td align="justify">
-		<p align="justify">The help command. Asks for a character to give help
-		on. If you type a “*”, it will list all the commands, otherwise it will
-		explain what the character you typed does.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>/</td>
-		<td align="justify">
-		<p>This is the “What is that on the screen?” command. A
-		“/” followed by any character that you see on the level, will tell you
-		what that character is. For instance, typing “/@” will tell you that the
-		“@” symbol represents you, the player.</td>
-	</tr>
-	<tr>
-		<td nowrap align="left" valign="top" colspan="2">
-		<p>h, H, ^H</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		&nbsp;</td>
-		<td align="justify">
-		<p align="justify">Move left. You move one space to the left. If you use
-		upper case “h”, you will continue to move left until you run into
-		something. This works for all movement commands (e.g. “L” means run in
-		direction “l”) If you use the “control” “h”, you will continue moving in
-		the specified direction until you pass something interesting or run into
-		a wall. You should experiment with this, since it is a very useful
-		command, but very difficult to describe. This also works for all movement
+        <tr>
+                <td valign="top" align="left">
+                <p>?</td>
+                <td align="justify">
+                <p align="justify">The help command. Asks for a character to give help
+                on. If you type a “*”, it will list all the commands, otherwise it will
+                explain what the character you typed does.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>/</td>
+                <td align="justify">
+                <p>This is the “What is that on the screen?” command. A
+                “/” followed by any character that you see on the level, will tell you
+                what that character is. For instance, typing “/@” will tell you that the
+                “@” symbol represents you, the player.</td>
+        </tr>
+        <tr>
+                <td nowrap align="left" valign="top" colspan="2">
+                <p>h, H, ^H</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                &nbsp;</td>
+                <td align="justify">
+                <p align="justify">Move left. You move one space to the left. If you use
+                upper case “h”, you will continue to move left until you run into
+                something. This works for all movement commands (e.g. “L” means run in
+                direction “l”) If you use the “control” “h”, you will continue moving in
+                the specified direction until you pass something interesting or run into
+                a wall. You should experiment with this, since it is a very useful
+                command, but very difficult to describe. This also works for all movement
 commands.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>j</td>
-		<td align="justify">
-		<p align="justify">Move down.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>k</td>
-		<td align="justify">
-		<p align="justify">Move up.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>l</td>
-		<td align="justify">
-		<p align="justify">Move right.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>y</td>
-		<td align="justify">
-		<p align="justify">Move diagonally up and left.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>u</td>
-		<td align="justify">
-		<p align="justify">Move diagonally up and right.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>b</td>
-		<td align="justify">
-		<p align="justify">Move diagonally down and left.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>n</td>
-		<td align="justify">
-		<p align="justify">Move diagonally down and right.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>t</td>
-		<td align="justify">
-		<p align="justify">Throw an object. This is a prefix command. When followed with a
-		direction it throws an object in the specified direction. (e.g. type
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>j</td>
+                <td align="justify">
+                <p align="justify">Move down.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>k</td>
+                <td align="justify">
+                <p align="justify">Move up.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>l</td>
+                <td align="justify">
+                <p align="justify">Move right.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>y</td>
+                <td align="justify">
+                <p align="justify">Move diagonally up and left.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>u</td>
+                <td align="justify">
+                <p align="justify">Move diagonally up and right.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>b</td>
+                <td align="justify">
+                <p align="justify">Move diagonally down and left.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>n</td>
+                <td align="justify">
+                <p align="justify">Move diagonally down and right.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>t</td>
+                <td align="justify">
+                <p align="justify">Throw an object. This is a prefix command. When followed with a
+                direction it throws an object in the specified direction. (e.g. type
 &ldquo;th&rdquo; to throw something to the
 left.)</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>f</td>
-		<td align="justify">
-		<p align="justify">Fight until someone dies. When followed with a direction this will force you to fight the creature
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>f</td>
+                <td align="justify">
+                <p align="justify">Fight until someone dies. When followed with a direction this will force you to fight the creature
 in that direction until either you or it bites the big
 one.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>m</td>
-		<td align="justify">
-		<p align="justify">Move onto something without picking it up. This will move you one
-		space in the direction you specify and, if there is an object there you
-		can pick up, it won’t do it.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>z</td>
-		<td align="justify">
-		<p align="justify">Zap prefix. Point a staff or wand in a given direction and fire it.
-		Even non-directional staves must be pointed in some direction to be
-		used.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>^</td>
-		<td align="justify">
-		<p align="justify">Identify trap command. If a trap is on your map and you can’t
-		remember what type it is, you can get rogue to remind you by getting
-		next to it and typing “^” followed by the direction that would move
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>m</td>
+                <td align="justify">
+                <p align="justify">Move onto something without picking it up. This will move you one
+                space in the direction you specify and, if there is an object there you
+                can pick up, it won’t do it.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>z</td>
+                <td align="justify">
+                <p align="justify">Zap prefix. Point a staff or wand in a given direction and fire it.
+                Even non-directional staves must be pointed in some direction to be
+                used.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>^</td>
+                <td align="justify">
+                <p align="justify">Identify trap command. If a trap is on your map and you can’t
+                remember what type it is, you can get rogue to remind you by getting
+                next to it and typing “^” followed by the direction that would move
 you on top of it.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>s</td>
-		<td align="justify">
-		<p align="justify">Search for traps and secret doors. Examine each space immediately
-		adjacent to you for the existence of a trap or secret door. There is a
-		large chance that even if there is something there, you won’t find it,
-		so you might have to search a while before you find something.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>&gt;</td>
-		<td align="justify">
-		<p>Climb down a staircase to the next level. Not surprisingly, this can only be done if you are
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>s</td>
+                <td align="justify">
+                <p align="justify">Search for traps and secret doors. Examine each space immediately
+                adjacent to you for the existence of a trap or secret door. There is a
+                large chance that even if there is something there, you won’t find it,
+                so you might have to search a while before you find something.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>&gt;</td>
+                <td align="justify">
+                <p>Climb down a staircase to the next level. Not surprisingly, this can only be done if you are
 standing on staircase.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>&lt;</td>
-		<td align="justify">
-		<p>Climb up a staircase to the level above. This can’t be done without
-		the Amulet of Yendor
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>&lt;</td>
+                <td align="justify">
+                <p>Climb up a staircase to the level above. This can’t be done without
+                the Amulet of Yendor
 in your possession.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>.</td>
-		<td align="justify">
-		<p>Rest. This is the “do nothing” command. This is good for waiting and
-		healing.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>,</td>
-		<td align="justify">
-		<p>Pick up something. This picks up whatever you are currently standing on, if you are
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>.</td>
+                <td align="justify">
+                <p>Rest. This is the “do nothing” command. This is good for waiting and
+                healing.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>,</td>
+                <td align="justify">
+                <p>Pick up something. This picks up whatever you are currently standing on, if you are
 standing on anything at all.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>i</td>
-		<td align="justify">
-		<p>Inventory. List what you are carrying in
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>i</td>
+                <td align="justify">
+                <p>Inventory. List what you are carrying in
 your pack.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>I</td>
-		<td align="justify">
-		<p>Selective inventory. Tells you what a single item in your pack is.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>q</td>
-		<td align="justify">
-		<p align="justify">Quaff one of the potions you are carrying.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>r</td>
-		<td align="justify">
-		<p align="justify">Read one of the scrolls in your pack.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>e</td>
-		<td align="justify">
-		<p align="justify">Eat food from your pack.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>w</td>
-		<td align="justify">
-		<p align="justify">Wield a weapon. Take a weapon out of your pack and carry it for use
-		in combat, replacing the one you are currently using (if any).</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>W</td>
-		<td align="justify">
-		<p align="justify">Wear armor. You can only wear one suit of armor at a time. This
-		takes extra time.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>T</td>
-		<td align="justify">
-		<p align="justify">Take armor off. You can’t remove armor that is cursed. This takes
-		extra time.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>P</td>
-		<td align="justify">
-		<p align="justify">Put on a ring. You can wear only two rings at a time (one on each
-		hand). If you aren’t wearing any rings, this command will ask you which
-		hand you want to wear it on, otherwise, it will place it on the unused
-		hand. The program assumes that you wield your sword in your right hand.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>R</td>
-		<td align="justify">
-		<p align="justify">Remove a ring. If you are only wearing one ring, this command takes
-		it off. If you are wearing two, it will ask you which one you wish to
-		remove,</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>d</td>
-		<td align="justify">
-		<p align="justify">Drop an object. Take something out of your pack and leave it lying
-		on the floor. Only one object can occupy each space. You cannot drop a
-		cursed object at all if you are wielding or wearing it.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>c</td>
-		<td align="justify">
-		<p align="justify">Call an object something. If you have a type of object in your pack
-		which you wish to remember something about, you can use the call command
-		to give a name to that type of object. This is usually used when you
-		figure out what a potion, scroll, ring, or staff is after you pick it
-		up, or when you want to remember which of those swords in your pack you
-		were wielding.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>D</td>
-		<td align="justify">
-		<p align="justify">Print out which things you’ve discovered something about. This
-		command will ask you what type of thing you are interested in. If you
-		type the character for a given type of object (<i>e.g.</i>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>I</td>
+                <td align="justify">
+                <p>Selective inventory. Tells you what a single item in your pack is.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>q</td>
+                <td align="justify">
+                <p align="justify">Quaff one of the potions you are carrying.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>r</td>
+                <td align="justify">
+                <p align="justify">Read one of the scrolls in your pack.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>e</td>
+                <td align="justify">
+                <p align="justify">Eat food from your pack.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>w</td>
+                <td align="justify">
+                <p align="justify">Wield a weapon. Take a weapon out of your pack and carry it for use
+                in combat, replacing the one you are currently using (if any).</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>W</td>
+                <td align="justify">
+                <p align="justify">Wear armor. You can only wear one suit of armor at a time. This
+                takes extra time.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>T</td>
+                <td align="justify">
+                <p align="justify">Take armor off. You can’t remove armor that is cursed. This takes
+                extra time.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>P</td>
+                <td align="justify">
+                <p align="justify">Put on a ring. You can wear only two rings at a time (one on each
+                hand). If you aren’t wearing any rings, this command will ask you which
+                hand you want to wear it on, otherwise, it will place it on the unused
+                hand. The program assumes that you wield your sword in your right hand.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>R</td>
+                <td align="justify">
+                <p align="justify">Remove a ring. If you are only wearing one ring, this command takes
+                it off. If you are wearing two, it will ask you which one you wish to
+                remove,</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>d</td>
+                <td align="justify">
+                <p align="justify">Drop an object. Take something out of your pack and leave it lying
+                on the floor. Only one object can occupy each space. You cannot drop a
+                cursed object at all if you are wielding or wearing it.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>c</td>
+                <td align="justify">
+                <p align="justify">Call an object something. If you have a type of object in your pack
+                which you wish to remember something about, you can use the call command
+                to give a name to that type of object. This is usually used when you
+                figure out what a potion, scroll, ring, or staff is after you pick it
+                up, or when you want to remember which of those swords in your pack you
+                were wielding.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>D</td>
+                <td align="justify">
+                <p align="justify">Print out which things you’ve discovered something about. This
+                command will ask you what type of thing you are interested in. If you
+                type the character for a given type of object (<i>e.g.</i>
 &ldquo;!&rdquo; for potion) it will tell you which kinds of
 that type of object you&rsquo;ve discovered (<i>i.e.</i>, figured out what they
-		are). This command works for
+                are). This command works for
 potions, scrolls, rings, and staves and
 wands.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>o</td>
-		<td align="justify">
-		<p align="justify">Examine and set options. This command is further explained in the
-		section on options.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>^R</td>
-		<td align="justify">
-		<p>Redraws the screen. Useful if spurious messages or transmission
-		errors have messed up the display.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>^P</td>
-		<td align="justify">
-		<p align="justify">Print last message. Useful when a message disappears before you can
-		read it. This only repeats the last message that was not a mistyped
-		command so that you don’t loose anything by accidentally typing the
-		wrong character instead of ^P.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top" colspan="2">
-		<p>&lt;ESCAPE&gt;</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		&nbsp;</td>
-		<td align="justify">
-		Cancel a command, prefix, or count.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>!</td>
-		<td align="justify">
-		<p align="justify">Escape to a shell for some commands.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>Q</td>
-		<td align="justify">
-		<p align="justify">Quit. Leave the game.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>S</td>
-		<td align="justify">
-		<p align="justify">Save the current game in a file. It will ask you whether you wish to
-		use the default save file.
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>o</td>
+                <td align="justify">
+                <p align="justify">Examine and set options. This command is further explained in the
+                section on options.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>^R</td>
+                <td align="justify">
+                <p>Redraws the screen. Useful if spurious messages or transmission
+                errors have messed up the display.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>^P</td>
+                <td align="justify">
+                <p align="justify">Print last message. Useful when a message disappears before you can
+                read it. This only repeats the last message that was not a mistyped
+                command so that you don’t loose anything by accidentally typing the
+                wrong character instead of ^P.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top" colspan="2">
+                <p>&lt;ESCAPE&gt;</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                &nbsp;</td>
+                <td align="justify">
+                Cancel a command, prefix, or count.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>!</td>
+                <td align="justify">
+                <p align="justify">Escape to a shell for some commands.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>Q</td>
+                <td align="justify">
+                <p align="justify">Quit. Leave the game.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>S</td>
+                <td align="justify">
+                <p align="justify">Save the current game in a file. It will ask you whether you wish to
+                use the default save file.
 <i>Caveat</i>: Rogue won&rsquo;t let you start up a copy of
 a saved game, and it removes the save file as soon as you
 start up a restored game. This is to prevent people from
@@ -637,41 +637,41 @@ saving a game just before a dangerous position and then
 restart- ing it if they die. To restore a saved game, give
 the file name as an argument to rogue. As
 in</p>
-		<p align="justify">% rogue
+                <p align="justify">% rogue
 <i>save_file</i></p>
-		<p align="justify">To restart from the default save file (see below), give its path (the -r option is ignored): </p>
-		<p align="justify">% rogue @SAVEFILE@</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>v</td>
-		<td align="justify">
-		<p align="justify">Prints the program version number.</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>)</td>
-		<td align="justify">
-		<p align="justify">Print the weapon you are currently wielding</td>
-	</tr>
-	<tr>
-		<td height="28" align="left" valign="top">
-		<p>]</td>
-		<td height="28" align="justify">
-		<p align="justify">Print the armor you are currently wearing</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>=</td>
-		<td align="justify">
-		<p align="justify">Print the rings you are currently wearing</td>
-	</tr>
-	<tr>
-		<td align="left" valign="top">
-		<p>@</td>
-		<td align="justify">
-		<p align="justify">Reprint the status line on the message line</td>
-	</tr>
+                <p align="justify">To restart from the default save file (see below), give its path (the -r option is ignored): </p>
+                <p align="justify">% rogue @SAVEFILE@</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>v</td>
+                <td align="justify">
+                <p align="justify">Prints the program version number.</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>)</td>
+                <td align="justify">
+                <p align="justify">Print the weapon you are currently wielding</td>
+        </tr>
+        <tr>
+                <td height="28" align="left" valign="top">
+                <p>]</td>
+                <td height="28" align="justify">
+                <p align="justify">Print the armor you are currently wearing</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>=</td>
+                <td align="justify">
+                <p align="justify">Print the rings you are currently wearing</td>
+        </tr>
+        <tr>
+                <td align="left" valign="top">
+                <p>@</td>
+                <td align="justify">
+                <p align="justify">Reprint the status line on the message line</td>
+        </tr>
 </table>
 
 </div>
@@ -742,41 +742,41 @@ different armor protection. The higher the armor protection, the more protection
 monsters. Here is a list of the various armor types and
 their normal armor protection:</p>
 <div align="center">
-	<table border="1" cellspacing="3" cellpadding="3" id="table4" style="border-collapse: collapse">
-		<tr>
-			<th><i>Type</i></th>
-			<th><i>Protection</i></th>
-		</tr>
-		<tr>
-			<td>None</td>
-			<td align="center">0</td>
-		</tr>
-		<tr>
-			<td>Leather armor</td>
-			<td align="center">2</td>
-		</tr>
-		<tr>
-			<td>Studded leather / Ring mail</td>
-			<td align="center">3</td>
-		</tr>
-		<tr>
-			<td>Scale mail </td>
-			<td align="center">4</td>
-		</tr>
-		<tr>
-			<td>Chain mail&nbsp; </td>
-			<td align="center">5</td>
-		</tr>
-		<tr>
-			<td>Banded mail / Splint mail</td>
-			<td align="center">6</td>
-		</tr>
-		<tr>
-			<td>Plate mail&nbsp;&nbsp;&nbsp;&nbsp; </td>
-			<td align="center">7</td>
-		</tr>
-	</table>
-	<p>&nbsp;</div>
+        <table border="1" cellspacing="3" cellpadding="3" id="table4" style="border-collapse: collapse">
+                <tr>
+                        <th><i>Type</i></th>
+                        <th><i>Protection</i></th>
+                </tr>
+                <tr>
+                        <td>None</td>
+                        <td align="center">0</td>
+                </tr>
+                <tr>
+                        <td>Leather armor</td>
+                        <td align="center">2</td>
+                </tr>
+                <tr>
+                        <td>Studded leather / Ring mail</td>
+                        <td align="center">3</td>
+                </tr>
+                <tr>
+                        <td>Scale mail </td>
+                        <td align="center">4</td>
+                </tr>
+                <tr>
+                        <td>Chain mail&nbsp; </td>
+                        <td align="center">5</td>
+                </tr>
+                <tr>
+                        <td>Banded mail / Splint mail</td>
+                        <td align="center">6</td>
+                </tr>
+                <tr>
+                        <td>Plate mail&nbsp;&nbsp;&nbsp;&nbsp; </td>
+                        <td align="center">7</td>
+                </tr>
+        </table>
+        <p>&nbsp;</div>
 <p align="justify">
 If a piece of armor is enchanted, its
 armor protection will be higher than normal. If a suit of
@@ -894,8 +894,8 @@ ignored.</p>
 <p align="justify"><b>terse</b>
 [<i>noterse</i>]</p>
 <blockquote>
-	<p align="justify">
-	Useful for those who are tired of the
+        <p align="justify">
+        Useful for those who are tired of the
 sometimes lengthy messages of rogue. This is a useful option
 for playing on slow terminals, so this option defaults to
 <i>terse</i> if you are on a slow (1200 baud or under)
@@ -905,7 +905,7 @@ terminal.</p>
 <p align="justify"><b>jump</b>
 [<i>nojump</i>]</p>
 <blockquote>
-	<p align="justify">If this option is set, running moves will
+        <p align="justify">If this option is set, running moves will
 not be displayed until you reach the end of the move. This
 saves considerable cpu and display time. This option
 defaults to <i>jump</i> if you are using a slow
@@ -914,14 +914,14 @@ terminal.</p>
 <p align="justify"><b>flush</b>
 [<i>noflush</i>]</p>
 <blockquote>
-	<p align="justify">All typeahead is thrown away after each round of battle. This is useful for those who type far
+        <p align="justify">All typeahead is thrown away after each round of battle. This is useful for those who type far
 ahead and then watch in dismay as a Bat kills
 them.</p>
 </blockquote>
 <p align="justify"><b>seefloor</b>
 [<i>seefloor</i>]</p>
 <blockquote>
-	<p align="justify">Display the floor around you on the screen
+        <p align="justify">Display the floor around you on the screen
 as you move through dark rooms. Due to the amount of
 characters generated, this option defaults to
 <i>noseefloor</i> if you are using a slow
@@ -930,7 +930,7 @@ terminal.</p>
 <p align="justify"><b>passgo</b>
 [<i>nopassgo</i>]</p>
 <blockquote>
-	<p align="justify">Follow turnings in passageways. If you run
+        <p align="justify">Follow turnings in passageways. If you run
 in a pas- sage and you run into stone or a wall, rogue will
 see if it can turn to the right or left. If it can only turn
 one way, it will turn that way. If it can turn either or
@@ -941,14 +941,14 @@ slightly confusing occurrences which is why it defaults to
 <p align="justify"><b>tombstone</b>
 [<i>tombstone</i>]</p>
 <blockquote>
-	<p align="justify">Print out the tombstone at the end if you
+        <p align="justify">Print out the tombstone at the end if you
 get killed. This is nice but slow, so you can turn it off if
 you like.</p>
 </blockquote>
 <p align="justify"><b>inven</b>
 [<i>overwrite</i>]</p>
 <blockquote>
-	<p align="justify">Inventory type. This can have one of three
+        <p align="justify">Inventory type. This can have one of three
 values: <i>overwrite</i>, <i>slow</i>, or <i>clear</i>. With
 <i>overwrite</i> the top lines of the map are overwritten
 with the list when inventory is requested or when
@@ -965,21 +965,21 @@ capabilities; otherwise the default is <i>overwrite</i>.</p>
 <p align="justify"><b>name</b> [account
 name]</p>
 <blockquote>
-	<p align="justify">This is the name of your character. It is
+        <p align="justify">This is the name of your character. It is
 used if you get on the top ten scorer&rsquo;s
 list.</p>
 </blockquote>
 <p align="justify"><b>fruit</b>
 [<i>slime-mold</i>]</p>
 <blockquote>
-	<p align="justify">This should hold the name of a fruit that
+        <p align="justify">This should hold the name of a fruit that
 you enjoy eating. It is basically a whimsy that rogue uses
 in a couple of places.</p>
 </blockquote>
 <p align="justify"><b>file</b>
 [<i>~/.rogue.save</i>]</p>
 <blockquote>
-	<p align="justify">The default file name for saving the game.
+        <p align="justify">The default file name for saving the game.
 If your phone is hung up by accident, rogue will
 automatically save the game in this file. The file name may
 start with the special character &ldquo;~&rdquo; which
@@ -1035,36 +1035,36 @@ maintained by <a href="https://github.com/lcn2">Landon Curt Noll</a>.</p>
 the <b>wizard mode</b> password may be found in a <i>C comment</i> in that GitHub repo. :-)</p>
 
 <table border="0" width="100%" cellspacing="3" cellpadding="0" id="table5">
-	<tr>
-		<td align="right" valign="top"><sup>†</sup></td>
-		<td>UNIX is a registered trademark of The Open Group</td>
-	</tr>
-	<tr>
-		<td align="right" valign="top"><sup>1</sup></td>
-		<td>As opposed to pseudo English sentences.</td>
-	</tr>
-	<tr>
-		<td align="right" valign="top"><sup>2</sup></td>
-		<td>A minimum screen size of 24 lines by 80 columns is required. If the
-		screen is larger, only the 24x80 section
+        <tr>
+                <td align="right" valign="top"><sup>†</sup></td>
+                <td>UNIX is a registered trademark of The Open Group</td>
+        </tr>
+        <tr>
+                <td align="right" valign="top"><sup>1</sup></td>
+                <td>As opposed to pseudo English sentences.</td>
+        </tr>
+        <tr>
+                <td align="right" valign="top"><sup>2</sup></td>
+                <td>A minimum screen size of 24 lines by 80 columns is required. If the
+                screen is larger, only the 24x80 section
 will be used for the map.</td>
-	</tr>
-	<tr>
-		<td align="right" valign="top"><sup>3</sup></td>
-		<td>Actually, it's a dialect spoken only by the twenty-seven members of
-		a tribe in Outer Mongolia, but you're not supposed to know that.</td>
-	</tr>
-	<tr>
-		<td align="right" valign="top"><sup>4</sup></td>
-		<td>For those of you who use the Bourne shell sh (1), the commands would be<p>$ ROGUEOPTS=&quot;jump,noterse,name=Blue Meanie&quot;<br>
+        </tr>
+        <tr>
+                <td align="right" valign="top"><sup>3</sup></td>
+                <td>Actually, it's a dialect spoken only by the twenty-seven members of
+                a tribe in Outer Mongolia, but you're not supposed to know that.</td>
+        </tr>
+        <tr>
+                <td align="right" valign="top"><sup>4</sup></td>
+                <td>For those of you who use the Bourne shell sh (1), the commands would be<p>$ ROGUEOPTS=&quot;jump,noterse,name=Blue Meanie&quot;<br>
 $ export ROGUEOPTS<br>
 &nbsp;</td>
-	</tr>
-	<tr>
-		<td align="right" valign="top"><sup>5</sup></td>
-		<td>The Dungeon's wizard is named Wally the Wonder Badger. Invocations
-		should be accompanied by a sizable donation.</td>
-	</tr>
+        </tr>
+        <tr>
+                <td align="right" valign="top"><sup>5</sup></td>
+                <td>The Dungeon's wizard is named Wally the Wonder Badger. Invocations
+                should be accompanied by a sizable donation.</td>
+        </tr>
 </table>
 </body>
 </html>

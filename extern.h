@@ -1,7 +1,7 @@
 /*
  * Widely used defines and extern statements
  *
- * @(#)extern.h	4.35 (Berkeley) 02/05/99
+ * @(#)extern.h 4.35 (Berkeley) 02/05/99
  *
  * Rogue: Exploring the Dungeons of Doom
  * Copyright (C) 1980-1983, 1985, 1999 Michael Toy, Ken Arnold and Glenn Wichman
@@ -31,7 +31,7 @@
 #  if defined(NON_BSD_RN_GENERATOR)
 /*
  * NOTE: The RN is a poor way to generate pseudo-random numbers.
- *	 Worse, the RN value limits the seed value to a 16-bit pseudo-random number.
+ *       Worse, the RN value limits the seed value to a 16-bit pseudo-random number.
  */
 #    define RN (((seed = seed * 11109 + 13849) >> 16) & 0xffff)
 #  else
@@ -59,18 +59,18 @@
 #  define PFBUF_LEN (2 * MAXSTR)
 extern int got_ltc, in_shell;
 extern int wizard;
-extern char fruit[MAXSTR + 1];	  /* +1 for paranoia */
+extern char fruit[MAXSTR + 1];    /* +1 for paranoia */
 extern char prbuf[PFBUF_LEN + 1]; /* +1 for paranoia */
 extern int orig_dsusp;
 extern FILE *scoreboard;
 extern int numscores;
 extern char *Numname;
 extern int allscore;
-extern char home[MAXSTR + 1];	    /* home path plus trailing /, +1 for paranoia */
+extern char home[MAXSTR + 1];       /* home path plus trailing /, +1 for paranoia */
 extern char lock_path[MAXSTR + 1];  /* rogue lock file path, +1 for paranoia */
 extern char file_name[MAXSTR + 1];  /* rogue save file path, +1 for paranoia */
 extern char score_path[MAXSTR + 1]; /* rogue score file path, +1 for paranoia */
-extern int signal_quit;		    /* True if terminating signal will quit the game, False will save game state */
+extern int signal_quit;             /* True if terminating signal will quit the game, False will save game state */
 
 /*
  * Function types

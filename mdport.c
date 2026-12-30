@@ -70,7 +70,7 @@ static int final_newline = 0; /* number calls to endwin_and_ncurses_cleanup() */
  * We do NOT want to include rogue.h in mdport.c, so we
  * duplicate the mdport.c required externs below.
  */
-extern WINDOW *hw;		/* used as a scratch window, or NULL */
+extern WINDOW *hw;              /* used as a scratch window, or NULL */
 extern void resetltchars(void); /* Reset the local tty chars to original values */
 extern void tstp(int ignored);
 extern void quit(int sig);
@@ -96,7 +96,7 @@ ncurses_delete(void)
     delwin(stdscr);
     delwin(curscr);
     if (hw != NULL) {
-	delwin(hw);
+        delwin(hw);
     }
 }
 
@@ -119,29 +119,29 @@ endwin_and_ncurses_cleanup(void)
      */
     if (stdscr != NULL && !isendwin()) {
 
-	/*
-	 * move to corner of window
-	 */
-	mvcur(0, COLS - 1, LINES - 1, 0);
+        /*
+         * move to corner of window
+         */
+        mvcur(0, COLS - 1, LINES - 1, 0);
 
-	/*
-	 * turn on echo and turn off raw
-	 */
-	(void)echo();
-	(void)noraw();
+        /*
+         * turn on echo and turn off raw
+         */
+        (void)echo();
+        (void)noraw();
 
-	/*
-	 * clean up and delete curses
-	 */
-	(void)endwin();
-	ncurses_delete();
+        /*
+         * clean up and delete curses
+         */
+        (void)endwin();
+        ncurses_delete();
     }
 
     /*
      * turn off raw mode
      *
      * NOTE: We need to explicitly enable canonical mode, and echo
-     *	     in case isendwin() was false while in raw mode.
+     *       in case isendwin() was false while in raw mode.
      */
     resetltchars();
     tcgetattr(STDIN_FILENO, &current);
@@ -153,15 +153,15 @@ endwin_and_ncurses_cleanup(void)
      * output newline only once, even if this function is called several times
      *
      * NOTE: This function might be called via the atexit(3) facility, or as
-     *	     a result of a signal handler, or both.  As a result we have
-     *	     to guard against multiple calls to this function.
+     *       a result of a signal handler, or both.  As a result we have
+     *       to guard against multiple calls to this function.
      */
     if (final_newline == 0) {
-	putchar('\n');
+        putchar('\n');
     }
     ++final_newline;
     if (final_newline <= 0) {
-	final_newline = 1; /* paranoia */
+        final_newline = 1; /* paranoia */
     }
     fflush(stdout);
 }
@@ -478,13 +478,13 @@ md_normaluser(void)
     uid_t realuid = getuid();
 
     if (setregid(realgid, realgid) != 0) {
-	perror("Could not drop setgid privileges.  Aborting.");
-	exit(40); /*coo*/
+        perror("Could not drop setgid privileges.  Aborting.");
+        exit(40); /*coo*/
     }
 
     if (setreuid(realuid, realuid) != 0) {
-	perror("Could not drop setuid privileges.  Aborting.");
-	exit(41);
+        perror("Could not drop setuid privileges.  Aborting.");
+        exit(41);
     }
 }
 
@@ -515,8 +515,8 @@ md_getusername(void)
 
     /* POSIX Shell has priority, then O/S specific methods */
     if ((l = getenv("LOGNAME")) != NULL) {
-	strlcpy(login, l, MAX_USERNAME);
-	return (login);
+        strlcpy(login, l, MAX_USERNAME);
+        return (login);
     }
 
     pw = getpwuid(getuid());
@@ -524,13 +524,13 @@ md_getusername(void)
     l = (pw != NULL) ? pw->pw_name : NULL;
 
     if ((l == NULL) || (*l == '\0')) {
-	if ((l = getenv("USERNAME")) == NULL) {
-	    if ((l = getenv("LOGNAME")) == NULL) {
-		if ((l = getenv("USER")) == NULL) {
-		    l = "nobody";
-		}
-	    }
-	}
+        if ((l = getenv("USERNAME")) == NULL) {
+            if ((l = getenv("LOGNAME")) == NULL) {
+                if ((l = getenv("USER")) == NULL) {
+                    l = "nobody";
+                }
+            }
+        }
     }
 
     strlcpy(login, l, MAX_USERNAME);
@@ -554,22 +554,22 @@ md_gethomedir(void)
     h = (pw != NULL) ? pw->pw_dir : NULL;
 
     if (h != NULL && strcmp(h, "/") == 0) {
-	h = NULL;
+        h = NULL;
     }
     homedir[0] = 0;
 
     if ((h == NULL) || (*h == '\0')) {
-	if ((h = getenv("HOME")) == NULL) {
-	    if ((h = getenv("HOMEDRIVE")) == NULL) {
-		h = "";
-	    } else {
-		strlcpy(homedir, h, PATH_MAX);
+        if ((h = getenv("HOME")) == NULL) {
+            if ((h = getenv("HOMEDRIVE")) == NULL) {
+                h = "";
+            } else {
+                strlcpy(homedir, h, PATH_MAX);
 
-		if ((h = getenv("HOMEPATH")) == NULL) {
-		    h = "";
-		}
-	    }
-	}
+                if ((h = getenv("HOMEPATH")) == NULL) {
+                    h = "";
+                }
+            }
+        }
     }
 
     len = strlen(homedir);
@@ -577,8 +577,8 @@ md_gethomedir(void)
     len = strlen(homedir);
 
     if ((len > 0) && (homedir[len - 1] != slash)) {
-	homedir[len] = slash;
-	homedir[len + 1] = 0;
+        homedir[len] = slash;
+        homedir[len + 1] = 0;
     }
 
     return (homedir);
@@ -600,13 +600,13 @@ md_getshell(void)
     pw = getpwuid(getuid());
     s = (pw != NULL) ? pw->pw_shell : NULL;
     if ((s == NULL) || (*s == '\0')) {
-	if ((s = getenv("COMSPEC")) == NULL) {
-	    if ((s = getenv("SHELL")) == NULL) {
-		if ((s = getenv("SystemRoot")) == NULL) {
-		    s = def;
-		}
-	    }
-	}
+        if ((s = getenv("COMSPEC")) == NULL) {
+            if ((s = getenv("SHELL")) == NULL) {
+                if ((s = getenv("SystemRoot")) == NULL) {
+                    s = def;
+                }
+            }
+        }
     }
 
     strlcpy(shell, s, PATH_MAX);
@@ -636,58 +636,58 @@ md_shellescape(void)
     sh = md_getshell();
 
     while ((pid = fork()) < 0) {
-	sleep(1);
+        sleep(1);
     }
 
     if (pid == 0) /* Shell Process */
     {
-	/*
-	 * Set back to original user, just in case
-	 */
-	md_normaluser();
-	execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", NULL);
-	perror("No shelly");
-	_exit(42);
+        /*
+         * Set back to original user, just in case
+         */
+        md_normaluser();
+        execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", NULL);
+        perror("No shelly");
+        _exit(42);
     } else /* Application */
     {
 
-	/*
-	 * temporarily disable SIGHUP, SIGINT, SIGQUIT, and SIGTERM
-	 */
+        /*
+         * temporarily disable SIGHUP, SIGINT, SIGQUIT, and SIGTERM
+         */
 #if defined(SIGHUP)
-	sig_hup = signal(SIGHUP, SIG_IGN);
+        sig_hup = signal(SIGHUP, SIG_IGN);
 #endif
 #if defined(SIGINT)
-	sig_int = signal(SIGINT, SIG_IGN);
+        sig_int = signal(SIGINT, SIG_IGN);
 #endif
 #if defined(SIGQUIT)
-	sig_quit = signal(SIGQUIT, SIG_IGN);
+        sig_quit = signal(SIGQUIT, SIG_IGN);
 #endif
 #if defined(SIGTERM)
-	sig_term = signal(SIGTERM, SIG_IGN);
+        sig_term = signal(SIGTERM, SIG_IGN);
 #endif
 
-	/*
-	 * wait for the child process to complete
-	 */
-	while (wait(&ret_status) != pid) {
-	    continue;
-	}
+        /*
+         * wait for the child process to complete
+         */
+        while (wait(&ret_status) != pid) {
+            continue;
+        }
 
-	/*
-	 * restore SIGHUP, SIGINT, SIGQUIT, and SIGTERM
-	 */
+        /*
+         * restore SIGHUP, SIGINT, SIGQUIT, and SIGTERM
+         */
 #if defined(SIGINT)
-	signal(SIGINT, sig_hup);
+        signal(SIGINT, sig_hup);
 #endif
 #if defined(SIGINT)
-	signal(SIGINT, sig_int);
+        signal(SIGINT, sig_int);
 #endif
 #if defined(SIGQUIT)
-	signal(SIGQUIT, sig_quit);
+        signal(SIGQUIT, sig_quit);
 #endif
 #if defined(SIGTERM)
-	signal(SIGTERM, sig_term);
+        signal(SIGTERM, sig_term);
 #endif
     }
     return (ret_status);
@@ -699,7 +699,7 @@ directory_exists(char *dirname)
     struct stat sb;
 
     if (stat(dirname, &sb) == 0) { /* path exists */
-	return (sb.st_mode & S_IFDIR);
+        return (sb.st_mode & S_IFDIR);
     }
 
     return (0);
@@ -717,9 +717,9 @@ md_getrealname(uid_t uid)
     memset(uidstr, 0, sizeof(uidstr)); /* paranoia */
     pw = getpwuid(uid);
     if (pw == NULL || pw->pw_name == NULL || pw->pw_name[0] == '\0') {
-	/* unknown uid, or failed to find login username, so return uid as a string */
-	snprintf(uidstr, MAX_USERNAME, "%d", uid);
-	return uidstr;
+        /* unknown uid, or failed to find login username, so return uid as a string */
+        snprintf(uidstr, MAX_USERNAME, "%d", uid);
+        return uidstr;
     }
 
     /*
@@ -741,45 +741,45 @@ md_getpass(char *prompt)
     fflush(stdout);
     /* If we can't prompt, abort */
     if (fputs(prompt, stderr) < 0) {
-	*p = '\0';
-	return NULL;
+        *p = '\0';
+        return NULL;
     }
 
     for (;;) {
-	/* Get a character with no echo */
-	c = _getch();
+        /* Get a character with no echo */
+        c = _getch();
 
-	/* Exit on interrupt (^c or ^break) */
-	if (c == '\003' || c == 0x100) {
-	    exit(43);
-	}
+        /* Exit on interrupt (^c or ^break) */
+        if (c == '\003' || c == 0x100) {
+            exit(43);
+        }
 
-	/* Terminate on end of line or file (^j, ^m, ^d, ^z) */
-	if (c == '\r' || c == '\n' || c == '\004' || c == '\032') {
-	    break;
-	}
+        /* Terminate on end of line or file (^j, ^m, ^d, ^z) */
+        if (c == '\r' || c == '\n' || c == '\004' || c == '\032') {
+            break;
+        }
 
-	/* Back up on backspace */
-	if (c == '\b') {
-	    if (count) {
-		count--;
-	    } else if (p > password_buffer) {
-		p--;
-	    }
-	    continue;
-	}
+        /* Back up on backspace */
+        if (c == '\b') {
+            if (count) {
+                count--;
+            } else if (p > password_buffer) {
+                p--;
+            }
+            continue;
+        }
 
-	/* Ignore DOS extended characters */
-	if ((c & 0xff) != c) {
-	    continue;
-	}
+        /* Ignore DOS extended characters */
+        if ((c & 0xff) != c) {
+            continue;
+        }
 
-	/* Add to password if it isn't full */
-	if (p < password_buffer + max_length - 1) {
-	    *p++ = (char)c;
-	} else {
-	    count++;
-	}
+        /* Add to password if it isn't full */
+        if (p < password_buffer + max_length - 1) {
+            *p++ = (char)c;
+        } else {
+            count++;
+        }
     }
     *p = '\0';
 
@@ -920,255 +920,255 @@ md_setsuspchar(int c)
 
     Interix Console (raw, ncurses)
     ==============================
-    normal	shift		ctrl	    alt
-    ESC [D,	ESC F^,		ESC [D,	    ESC [D	    /# Left	    #/
-    ESC [C,	ESC F$,		ESC [C,	    ESC [C	    /# Right	    #/
-    ESC [A,	ESC F-,		local win,  ESC [A	    /# Up	    #/
-    ESC [B,	ESC F+,		local win,  ESC [B	    /# Down	    #/
-    ESC [H,	ESC [H,		ESC [H,	    ESC [H	    /# Home	    #/
-    ESC [S,	local win,	ESC [S,	    ESC [S	    /# Page Up	    #/
-    ESC [T,	local win,	ESC [T,	    ESC [T	    /# Page Down    #/
-    ESC [U,	ESC [U,		ESC [U,	    ESC [U	    /# End	    #/
-    ESC [D,	ESC F^,		ESC [D,	    O		    /# Keypad Left  #/
-    ESC [C,	ESC F$,		ESC [C,	    O		    /# Keypad Right #/
-    ESC [A,	ESC [A,		ESC [-1,    O		    /# Keypad Up    #/
-    ESC [B,	ESC [B,		ESC [-2,    O		    /# Keypad Down  #/
-    ESC [H,	ESC [H,		ESC [-263,  O		    /# Keypad Home  #/
-    ESC [S,	ESC [S,		ESC [-19,   O		    /# Keypad PgUp  #/
-    ESC [T,	ESC [T,		ESC [-20,   O		    /# Keypad PgDn  #/
-    ESC [U,	ESC [U,		ESC [-21,   O		    /# Keypad End   #/
-    nothing,	nothing,	nothing,    O		    /# Kaypad 5     #/
+    normal      shift           ctrl        alt
+    ESC [D,     ESC F^,         ESC [D,     ESC [D          /# Left         #/
+    ESC [C,     ESC F$,         ESC [C,     ESC [C          /# Right        #/
+    ESC [A,     ESC F-,         local win,  ESC [A          /# Up           #/
+    ESC [B,     ESC F+,         local win,  ESC [B          /# Down         #/
+    ESC [H,     ESC [H,         ESC [H,     ESC [H          /# Home         #/
+    ESC [S,     local win,      ESC [S,     ESC [S          /# Page Up      #/
+    ESC [T,     local win,      ESC [T,     ESC [T          /# Page Down    #/
+    ESC [U,     ESC [U,         ESC [U,     ESC [U          /# End          #/
+    ESC [D,     ESC F^,         ESC [D,     O               /# Keypad Left  #/
+    ESC [C,     ESC F$,         ESC [C,     O               /# Keypad Right #/
+    ESC [A,     ESC [A,         ESC [-1,    O               /# Keypad Up    #/
+    ESC [B,     ESC [B,         ESC [-2,    O               /# Keypad Down  #/
+    ESC [H,     ESC [H,         ESC [-263,  O               /# Keypad Home  #/
+    ESC [S,     ESC [S,         ESC [-19,   O               /# Keypad PgUp  #/
+    ESC [T,     ESC [T,         ESC [-20,   O               /# Keypad PgDn  #/
+    ESC [U,     ESC [U,         ESC [-21,   O               /# Keypad End   #/
+    nothing,    nothing,        nothing,    O               /# Kaypad 5     #/
 
     Interix Console (term=interix, ncurses)
     ==============================
-    KEY_LEFT,	ESC F^,		KEY_LEFT,   KEY_LEFT	    /# Left	    #/
-    KEY_RIGHT,	ESC F$,		KEY_RIGHT,  KEY_RIGHT	    /# Right	    #/
-    KEY_UP,	0x146,		local win,  KEY_UP	    /# Up	    #/
-    KEY_DOWN,	0x145,		local win,  KEY_DOWN	    /# Down	    #/
-    ESC [H,	ESC [H,		ESC [H,	    ESC [H	    /# Home	    #/
-    KEY_PPAGE,	local win,	KEY_PPAGE,  KEY_PPAGE	    /# Page Up	    #/
-    KEY_NPAGE,	local win,	KEY_NPAGE,  KEY_NPAGE	    /# Page Down    #/
-    KEY_LL,	KEY_LL,		KEY_LL,	    KEY_LL	    /# End	    #/
-    KEY_LEFT,	ESC F^,		ESC [-4,    O		    /# Keypad Left  #/
-    KEY_RIGHT,	ESC F$,		ESC [-3,    O		    /# Keypad Right #/
-    KEY_UP,	KEY_UP,		ESC [-1,    O		    /# Keypad Up    #/
-    KEY_DOWN,	KEY_DOWN,	ESC [-2,    O		    /# Keypad Down  #/
-    ESC [H,	ESC [H,		ESC [-263,  O		    /# Keypad Home  #/
-    KEY_PPAGE,	KEY_PPAGE,	ESC [-19,   O		    /# Keypad PgUp  #/
-    KEY_NPAGE,	KEY_NPAGE,	ESC [-20,   O		    /# Keypad PgDn  #/
-    KEY_LL,	KEY_LL,		ESC [-21,   O		    /# Keypad End   #/
-    nothing,	nothing,	nothing,    O		    /# Keypad 5     #/
+    KEY_LEFT,   ESC F^,         KEY_LEFT,   KEY_LEFT        /# Left         #/
+    KEY_RIGHT,  ESC F$,         KEY_RIGHT,  KEY_RIGHT       /# Right        #/
+    KEY_UP,     0x146,          local win,  KEY_UP          /# Up           #/
+    KEY_DOWN,   0x145,          local win,  KEY_DOWN        /# Down         #/
+    ESC [H,     ESC [H,         ESC [H,     ESC [H          /# Home         #/
+    KEY_PPAGE,  local win,      KEY_PPAGE,  KEY_PPAGE       /# Page Up      #/
+    KEY_NPAGE,  local win,      KEY_NPAGE,  KEY_NPAGE       /# Page Down    #/
+    KEY_LL,     KEY_LL,         KEY_LL,     KEY_LL          /# End          #/
+    KEY_LEFT,   ESC F^,         ESC [-4,    O               /# Keypad Left  #/
+    KEY_RIGHT,  ESC F$,         ESC [-3,    O               /# Keypad Right #/
+    KEY_UP,     KEY_UP,         ESC [-1,    O               /# Keypad Up    #/
+    KEY_DOWN,   KEY_DOWN,       ESC [-2,    O               /# Keypad Down  #/
+    ESC [H,     ESC [H,         ESC [-263,  O               /# Keypad Home  #/
+    KEY_PPAGE,  KEY_PPAGE,      ESC [-19,   O               /# Keypad PgUp  #/
+    KEY_NPAGE,  KEY_NPAGE,      ESC [-20,   O               /# Keypad PgDn  #/
+    KEY_LL,     KEY_LL,         ESC [-21,   O               /# Keypad End   #/
+    nothing,    nothing,        nothing,    O               /# Keypad 5     #/
 
     Cygwin Console (raw, ncurses)
     ==============================
-    normal	shift		ctrl	    alt
-    ESC [D,	ESC [D,		ESC [D,	    ESC ESC [D	    /# Left	    #/
-    ESC [C,	ESC [C,		ESC [C,	    ESC ESC [C	    /# Rght	    #/
-    ESC [A,	ESC [A,		ESC [A,	    ESC ESC [A	    /# Up	    #/
-    ESC [B,	ESC [B,		ESC [B,	    ESC ESC [B	    /# Down	    #/
-    ESC [1~,	ESC [1~,	ESC [1~,    ESC ESC [1~	    /# Home	    #/
-    ESC [5~,	ESC [5~,	ESC [5~,    ESC ESC [5~	    /# Page Up	    #/
-    ESC [6~,	ESC [6~,	ESC [6~,    ESC ESC [6~	    /# Page Down    #/
-    ESC [4~,	ESC [4~,	ESC [4~,    ESC ESC [4~	    /# End	    #/
-    ESC [D,	ESC [D,		ESC [D,	    ESC ESC [D,O    /# Keypad Left  #/
-    ESC [C,	ESC [C,		ESC [C,	    ESC ESC [C,O    /# Keypad Right #/
-    ESC [A,	ESC [A,		ESC [A,	    ESC ESC [A,O    /# Keypad Up    #/
-    ESC [B,	ESC [B,		ESC [B,	    ESC ESC [B,O    /# Keypad Down  #/
-    ESC [1~,	ESC [1~,	ESC [1~,    ESC ESC [1~,O   /# Keypad Home  #/
-    ESC [5~,	ESC [5~,	ESC [5~,    ESC ESC [5~,O   /# Keypad PgUp  #/
-    ESC [6~,	ESC [6~,	ESC [6~,    ESC ESC [6~,O   /# Keypad PgDn  #/
-    ESC [4~,	ESC [4~,	ESC [4~,    ESC ESC [4~,O   /# Keypad End   #/
-    ESC [-71,	nothing,	nothing,    O	            /# Keypad 5	    #/
+    normal      shift           ctrl        alt
+    ESC [D,     ESC [D,         ESC [D,     ESC ESC [D      /# Left         #/
+    ESC [C,     ESC [C,         ESC [C,     ESC ESC [C      /# Rght         #/
+    ESC [A,     ESC [A,         ESC [A,     ESC ESC [A      /# Up           #/
+    ESC [B,     ESC [B,         ESC [B,     ESC ESC [B      /# Down         #/
+    ESC [1~,    ESC [1~,        ESC [1~,    ESC ESC [1~     /# Home         #/
+    ESC [5~,    ESC [5~,        ESC [5~,    ESC ESC [5~     /# Page Up      #/
+    ESC [6~,    ESC [6~,        ESC [6~,    ESC ESC [6~     /# Page Down    #/
+    ESC [4~,    ESC [4~,        ESC [4~,    ESC ESC [4~     /# End          #/
+    ESC [D,     ESC [D,         ESC [D,     ESC ESC [D,O    /# Keypad Left  #/
+    ESC [C,     ESC [C,         ESC [C,     ESC ESC [C,O    /# Keypad Right #/
+    ESC [A,     ESC [A,         ESC [A,     ESC ESC [A,O    /# Keypad Up    #/
+    ESC [B,     ESC [B,         ESC [B,     ESC ESC [B,O    /# Keypad Down  #/
+    ESC [1~,    ESC [1~,        ESC [1~,    ESC ESC [1~,O   /# Keypad Home  #/
+    ESC [5~,    ESC [5~,        ESC [5~,    ESC ESC [5~,O   /# Keypad PgUp  #/
+    ESC [6~,    ESC [6~,        ESC [6~,    ESC ESC [6~,O   /# Keypad PgDn  #/
+    ESC [4~,    ESC [4~,        ESC [4~,    ESC ESC [4~,O   /# Keypad End   #/
+    ESC [-71,   nothing,        nothing,    O               /# Keypad 5     #/
 
     Cygwin Console (term=cygwin, ncurses)
     ==============================
-    KEY_LEFT,	KEY_LEFT,	KEY_LEFT,   ESC-260	    /# Left	    #/
-    KEY_RIGHT,	KEY_RIGHT,	KEY_RIGHT,  ESC-261	    /# Rght	    #/
-    KEY_UP,	KEY_UP,		KEY_UP,	    ESC-259	    /# Up	    #/
-    KEY_DOWN,	KEY_DOWN,	KEY_DOWN,   ESC-258	    /# Down	    #/
-    KEY_HOME,	KEY_HOME,	KEY_HOME,   ESC-262	    /# Home	    #/
-    KEY_PPAGE,	KEY_PPAGE,	KEY_PPAGE,  ESC-339	    /# Page Up	    #/
-    KEY_NPAGE,	KEY_NPAGE,	KEY_NPAGE,  ESC-338	    /# Page Down    #/
-    KEY_END,	KEY_END,	KEY_END,    ESC-360	    /# End	    #/
-    KEY_LEFT,	KEY_LEFT,	KEY_LEFT,   ESC-260,O	    /# Keypad Left  #/
-    KEY_RIGHT,	KEY_RIGHT,	KEY_RIGHT,  ESC-261,O	    /# Keypad Right #/
-    KEY_UP,	KEY_UP,		KEY_UP,	    ESC-259,O       /# Keypad Up    #/
-    KEY_DOWN,	KEY_DOWN,	KEY_DOWN,   ESC-258,O       /# Keypad Down  #/
-    KEY_HOME,	KEY_HOME,	KEY_HOME,   ESC-262,O       /# Keypad Home  #/
-    KEY_PPAGE,	KEY_PPAGE,	KEY_PPAGE,  ESC-339,O	    /# Keypad PgUp  #/
-    KEY_NPAGE,	KEY_NPAGE,	KEY_NPAGE,  ESC-338,O	    /# Keypad PgDn  #/
-    KEY_END,	KEY_END,	KEY_END,    ESC-360,O       /# Keypad End   #/
-    ESC [G,	nothing,	nothing,    O	            /# Keypad 5	    #/
+    KEY_LEFT,   KEY_LEFT,       KEY_LEFT,   ESC-260         /# Left         #/
+    KEY_RIGHT,  KEY_RIGHT,      KEY_RIGHT,  ESC-261         /# Rght         #/
+    KEY_UP,     KEY_UP,         KEY_UP,     ESC-259         /# Up           #/
+    KEY_DOWN,   KEY_DOWN,       KEY_DOWN,   ESC-258         /# Down         #/
+    KEY_HOME,   KEY_HOME,       KEY_HOME,   ESC-262         /# Home         #/
+    KEY_PPAGE,  KEY_PPAGE,      KEY_PPAGE,  ESC-339         /# Page Up      #/
+    KEY_NPAGE,  KEY_NPAGE,      KEY_NPAGE,  ESC-338         /# Page Down    #/
+    KEY_END,    KEY_END,        KEY_END,    ESC-360         /# End          #/
+    KEY_LEFT,   KEY_LEFT,       KEY_LEFT,   ESC-260,O       /# Keypad Left  #/
+    KEY_RIGHT,  KEY_RIGHT,      KEY_RIGHT,  ESC-261,O       /# Keypad Right #/
+    KEY_UP,     KEY_UP,         KEY_UP,     ESC-259,O       /# Keypad Up    #/
+    KEY_DOWN,   KEY_DOWN,       KEY_DOWN,   ESC-258,O       /# Keypad Down  #/
+    KEY_HOME,   KEY_HOME,       KEY_HOME,   ESC-262,O       /# Keypad Home  #/
+    KEY_PPAGE,  KEY_PPAGE,      KEY_PPAGE,  ESC-339,O       /# Keypad PgUp  #/
+    KEY_NPAGE,  KEY_NPAGE,      KEY_NPAGE,  ESC-338,O       /# Keypad PgDn  #/
+    KEY_END,    KEY_END,        KEY_END,    ESC-360,O       /# Keypad End   #/
+    ESC [G,     nothing,        nothing,    O               /# Keypad 5     #/
 
     MSYS Console (raw, ncurses)
     ==============================
-    normal	shift		ctrl	    alt
-    ESC OD,	ESC [d,		ESC Od	    nothing	    /# Left	    #/
-    ESC OE,	ESC [e,		ESC Oe,	    nothing	    /# Right	    #/
-    ESC OA,	ESC [a,		ESC Oa,	    nothing	    /# Up	    #/
-    ESC OB,	ESC [b,		ESC Ob,	    nothing	    /# Down	    #/
-    ESC [7~,	ESC [7$,	ESC [7^,    nothing	    /# Home	    #/
-    ESC [5~,	local window,   ESC [5^,    nothing	    /# Page Up      #/
-    ESC [6~,	local window,   ESC [6^,    nothing	    /# Page Down    #/
-    ESC [8~,	ESC [8$,	ESC [8^,    nothing	    /# End	    #/
-    ESC OD,	ESC [d,		ESC Od	    O		    /# Keypad Left  #/
-    ESC OE,	ESC [c,		ESC Oc,	    O		    /# Keypad Right #/
-    ESC OA,	ESC [a,		ESC Oa,	    O		    /# Keypad Up    #/
-    ESC OB,	ESC [b,		ESC Ob,	    O		    /# Keypad Down  #/
-    ESC [7~,	ESC [7$,	ESC [7^,    O		    /# Keypad Home  #/
-    ESC [5~,	local window,   ESC [5^,    O		    /# Keypad PgUp  #/
-    ESC [6~,	local window,   ESC [6^,    O		    /# Keypad PgDn  #/
-    ESC [8~,	ESC [8$,	ESC [8^,    O		    /# Keypad End   #/
-    11,		11,		11,	    O		    /# Keypad 5     #/
+    normal      shift           ctrl        alt
+    ESC OD,     ESC [d,         ESC Od      nothing         /# Left         #/
+    ESC OE,     ESC [e,         ESC Oe,     nothing         /# Right        #/
+    ESC OA,     ESC [a,         ESC Oa,     nothing         /# Up           #/
+    ESC OB,     ESC [b,         ESC Ob,     nothing         /# Down         #/
+    ESC [7~,    ESC [7$,        ESC [7^,    nothing         /# Home         #/
+    ESC [5~,    local window,   ESC [5^,    nothing         /# Page Up      #/
+    ESC [6~,    local window,   ESC [6^,    nothing         /# Page Down    #/
+    ESC [8~,    ESC [8$,        ESC [8^,    nothing         /# End          #/
+    ESC OD,     ESC [d,         ESC Od      O               /# Keypad Left  #/
+    ESC OE,     ESC [c,         ESC Oc,     O               /# Keypad Right #/
+    ESC OA,     ESC [a,         ESC Oa,     O               /# Keypad Up    #/
+    ESC OB,     ESC [b,         ESC Ob,     O               /# Keypad Down  #/
+    ESC [7~,    ESC [7$,        ESC [7^,    O               /# Keypad Home  #/
+    ESC [5~,    local window,   ESC [5^,    O               /# Keypad PgUp  #/
+    ESC [6~,    local window,   ESC [6^,    O               /# Keypad PgDn  #/
+    ESC [8~,    ESC [8$,        ESC [8^,    O               /# Keypad End   #/
+    11,         11,             11,         O               /# Keypad 5     #/
 
     MSYS Console (term=rxvt, ncurses)
     ==============================
-    normal	shift		ctrl	    alt
-    KEY_LEFT,	KEY_SLEFT,	514	    nothing	    /# Left	    #/
-    KEY_RIGHT,	KEY_SRIGHT,	516,	    nothing	    /# Right	    #/
-    KEY_UP,	518,		519,	    nothing	    /# Up	    #/
-    KEY_DOWN,	511,		512,	    nothing	    /# Down	    #/
-    KEY_HOME,	KEY_SHOME,	ESC [7^,    nothing	    /# Home	    #/
-    KEY_PPAGE,	local window,   ESC [5^,    nothing	    /# Page Up      #/
-    KEY_NPAGE,	local window,   ESC [6^,    nothing	    /# Page Down    #/
-    KEY_END,	KEY_SEND,	KEY_EOL,    nothing	    /# End	    #/
-    KEY_LEFT,	KEY_SLEFT,	514	    O		    /# Keypad Left  #/
-    KEY_RIGHT,	KEY_SRIGHT,	516,	    O		    /# Keypad Right #/
-    KEY_UP,	518,		519,	    O		    /# Keypad Up    #/
-    KEY_DOWN,	511,		512,	    O		    /# Keypad Down  #/
-    KEY_HOME,	KEY_SHOME,	ESC [7^,    O		    /# Keypad Home  #/
-    KEY_PPAGE,	local window,   ESC [5^,    O		    /# Keypad PgUp  #/
-    KEY_NPAGE,	local window,   ESC [6^,    O		    /# Keypad PgDn  #/
-    KEY_END,	KEY_SEND,	KEY_EOL,    O		    /# Keypad End   #/
-    11,		11,		11,	    O		    /# Keypad 5     #/
+    normal      shift           ctrl        alt
+    KEY_LEFT,   KEY_SLEFT,      514         nothing         /# Left         #/
+    KEY_RIGHT,  KEY_SRIGHT,     516,        nothing         /# Right        #/
+    KEY_UP,     518,            519,        nothing         /# Up           #/
+    KEY_DOWN,   511,            512,        nothing         /# Down         #/
+    KEY_HOME,   KEY_SHOME,      ESC [7^,    nothing         /# Home         #/
+    KEY_PPAGE,  local window,   ESC [5^,    nothing         /# Page Up      #/
+    KEY_NPAGE,  local window,   ESC [6^,    nothing         /# Page Down    #/
+    KEY_END,    KEY_SEND,       KEY_EOL,    nothing         /# End          #/
+    KEY_LEFT,   KEY_SLEFT,      514         O               /# Keypad Left  #/
+    KEY_RIGHT,  KEY_SRIGHT,     516,        O               /# Keypad Right #/
+    KEY_UP,     518,            519,        O               /# Keypad Up    #/
+    KEY_DOWN,   511,            512,        O               /# Keypad Down  #/
+    KEY_HOME,   KEY_SHOME,      ESC [7^,    O               /# Keypad Home  #/
+    KEY_PPAGE,  local window,   ESC [5^,    O               /# Keypad PgUp  #/
+    KEY_NPAGE,  local window,   ESC [6^,    O               /# Keypad PgDn  #/
+    KEY_END,    KEY_SEND,       KEY_EOL,    O               /# Keypad End   #/
+    11,         11,             11,         O               /# Keypad 5     #/
 
     Win32 Console (raw, pdcurses)
     DJGPP Console (raw, pdcurses)
     ==============================
-    normal	shift		ctrl	    alt
-    260,	391,		443,	    493		    /# Left	    #/
-    261,	400,		444,	    492		    /# Right	    #/
-    259,	547,		480,	    490		    /# Up	    #/
-    258,	548,		481,	    491		    /# Down	    #/
-    262,	388,		447,	    524		    /# Home	    #/
-    339,	396,		445,	    526		    /# Page Up	    #/
-    338,	394,		446,	    520		    /# Page Down    #/
-    358,	384,		448,	    518		    /# End	    #/
-    452,	52('4'),	511,	    521		    /# Keypad Left  #/
-    454,	54('6'),	513,	    523		    /# Keypad Right #/
-    450,	56('8'),	515,	    525		    /# Keypad Up    #/
-    456,	50('2'),	509,	    519		    /# Keypad Down  #/
-    449,	55('7'),	514,	    524		    /# Keypad Home  #/
-    451,	57('9'),	516,	    526		    /# Keypad PgUp  #/
-    457,	51('3'),	510,	    520		    /# Keypad PgDn  #/
-    455,	49('1'),	508,	    518		    /# Keypad End   #/
-    453,	53('5'),	512,	    522		    /# Keypad 5     #/
+    normal      shift           ctrl        alt
+    260,        391,            443,        493             /# Left         #/
+    261,        400,            444,        492             /# Right        #/
+    259,        547,            480,        490             /# Up           #/
+    258,        548,            481,        491             /# Down         #/
+    262,        388,            447,        524             /# Home         #/
+    339,        396,            445,        526             /# Page Up      #/
+    338,        394,            446,        520             /# Page Down    #/
+    358,        384,            448,        518             /# End          #/
+    452,        52('4'),        511,        521             /# Keypad Left  #/
+    454,        54('6'),        513,        523             /# Keypad Right #/
+    450,        56('8'),        515,        525             /# Keypad Up    #/
+    456,        50('2'),        509,        519             /# Keypad Down  #/
+    449,        55('7'),        514,        524             /# Keypad Home  #/
+    451,        57('9'),        516,        526             /# Keypad PgUp  #/
+    457,        51('3'),        510,        520             /# Keypad PgDn  #/
+    455,        49('1'),        508,        518             /# Keypad End   #/
+    453,        53('5'),        512,        522             /# Keypad 5     #/
 
     Win32 Console (pdcurses, MSVC/MingW32)
     DJGPP Console (pdcurses)
     ==============================
-    normal	shift		ctrl	    alt
-    KEY_LEFT,	KEY_SLEFT,	CTL_LEFT,   ALT_LEFT	    /# Left	    #/
-    KEY_RIGHT,	KEY_SRIGHT,	CTL_RIGHT,  ALT_RIGHT	    /# Right	    #/
-    KEY_UP,	KEY_SUP,	CTL_UP,	    ALT_UP	    /# Up	    #/
-    KEY_DOWN,	KEY_SDOWN,	CTL_DOWN,   ALT_DOWN	    /# Down	    #/
-    KEY_HOME,	KEY_SHOME,	CTL_HOME,   ALT_HOME	    /# Home	    #/
-    KEY_PPAGE,	KEY_SPREVIOUS,  CTL_PGUP,   ALT_PGUP	    /# Page Up      #/
-    KEY_NPAGE,	KEY_SNEXTE,	CTL_PGDN,   ALT_PGDN	    /# Page Down    #/
-    KEY_END,	KEY_SEND,	CTL_END,    ALT_END	    /# End	    #/
-    KEY_B1,	52('4'),	CTL_PAD4,   ALT_PAD4	    /# Keypad Left  #/
-    KEY_B3,	54('6'),	CTL_PAD6,   ALT_PAD6	    /# Keypad Right #/
-    KEY_A2,	56('8'),	CTL_PAD8,   ALT_PAD8	    /# Keypad Up    #/
-    KEY_C2,	50('2'),	CTL_PAD2,   ALT_PAD2	    /# Keypad Down  #/
-    KEY_A1,	55('7'),	CTL_PAD7,   ALT_PAD7	    /# Keypad Home  #/
-    KEY_A3,	57('9'),	CTL_PAD9,   ALT_PAD9	    /# Keypad PgUp  #/
-    KEY_C3,	51('3'),	CTL_PAD3,   ALT_PAD3	    /# Keypad PgDn  #/
-    KEY_C1,	49('1'),	CTL_PAD1,   ALT_PAD1	    /# Keypad End   #/
-    KEY_B2,	53('5'),	CTL_PAD5,   ALT_PAD5	    /# Keypad 5     #/
+    normal      shift           ctrl        alt
+    KEY_LEFT,   KEY_SLEFT,      CTL_LEFT,   ALT_LEFT        /# Left         #/
+    KEY_RIGHT,  KEY_SRIGHT,     CTL_RIGHT,  ALT_RIGHT       /# Right        #/
+    KEY_UP,     KEY_SUP,        CTL_UP,     ALT_UP          /# Up           #/
+    KEY_DOWN,   KEY_SDOWN,      CTL_DOWN,   ALT_DOWN        /# Down         #/
+    KEY_HOME,   KEY_SHOME,      CTL_HOME,   ALT_HOME        /# Home         #/
+    KEY_PPAGE,  KEY_SPREVIOUS,  CTL_PGUP,   ALT_PGUP        /# Page Up      #/
+    KEY_NPAGE,  KEY_SNEXTE,     CTL_PGDN,   ALT_PGDN        /# Page Down    #/
+    KEY_END,    KEY_SEND,       CTL_END,    ALT_END         /# End          #/
+    KEY_B1,     52('4'),        CTL_PAD4,   ALT_PAD4        /# Keypad Left  #/
+    KEY_B3,     54('6'),        CTL_PAD6,   ALT_PAD6        /# Keypad Right #/
+    KEY_A2,     56('8'),        CTL_PAD8,   ALT_PAD8        /# Keypad Up    #/
+    KEY_C2,     50('2'),        CTL_PAD2,   ALT_PAD2        /# Keypad Down  #/
+    KEY_A1,     55('7'),        CTL_PAD7,   ALT_PAD7        /# Keypad Home  #/
+    KEY_A3,     57('9'),        CTL_PAD9,   ALT_PAD9        /# Keypad PgUp  #/
+    KEY_C3,     51('3'),        CTL_PAD3,   ALT_PAD3        /# Keypad PgDn  #/
+    KEY_C1,     49('1'),        CTL_PAD1,   ALT_PAD1        /# Keypad End   #/
+    KEY_B2,     53('5'),        CTL_PAD5,   ALT_PAD5        /# Keypad 5     #/
 
     Windows Telnet (raw)
     ==============================
-    normal	shift		ctrl	    alt
-    ESC [D,	ESC [D,		ESC [D,	    ESC [D	    /# Left	    #/
-    ESC [C,	ESC [C,		ESC [C,	    ESC [C	    /# Right	    #/
-    ESC [A,	ESC [A,		ESC [A,	    ESC [A	    /# Up	    #/
-    ESC [B,	ESC [B,		ESC [B,	    ESC [B	    /# Down	    #/
-    ESC [1~,	ESC [1~,	ESC [1~,    ESC [1~	    /# Home	    #/
-    ESC [5~,	ESC [5~,	ESC [5~,    ESC [5~	    /# Page Up	    #/
-    ESC [6~,	ESC [6~,	ESC [6~,    ESC [6~	    /# Page Down    #/
-    ESC [4~,	ESC [4~,	ESC [4~,    ESC [4~	    /# End	    #/
-    ESC [D,	ESC [D,		ESC [D,	    ESC [D	    /# Keypad Left  #/
-    ESC [C,	ESC [C,		ESC [C,	    ESC [C	    /# Keypad Right #/
-    ESC [A,	ESC [A,		ESC [A,	    ESC [A	    /# Keypad Up    #/
-    ESC [B,	ESC [B,		ESC [B,	    ESC [B	    /# Keypad Down  #/
-    ESC [1~,	ESC [1~,	ESC [1~,    ESC [1~	    /# Keypad Home  #/
-    ESC [5~,	ESC [5~,	ESC [5~,    ESC [5~	    /# Keypad PgUp  #/
-    ESC [6~,	ESC [6~,	ESC [6~,    ESC [6~	    /# Keypad PgDn  #/
-    ESC [4~,	ESC [4~,	ESC [4~,    ESC [4~	    /# Keypad End   #/
-    nothing,	nothing,	nothing,    nothing	    /# Keypad 5     #/
+    normal      shift           ctrl        alt
+    ESC [D,     ESC [D,         ESC [D,     ESC [D          /# Left         #/
+    ESC [C,     ESC [C,         ESC [C,     ESC [C          /# Right        #/
+    ESC [A,     ESC [A,         ESC [A,     ESC [A          /# Up           #/
+    ESC [B,     ESC [B,         ESC [B,     ESC [B          /# Down         #/
+    ESC [1~,    ESC [1~,        ESC [1~,    ESC [1~         /# Home         #/
+    ESC [5~,    ESC [5~,        ESC [5~,    ESC [5~         /# Page Up      #/
+    ESC [6~,    ESC [6~,        ESC [6~,    ESC [6~         /# Page Down    #/
+    ESC [4~,    ESC [4~,        ESC [4~,    ESC [4~         /# End          #/
+    ESC [D,     ESC [D,         ESC [D,     ESC [D          /# Keypad Left  #/
+    ESC [C,     ESC [C,         ESC [C,     ESC [C          /# Keypad Right #/
+    ESC [A,     ESC [A,         ESC [A,     ESC [A          /# Keypad Up    #/
+    ESC [B,     ESC [B,         ESC [B,     ESC [B          /# Keypad Down  #/
+    ESC [1~,    ESC [1~,        ESC [1~,    ESC [1~         /# Keypad Home  #/
+    ESC [5~,    ESC [5~,        ESC [5~,    ESC [5~         /# Keypad PgUp  #/
+    ESC [6~,    ESC [6~,        ESC [6~,    ESC [6~         /# Keypad PgDn  #/
+    ESC [4~,    ESC [4~,        ESC [4~,    ESC [4~         /# Keypad End   #/
+    nothing,    nothing,        nothing,    nothing         /# Keypad 5     #/
 
     Windows Telnet (term=xterm)
     ==============================
-    normal	shift		ctrl	    alt
-    KEY_LEFT,	KEY_LEFT,	KEY_LEFT,   KEY_LEFT	    /# Left	    #/
-    KEY_RIGHT,	KEY_RIGHT,	KEY_RIGHT,  KEY_RIGHT	    /# Right	    #/
-    KEY_UP,	KEY_UP,		KEY_UP,	    KEY_UP	    /# Up	    #/
-    KEY_DOWN,	KEY_DOWN,	KEY_DOWN,   KEY_DOWN	    /# Down	    #/
-    ESC [1~,	ESC [1~,	ESC [1~,    ESC [1~	    /# Home	    #/
-    KEY_PPAGE,	KEY_PPAGE,	KEY_PPAGE,  KEY_PPAGE	    /# Page Up	    #/
-    KEY_NPAGE,	KEY_NPAGE,	KEY_NPAGE,  KEY_NPAGE	    /# Page Down    #/
-    ESC [4~,	ESC [4~,	ESC [4~,    ESC [4~	    /# End	    #/
-    KEY_LEFT,	KEY_LEFT,	KEY_LEFT,   O		    /# Keypad Left  #/
-    KEY_RIGHT,	KEY_RIGHT,	KEY_RIGHT,  O		    /# Keypad Right #/
-    KEY_UP,	KEY_UP,		KEY_UP,	    O		    /# Keypad Up    #/
-    KEY_DOWN,	KEY_DOWN,	KEY_DOWN,   O		    /# Keypad Down  #/
-    ESC [1~,	ESC [1~,	ESC [1~,    ESC [1~	    /# Keypad Home  #/
-    KEY_PPAGE,	KEY_PPAGE,	KEY_PPAGE,  KEY_PPAGE	    /# Keypad PgUp  #/
-    KEY_NPAGE,	KEY_NPAGE,	KEY_NPAGE,  KEY_NPAGE	    /# Keypad PgDn  #/
-    ESC [4~,	ESC [4~,	ESC [4~,    O		    /# Keypad End   #/
-    ESC [-71,	nothing,	nothing,    O	            /# Keypad 5	    #/
+    normal      shift           ctrl        alt
+    KEY_LEFT,   KEY_LEFT,       KEY_LEFT,   KEY_LEFT        /# Left         #/
+    KEY_RIGHT,  KEY_RIGHT,      KEY_RIGHT,  KEY_RIGHT       /# Right        #/
+    KEY_UP,     KEY_UP,         KEY_UP,     KEY_UP          /# Up           #/
+    KEY_DOWN,   KEY_DOWN,       KEY_DOWN,   KEY_DOWN        /# Down         #/
+    ESC [1~,    ESC [1~,        ESC [1~,    ESC [1~         /# Home         #/
+    KEY_PPAGE,  KEY_PPAGE,      KEY_PPAGE,  KEY_PPAGE       /# Page Up      #/
+    KEY_NPAGE,  KEY_NPAGE,      KEY_NPAGE,  KEY_NPAGE       /# Page Down    #/
+    ESC [4~,    ESC [4~,        ESC [4~,    ESC [4~         /# End          #/
+    KEY_LEFT,   KEY_LEFT,       KEY_LEFT,   O               /# Keypad Left  #/
+    KEY_RIGHT,  KEY_RIGHT,      KEY_RIGHT,  O               /# Keypad Right #/
+    KEY_UP,     KEY_UP,         KEY_UP,     O               /# Keypad Up    #/
+    KEY_DOWN,   KEY_DOWN,       KEY_DOWN,   O               /# Keypad Down  #/
+    ESC [1~,    ESC [1~,        ESC [1~,    ESC [1~         /# Keypad Home  #/
+    KEY_PPAGE,  KEY_PPAGE,      KEY_PPAGE,  KEY_PPAGE       /# Keypad PgUp  #/
+    KEY_NPAGE,  KEY_NPAGE,      KEY_NPAGE,  KEY_NPAGE       /# Keypad PgDn  #/
+    ESC [4~,    ESC [4~,        ESC [4~,    O               /# Keypad End   #/
+    ESC [-71,   nothing,        nothing,    O               /# Keypad 5     #/
 
     PuTTY
     ==============================
-    normal	shift		ctrl	    alt
-    ESC [D,	ESC [D,		ESC OD,	    ESC [D	    /# Left	    #/
-    ESC [C,	ESC [C,		ESC OC,	    ESC [C	    /# Right	    #/
-    ESC [A,	ESC [A,		ESC OA,	    ESC [A	    /# Up	    #/
-    ESC [B,	ESC [B,		ESC OB,	    ESC [B	    /# Down	    #/
-    ESC [1~,	ESC [1~,	local win,  ESC [1~	    /# Home	    #/
-    ESC [5~,	local win,	local win,  ESC [5~	    /# Page Up	    #/
-    ESC [6~,	local win,	local win,  ESC [6~	    /# Page Down    #/
-    ESC [4~,	ESC [4~,	local win,  ESC [4~	    /# End	    #/
-    ESC [D,	ESC [D,		ESC [D,	    O		    /# Keypad Left  #/
-    ESC [C,	ESC [C,		ESC [C,	    O		    /# Keypad Right #/
-    ESC [A,	ESC [A,		ESC [A,	    O		    /# Keypad Up    #/
-    ESC [B,	ESC [B,		ESC [B,	    O		    /# Keypad Down  #/
-    ESC [1~,	ESC [1~,	ESC [1~,    O		    /# Keypad Home  #/
-    ESC [5~,	ESC [5~,	ESC [5~,    O		    /# Keypad PgUp  #/
-    ESC [6~,	ESC [6~,	ESC [6~,    O		    /# Keypad PgDn  #/
-    ESC [4~,	ESC [4~,	ESC [4~,    O		    /# Keypad End   #/
-    nothing,	nothing,	nothing,    O		    /# Keypad 5	    #/
+    normal      shift           ctrl        alt
+    ESC [D,     ESC [D,         ESC OD,     ESC [D          /# Left         #/
+    ESC [C,     ESC [C,         ESC OC,     ESC [C          /# Right        #/
+    ESC [A,     ESC [A,         ESC OA,     ESC [A          /# Up           #/
+    ESC [B,     ESC [B,         ESC OB,     ESC [B          /# Down         #/
+    ESC [1~,    ESC [1~,        local win,  ESC [1~         /# Home         #/
+    ESC [5~,    local win,      local win,  ESC [5~         /# Page Up      #/
+    ESC [6~,    local win,      local win,  ESC [6~         /# Page Down    #/
+    ESC [4~,    ESC [4~,        local win,  ESC [4~         /# End          #/
+    ESC [D,     ESC [D,         ESC [D,     O               /# Keypad Left  #/
+    ESC [C,     ESC [C,         ESC [C,     O               /# Keypad Right #/
+    ESC [A,     ESC [A,         ESC [A,     O               /# Keypad Up    #/
+    ESC [B,     ESC [B,         ESC [B,     O               /# Keypad Down  #/
+    ESC [1~,    ESC [1~,        ESC [1~,    O               /# Keypad Home  #/
+    ESC [5~,    ESC [5~,        ESC [5~,    O               /# Keypad PgUp  #/
+    ESC [6~,    ESC [6~,        ESC [6~,    O               /# Keypad PgDn  #/
+    ESC [4~,    ESC [4~,        ESC [4~,    O               /# Keypad End   #/
+    nothing,    nothing,        nothing,    O               /# Keypad 5     #/
 
     PuTTY
     ==============================
-    normal	shift		ctrl	    alt
-    KEY_LEFT,	KEY_LEFT,	ESC OD,	    ESC KEY_LEFT    /# Left	    #/
-    KEY_RIGHT	KEY_RIGHT,	ESC OC,	    ESC KEY_RIGHT   /# Right	    #/
-    KEY_UP,	KEY_UP,		ESC OA,	    ESC KEY_UP	    /# Up	    #/
-    KEY_DOWN,	KEY_DOWN,	ESC OB,	    ESC KEY_DOWN    /# Down	    #/
-    ESC [1~,	ESC [1~,	local win,  ESC ESC [1~	    /# Home	    #/
-    KEY_PPAGE	local win,	local win,  ESC KEY_PPAGE   /# Page Up	    #/
-    KEY_NPAGE	local win,	local win,  ESC KEY_NPAGE   /# Page Down    #/
-    ESC [4~,	ESC [4~,	local win,  ESC ESC [4~	    /# End	    #/
-    ESC Ot,	ESC Ot,		ESC Ot,	    O		    /# Keypad Left  #/
-    ESC Ov,	ESC Ov,		ESC Ov,	    O		    /# Keypad Right #/
-    ESC Ox,	ESC Ox,		ESC Ox,	    O		    /# Keypad Up    #/
-    ESC Or,	ESC Or,		ESC Or,	    O		    /# Keypad Down  #/
-    ESC Ow,	ESC Ow,		ESC Ow,     O		    /# Keypad Home  #/
-    ESC Oy,	ESC Oy,		ESC Oy,     O		    /# Keypad PgUp  #/
-    ESC Os,	ESC Os,		ESC Os,     O		    /# Keypad PgDn  #/
-    ESC Oq,	ESC Oq,		ESC Oq,     O		    /# Keypad End   #/
-    ESC Ou,	ESC Ou,		ESC Ou,	    O		    /# Keypad 5	    #/
+    normal      shift           ctrl        alt
+    KEY_LEFT,   KEY_LEFT,       ESC OD,     ESC KEY_LEFT    /# Left         #/
+    KEY_RIGHT   KEY_RIGHT,      ESC OC,     ESC KEY_RIGHT   /# Right        #/
+    KEY_UP,     KEY_UP,         ESC OA,     ESC KEY_UP      /# Up           #/
+    KEY_DOWN,   KEY_DOWN,       ESC OB,     ESC KEY_DOWN    /# Down         #/
+    ESC [1~,    ESC [1~,        local win,  ESC ESC [1~     /# Home         #/
+    KEY_PPAGE   local win,      local win,  ESC KEY_PPAGE   /# Page Up      #/
+    KEY_NPAGE   local win,      local win,  ESC KEY_NPAGE   /# Page Down    #/
+    ESC [4~,    ESC [4~,        local win,  ESC ESC [4~     /# End          #/
+    ESC Ot,     ESC Ot,         ESC Ot,     O               /# Keypad Left  #/
+    ESC Ov,     ESC Ov,         ESC Ov,     O               /# Keypad Right #/
+    ESC Ox,     ESC Ox,         ESC Ox,     O               /# Keypad Up    #/
+    ESC Or,     ESC Or,         ESC Or,     O               /# Keypad Down  #/
+    ESC Ow,     ESC Ow,         ESC Ow,     O               /# Keypad Home  #/
+    ESC Oy,     ESC Oy,         ESC Oy,     O               /# Keypad PgUp  #/
+    ESC Os,     ESC Os,         ESC Os,     O               /# Keypad PgDn  #/
+    ESC Oq,     ESC Oq,         ESC Oq,     O               /# Keypad End   #/
+    ESC Ou,     ESC Ou,         ESC Ou,     O               /# Keypad 5     #/
 */
 
 #define M_NORMAL 0
@@ -1185,7 +1185,7 @@ reread(void)
     int redo;
 
     if (uindex < 0) {
-	return 0;
+        return 0;
     }
 
     redo = undo[0];
@@ -1201,7 +1201,7 @@ void
 unread(int c)
 {
     if (uindex >= 4) {
-	abort();
+        abort();
     }
 
     undo[++uindex] = c;
@@ -1218,468 +1218,468 @@ md_readchar(WINDOW *win)
     int count = 0;
 
     for (;;) {
-	if (mode == M_NORMAL && uindex >= 0) {
-	    ch = reread();
-	    break;
-	}
+        if (mode == M_NORMAL && uindex >= 0) {
+            ch = reread();
+            break;
+        }
 
-	ch = wgetch(win);
+        ch = wgetch(win);
 
-	if (ch == ERR) /* timed out  or error */
-	{
-	    if (nodelayf)	 /* likely timed out, switch to */
-	    {			 /* normal mode and block on    */
-		mode = M_NORMAL; /* next read                   */
-		nodelayf = 0;
-		nodelay(win, 0);
-	    } else if (count > 10) { /* after 10 errors assume      */
-		auto_save(0);	     /* input stream is broken and  */
-	    } else {		     /* auto save and exit          */
-		count++;
-	    }
+        if (ch == ERR) /* timed out  or error */
+        {
+            if (nodelayf)        /* likely timed out, switch to */
+            {                    /* normal mode and block on    */
+                mode = M_NORMAL; /* next read                   */
+                nodelayf = 0;
+                nodelay(win, 0);
+            } else if (count > 10) { /* after 10 errors assume      */
+                auto_save(0);        /* input stream is broken and  */
+            } else {                 /* auto save and exit          */
+                count++;
+            }
 
-	    continue;
-	}
+            continue;
+        }
 
-	count = 0; /* reset input error count     */
+        count = 0; /* reset input error count     */
 
-	if (mode == M_TRAIL) {
-	    if (ch == '^') { /* msys console  : 7,5,6,8: modified*/
-		ch = CTRL(toupper(lastch));
-	    } else if (ch == '~') {   /* cygwin console: 1,5,6,4: normal  */
-		ch = tolower(lastch); /* windows telnet: 1,5,6,4: normal  */
-	    }
-	    /* msys console  : 7,5,6,8: normal  */
-	    else if (mode2 == M_ESC) { /* cygwin console: 1,5,6,4: modified*/
-		ch = CTRL(toupper(ch));
-	    } else {
-		mode = M_NORMAL;
-		unread(ch);
-		continue;
-	    }
+        if (mode == M_TRAIL) {
+            if (ch == '^') { /* msys console  : 7,5,6,8: modified*/
+                ch = CTRL(toupper(lastch));
+            } else if (ch == '~') {   /* cygwin console: 1,5,6,4: normal  */
+                ch = tolower(lastch); /* windows telnet: 1,5,6,4: normal  */
+            }
+            /* msys console  : 7,5,6,8: normal  */
+            else if (mode2 == M_ESC) { /* cygwin console: 1,5,6,4: modified*/
+                ch = CTRL(toupper(ch));
+            } else {
+                mode = M_NORMAL;
+                unread(ch);
+                continue;
+            }
 
-	    break;
-	}
+            break;
+        }
 
-	if (mode == M_ESC) {
-	    if (ch == 27) {
-		mode2 = M_ESC;
-		unread(ch);
-		continue;
-	    }
+        if (mode == M_ESC) {
+            if (ch == 27) {
+                mode2 = M_ESC;
+                unread(ch);
+                continue;
+            }
 
-	    if ((ch == 'F') || (ch == 'O') || (ch == '[')) {
-		mode = M_KEYPAD;
-		unread(ch);
-		continue;
-	    }
+            if ((ch == 'F') || (ch == 'O') || (ch == '[')) {
+                mode = M_KEYPAD;
+                unread(ch);
+                continue;
+            }
 
-	    switch (ch) {
-	    /* Cygwin Console   */
-	    /* PuTTY	    */
-	    case KEY_LEFT:
-		ch = CTRL('H');
-		break;
-	    case KEY_RIGHT:
-		ch = CTRL('L');
-		break;
-	    case KEY_UP:
-		ch = CTRL('K');
-		break;
-	    case KEY_DOWN:
-		ch = CTRL('J');
-		break;
-	    case KEY_HOME:
-		ch = CTRL('Y');
-		break;
-	    case KEY_PPAGE:
-		ch = CTRL('U');
-		break;
-	    case KEY_NPAGE:
-		ch = CTRL('N');
-		break;
-	    case KEY_END:
-		ch = CTRL('B');
-		break;
+            switch (ch) {
+            /* Cygwin Console   */
+            /* PuTTY        */
+            case KEY_LEFT:
+                ch = CTRL('H');
+                break;
+            case KEY_RIGHT:
+                ch = CTRL('L');
+                break;
+            case KEY_UP:
+                ch = CTRL('K');
+                break;
+            case KEY_DOWN:
+                ch = CTRL('J');
+                break;
+            case KEY_HOME:
+                ch = CTRL('Y');
+                break;
+            case KEY_PPAGE:
+                ch = CTRL('U');
+                break;
+            case KEY_NPAGE:
+                ch = CTRL('N');
+                break;
+            case KEY_END:
+                ch = CTRL('B');
+                break;
 
-	    default:
-		mode = M_NORMAL;
-		mode2 = M_NORMAL;
-		unread(ch);
-		continue;
-	    }
+            default:
+                mode = M_NORMAL;
+                mode2 = M_NORMAL;
+                unread(ch);
+                continue;
+            }
 
-	    break;
-	}
+            break;
+        }
 
-	if (mode == M_KEYPAD) {
-	    switch (ch) {
-	    /* ESC F - Interix Console codes */
-	    case '^':
-		ch = CTRL('H');
-		break; /* Shift-Left	    */
-	    case '$':
-		ch = CTRL('L');
-		break; /* Shift-Right	    */
+        if (mode == M_KEYPAD) {
+            switch (ch) {
+            /* ESC F - Interix Console codes */
+            case '^':
+                ch = CTRL('H');
+                break; /* Shift-Left        */
+            case '$':
+                ch = CTRL('L');
+                break; /* Shift-Right       */
 
-	    /* ESC [ - Interix Console codes */
-	    case 'H':
-		ch = 'y';
-		break; /* Home		    */
-	    case 1:
-		ch = CTRL('K');
-		break; /* Ctl-Keypad Up    */
-	    case 2:
-		ch = CTRL('J');
-		break; /* Ctl-Keypad Down  */
-	    case 3:
-		ch = CTRL('L');
-		break; /* Ctl-Keypad Right */
-	    case 4:
-		ch = CTRL('H');
-		break; /* Ctl-Keypad Left  */
-	    case 263:
-		ch = CTRL('Y');
-		break; /* Ctl-Keypad Home  */
-	    case 19:
-		ch = CTRL('U');
-		break; /* Ctl-Keypad PgUp  */
-	    case 20:
-		ch = CTRL('N');
-		break; /* Ctl-Keypad PgDn  */
-	    case 21:
-		ch = CTRL('B');
-		break; /* Ctl-Keypad End   */
+            /* ESC [ - Interix Console codes */
+            case 'H':
+                ch = 'y';
+                break; /* Home              */
+            case 1:
+                ch = CTRL('K');
+                break; /* Ctl-Keypad Up    */
+            case 2:
+                ch = CTRL('J');
+                break; /* Ctl-Keypad Down  */
+            case 3:
+                ch = CTRL('L');
+                break; /* Ctl-Keypad Right */
+            case 4:
+                ch = CTRL('H');
+                break; /* Ctl-Keypad Left  */
+            case 263:
+                ch = CTRL('Y');
+                break; /* Ctl-Keypad Home  */
+            case 19:
+                ch = CTRL('U');
+                break; /* Ctl-Keypad PgUp  */
+            case 20:
+                ch = CTRL('N');
+                break; /* Ctl-Keypad PgDn  */
+            case 21:
+                ch = CTRL('B');
+                break; /* Ctl-Keypad End   */
 
-	    /* ESC [ - Cygwin Console codes */
-	    case 'G':
-		ch = '.';
-		break; /* Keypad 5	    */
-	    case '7':
-		lastch = 'Y';
-		mode = M_TRAIL;
-		break; /* Ctl-Home */
-	    case '5':
-		lastch = 'U';
-		mode = M_TRAIL;
-		break; /* Ctl-PgUp */
-	    case '6':
-		lastch = 'N';
-		mode = M_TRAIL;
-		break; /* Ctl-PgDn */
+            /* ESC [ - Cygwin Console codes */
+            case 'G':
+                ch = '.';
+                break; /* Keypad 5          */
+            case '7':
+                lastch = 'Y';
+                mode = M_TRAIL;
+                break; /* Ctl-Home */
+            case '5':
+                lastch = 'U';
+                mode = M_TRAIL;
+                break; /* Ctl-PgUp */
+            case '6':
+                lastch = 'N';
+                mode = M_TRAIL;
+                break; /* Ctl-PgDn */
 
-	    /* ESC [ - Win32 Telnet, PuTTY */
-	    case '1':
-		lastch = 'y';
-		mode = M_TRAIL;
-		break; /* Home	    */
-	    case '4':
-		lastch = 'b';
-		mode = M_TRAIL;
-		break; /* End	    */
+            /* ESC [ - Win32 Telnet, PuTTY */
+            case '1':
+                lastch = 'y';
+                mode = M_TRAIL;
+                break; /* Home      */
+            case '4':
+                lastch = 'b';
+                mode = M_TRAIL;
+                break; /* End       */
 
-	    /* ESC O - PuTTY */
-	    case 'D':
-		ch = CTRL('H');
-		break;
-	    case 'C':
-		ch = CTRL('L');
-		break;
-	    case 'A':
-		ch = CTRL('K');
-		break;
-	    case 'B':
-		ch = CTRL('J');
-		break;
-	    case 't':
-		ch = 'h';
-		break;
-	    case 'v':
-		ch = 'l';
-		break;
-	    case 'x':
-		ch = 'k';
-		break;
-	    case 'r':
-		ch = 'j';
-		break;
-	    case 'w':
-		ch = 'y';
-		break;
-	    case 'y':
-		ch = 'u';
-		break;
-	    case 's':
-		ch = 'n';
-		break;
-	    case 'q':
-		ch = 'b';
-		break;
-	    case 'u':
-		ch = '.';
-		break;
-	    }
+            /* ESC O - PuTTY */
+            case 'D':
+                ch = CTRL('H');
+                break;
+            case 'C':
+                ch = CTRL('L');
+                break;
+            case 'A':
+                ch = CTRL('K');
+                break;
+            case 'B':
+                ch = CTRL('J');
+                break;
+            case 't':
+                ch = 'h';
+                break;
+            case 'v':
+                ch = 'l';
+                break;
+            case 'x':
+                ch = 'k';
+                break;
+            case 'r':
+                ch = 'j';
+                break;
+            case 'w':
+                ch = 'y';
+                break;
+            case 'y':
+                ch = 'u';
+                break;
+            case 's':
+                ch = 'n';
+                break;
+            case 'q':
+                ch = 'b';
+                break;
+            case 'u':
+                ch = '.';
+                break;
+            }
 
-	    if (mode != M_KEYPAD) {
-		unread(ch);
-		continue;
-	    }
-	}
+            if (mode != M_KEYPAD) {
+                unread(ch);
+                continue;
+            }
+        }
 
-	if (ch == 27) {
-	    nodelay(win, 1);
-	    mode = M_ESC;
-	    nodelayf = 1;
-	    unread(ch);
-	    continue;
-	}
+        if (ch == 27) {
+            nodelay(win, 1);
+            mode = M_ESC;
+            nodelayf = 1;
+            unread(ch);
+            continue;
+        }
 
-	switch (ch) {
-	case KEY_LEFT:
-	    ch = 'h';
-	    break;
-	case KEY_DOWN:
-	    ch = 'j';
-	    break;
-	case KEY_UP:
-	    ch = 'k';
-	    break;
-	case KEY_RIGHT:
-	    ch = 'l';
-	    break;
-	case KEY_HOME:
-	    ch = 'y';
-	    break;
-	case KEY_PPAGE:
-	    ch = 'u';
-	    break;
-	case KEY_END:
-	    ch = 'b';
-	    break;
+        switch (ch) {
+        case KEY_LEFT:
+            ch = 'h';
+            break;
+        case KEY_DOWN:
+            ch = 'j';
+            break;
+        case KEY_UP:
+            ch = 'k';
+            break;
+        case KEY_RIGHT:
+            ch = 'l';
+            break;
+        case KEY_HOME:
+            ch = 'y';
+            break;
+        case KEY_PPAGE:
+            ch = 'u';
+            break;
+        case KEY_END:
+            ch = 'b';
+            break;
 #ifdef KEY_LL
-	case KEY_LL:
-	    ch = 'b';
-	    break;
+        case KEY_LL:
+            ch = 'b';
+            break;
 #endif
-	case KEY_NPAGE:
-	    ch = 'n';
-	    break;
+        case KEY_NPAGE:
+            ch = 'n';
+            break;
 
 #ifdef KEY_B1
-	case KEY_B1:
-	    ch = 'h';
-	    break;
-	case KEY_C2:
-	    ch = 'j';
-	    break;
-	case KEY_A2:
-	    ch = 'k';
-	    break;
-	case KEY_B3:
-	    ch = 'l';
-	    break;
+        case KEY_B1:
+            ch = 'h';
+            break;
+        case KEY_C2:
+            ch = 'j';
+            break;
+        case KEY_A2:
+            ch = 'k';
+            break;
+        case KEY_B3:
+            ch = 'l';
+            break;
 #endif
-	case KEY_A1:
-	    ch = 'y';
-	    break;
-	case KEY_A3:
-	    ch = 'u';
-	    break;
-	case KEY_C1:
-	    ch = 'b';
-	    break;
-	case KEY_C3:
-	    ch = 'n';
-	    break;
-	/* next should be '.', but for problem with putty/linux */
-	case KEY_B2:
-	    ch = 'u';
-	    break;
+        case KEY_A1:
+            ch = 'y';
+            break;
+        case KEY_A3:
+            ch = 'u';
+            break;
+        case KEY_C1:
+            ch = 'b';
+            break;
+        case KEY_C3:
+            ch = 'n';
+            break;
+        /* next should be '.', but for problem with putty/linux */
+        case KEY_B2:
+            ch = 'u';
+            break;
 
 #ifdef KEY_SLEFT
-	case KEY_SRIGHT:
-	    ch = CTRL('L');
-	    break;
-	case KEY_SLEFT:
-	    ch = CTRL('H');
-	    break;
+        case KEY_SRIGHT:
+            ch = CTRL('L');
+            break;
+        case KEY_SLEFT:
+            ch = CTRL('H');
+            break;
 #  ifdef KEY_SUP
-	case KEY_SUP:
-	    ch = CTRL('K');
-	    break;
-	case KEY_SDOWN:
-	    ch = CTRL('J');
-	    break;
+        case KEY_SUP:
+            ch = CTRL('K');
+            break;
+        case KEY_SDOWN:
+            ch = CTRL('J');
+            break;
 #  endif
-	case KEY_SHOME:
-	    ch = CTRL('Y');
-	    break;
-	case KEY_SPREVIOUS:
-	    ch = CTRL('U');
-	    break;
-	case KEY_SEND:
-	    ch = CTRL('B');
-	    break;
-	case KEY_SNEXT:
-	    ch = CTRL('N');
-	    break;
+        case KEY_SHOME:
+            ch = CTRL('Y');
+            break;
+        case KEY_SPREVIOUS:
+            ch = CTRL('U');
+            break;
+        case KEY_SEND:
+            ch = CTRL('B');
+            break;
+        case KEY_SNEXT:
+            ch = CTRL('N');
+            break;
 #endif
-	case 0x146:
-	    ch = CTRL('K');
-	    break; /* Shift-Up	*/
-	case 0x145:
-	    ch = CTRL('J');
-	    break; /* Shift-Down	*/
+        case 0x146:
+            ch = CTRL('K');
+            break; /* Shift-Up  */
+        case 0x145:
+            ch = CTRL('J');
+            break; /* Shift-Down        */
 
 #ifdef CTL_RIGHT
-	case CTL_RIGHT:
-	    ch = CTRL('L');
-	    break;
-	case CTL_LEFT:
-	    ch = CTRL('H');
-	    break;
-	case CTL_UP:
-	    ch = CTRL('K');
-	    break;
-	case CTL_DOWN:
-	    ch = CTRL('J');
-	    break;
-	case CTL_HOME:
-	    ch = CTRL('Y');
-	    break;
-	case CTL_PGUP:
-	    ch = CTRL('U');
-	    break;
-	case CTL_END:
-	    ch = CTRL('B');
-	    break;
-	case CTL_PGDN:
-	    ch = CTRL('N');
-	    break;
+        case CTL_RIGHT:
+            ch = CTRL('L');
+            break;
+        case CTL_LEFT:
+            ch = CTRL('H');
+            break;
+        case CTL_UP:
+            ch = CTRL('K');
+            break;
+        case CTL_DOWN:
+            ch = CTRL('J');
+            break;
+        case CTL_HOME:
+            ch = CTRL('Y');
+            break;
+        case CTL_PGUP:
+            ch = CTRL('U');
+            break;
+        case CTL_END:
+            ch = CTRL('B');
+            break;
+        case CTL_PGDN:
+            ch = CTRL('N');
+            break;
 #endif
 #ifdef KEY_EOL
-	case KEY_EOL:
-	    ch = CTRL('B');
-	    break;
+        case KEY_EOL:
+            ch = CTRL('B');
+            break;
 #endif
 
 #ifndef CTL_PAD1
-	/* MSYS rxvt console */
-	case 511:
-	    ch = CTRL('J');
-	    break; /* Shift Dn */
-	case 512:
-	    ch = CTRL('J');
-	    break; /* Ctl Down */
-	case 514:
-	    ch = CTRL('H');
-	    break; /* Ctl Left */
-	case 516:
-	    ch = CTRL('L');
-	    break; /* Ctl Right*/
-	case 518:
-	    ch = CTRL('K');
-	    break; /* Shift Up */
-	case 519:
-	    ch = CTRL('K');
-	    break; /* Ctl Up   */
+        /* MSYS rxvt console */
+        case 511:
+            ch = CTRL('J');
+            break; /* Shift Dn */
+        case 512:
+            ch = CTRL('J');
+            break; /* Ctl Down */
+        case 514:
+            ch = CTRL('H');
+            break; /* Ctl Left */
+        case 516:
+            ch = CTRL('L');
+            break; /* Ctl Right*/
+        case 518:
+            ch = CTRL('K');
+            break; /* Shift Up */
+        case 519:
+            ch = CTRL('K');
+            break; /* Ctl Up   */
 #endif
 
 #ifdef CTL_PAD1
-	case CTL_PAD1:
-	    ch = CTRL('B');
-	    break;
-	case CTL_PAD2:
-	    ch = CTRL('J');
-	    break;
-	case CTL_PAD3:
-	    ch = CTRL('N');
-	    break;
-	case CTL_PAD4:
-	    ch = CTRL('H');
-	    break;
-	case CTL_PAD5:
-	    ch = '.';
-	    break;
-	case CTL_PAD6:
-	    ch = CTRL('L');
-	    break;
-	case CTL_PAD7:
-	    ch = CTRL('Y');
-	    break;
-	case CTL_PAD8:
-	    ch = CTRL('K');
-	    break;
-	case CTL_PAD9:
-	    ch = CTRL('U');
-	    break;
+        case CTL_PAD1:
+            ch = CTRL('B');
+            break;
+        case CTL_PAD2:
+            ch = CTRL('J');
+            break;
+        case CTL_PAD3:
+            ch = CTRL('N');
+            break;
+        case CTL_PAD4:
+            ch = CTRL('H');
+            break;
+        case CTL_PAD5:
+            ch = '.';
+            break;
+        case CTL_PAD6:
+            ch = CTRL('L');
+            break;
+        case CTL_PAD7:
+            ch = CTRL('Y');
+            break;
+        case CTL_PAD8:
+            ch = CTRL('K');
+            break;
+        case CTL_PAD9:
+            ch = CTRL('U');
+            break;
 #endif
 
 #ifdef ALT_RIGHT
-	case ALT_RIGHT:
-	    ch = CTRL('L');
-	    break;
-	case ALT_LEFT:
-	    ch = CTRL('H');
-	    break;
-	case ALT_DOWN:
-	    ch = CTRL('J');
-	    break;
-	case ALT_HOME:
-	    ch = CTRL('Y');
-	    break;
-	case ALT_PGUP:
-	    ch = CTRL('U');
-	    break;
-	case ALT_END:
-	    ch = CTRL('B');
-	    break;
-	case ALT_PGDN:
-	    ch = CTRL('N');
-	    break;
+        case ALT_RIGHT:
+            ch = CTRL('L');
+            break;
+        case ALT_LEFT:
+            ch = CTRL('H');
+            break;
+        case ALT_DOWN:
+            ch = CTRL('J');
+            break;
+        case ALT_HOME:
+            ch = CTRL('Y');
+            break;
+        case ALT_PGUP:
+            ch = CTRL('U');
+            break;
+        case ALT_END:
+            ch = CTRL('B');
+            break;
+        case ALT_PGDN:
+            ch = CTRL('N');
+            break;
 #endif
 
 #ifdef ALT_PAD1
-	case ALT_PAD1:
-	    ch = CTRL('B');
-	    break;
-	case ALT_PAD2:
-	    ch = CTRL('J');
-	    break;
-	case ALT_PAD3:
-	    ch = CTRL('N');
-	    break;
-	case ALT_PAD4:
-	    ch = CTRL('H');
-	    break;
-	case ALT_PAD5:
-	    ch = '.';
-	    break;
-	case ALT_PAD6:
-	    ch = CTRL('L');
-	    break;
-	case ALT_PAD7:
-	    ch = CTRL('Y');
-	    break;
-	case ALT_PAD8:
-	    ch = CTRL('K');
-	    break;
-	case ALT_PAD9:
-	    ch = CTRL('U');
-	    break;
+        case ALT_PAD1:
+            ch = CTRL('B');
+            break;
+        case ALT_PAD2:
+            ch = CTRL('J');
+            break;
+        case ALT_PAD3:
+            ch = CTRL('N');
+            break;
+        case ALT_PAD4:
+            ch = CTRL('H');
+            break;
+        case ALT_PAD5:
+            ch = '.';
+            break;
+        case ALT_PAD6:
+            ch = CTRL('L');
+            break;
+        case ALT_PAD7:
+            ch = CTRL('Y');
+            break;
+        case ALT_PAD8:
+            ch = CTRL('K');
+            break;
+        case ALT_PAD9:
+            ch = CTRL('U');
+            break;
 #endif
 #ifdef KEY_BACKSPACE /* NCURSES in Keypad mode sends this for Ctrl-H */
-	case KEY_BACKSPACE:
-	    ch = CTRL('H');
-	    break;
+        case KEY_BACKSPACE:
+            ch = CTRL('H');
+            break;
 #endif
-	}
+        }
 
-	break;
+        break;
     }
 
     if (nodelayf) {
-	nodelay(win, 0);
+        nodelay(win, 0);
     }
 
     uindex = -1;
@@ -1703,7 +1703,7 @@ md_ignoreallsignals(void)
     int i;
 
     for (i = 0; i < NSIG; i++) {
-	signal(i, SIG_IGN);
+        signal(i, SIG_IGN);
     }
 }
 

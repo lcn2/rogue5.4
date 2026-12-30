@@ -4,35 +4,72 @@
      rogue - Exploring The Dungeons of Doom - version 5.4.5
 
 [1mSYNOPSIS[0m
-     [1m@PROGRAM@ [22m[ [1m-s [22m[ [4mscore_flle[24m ] ] [ [1m-d [22m] [ [1m-V [22m] [ [1m-r [22m] [ [4msave_file[24m ]
+     [1m@PROGRAM@  [22m[  ""  ]  [  [1m-S  [22m] [ [1m-r [22m] [ [1m-s [22m[ [4mscore_file[24m ] | [1m-d [22m| [1m-V [22m| [1m-h [22m] [
+     [4msave_file[24m ]
 
 [1mDESCRIPTION[0m
-     [4mRogue[24m  is a computer fantasy game with a new twist.  It is CRT oriented and
-     the object of the game is to survive the attacks of  various  monsters  and
-     get  a lot of gold, rather than the puzzle solving orientation of most com-
+     [4mRogue[24m is a computer fantasy game with a new twist.  It is CRT oriented  and
+     the  object  of  the game is to survive the attacks of various monsters and
+     get a lot of gold, rather than the puzzle solving orientation of most  com-
      puter fantasy games.
 
-     To get started you really only need to know two commands.   The  command  [1m?[0m
+     To  get  started  you really only need to know two commands.  The command [1m?[0m
      will give you a list of the available commands and the command [1m/ [22mwill iden-
      tify the things you see on the screen.
 
-     To  win  the game (as opposed to merely playing to beat other people's high
-     scores) you must locate the Amulet of Yendor which is somewhere  below  the
+     To win the game (as opposed to merely playing to beat other  people's  high
+     scores)  you  must locate the Amulet of Yendor which is somewhere below the
      20th level of the dungeon and get it out.  Nobody has achieved this yet and
      if somebody does, they will probably go down in history as a hero among he-
      roes.
 
+     For more detailed directions, read  the  [1mREADME.md  [22mfile  of  the  rogue5.4
+     GitHub repo:
+
+          [4mhttps://github.com/lcn2/rogue5.4#rogue-54[0m
+
      When the game ends, either by your death, when you quit, or if you (by some
      miracle) manage to win, [4mrogue[24m will give you a list of the top scorers.  The
-     scoring  is  based  entirely  upon  how  much gold you get.  There is a 10%
-     penalty for getting yourself killed.
+     scoring is based entirely upon how much gold you get.  By default, there is
+     a 10% penalty for getting yourself killed.
 
-     If [4msave_file[24m is specified, rogue will be restored from the specified  saved
-     game  file.  If the [1m-r [22moption is used, the save game file is presumed to be
-     the default.
+[1mOPTIONS[0m
+     If  the  1st  argument  is an empty string, you will be challenged to prove
+     that you are a wizard by entering the wizard's secret password.  If you are
+     successful in proving that you are a wizard, then you will be granted  wiz-
+     ard  special  powers,  but at a cost.  As a wizard, any accomplishments you
+     make will [1mNOT [22mbe recorded in the list of the top scorers.  If you  are  un-
+     successful  in  proving  that  you are a wizard, then you will proceed as a
+     normal mortal being.  See the [1mWIZARD MODE [22msection below for  more  informa-
+     tion.
 
-     The [1m-s [22moption will print out the list of  scores  from  the  default  score
-     file.
+     When  [4msave_file[24m is given, that file will be assumed to be a rogue game save
+     file.  Instead of starting the game, the state of the game will be restored
+     from the rogue game save file.  By default, [1m@SAVEFILE@ [22mis the default rogue
+     game save file.
+
+     [1mIMPORTANT NOTE[22m: When a game is restored from a rogue game  save  file,  the
+     save file is removed.
+
+     The  [1m-S  [22mwill  cause a terminating signal, such as [1mSIGHUP[22m, [1mSIGINT[22m, [1mSIGQUIT[22m,
+     [1mSIGTERM[22m, etc., to kill the rogue without a 10% penalty.  If  the  score  is
+     high  enough to be recorded on the score file, the reason for death will be
+     recorded as "[1mKilled by signal[22m".  This command line  option  used  by  [1mrogo-[0m
+     [1mmatic[22m(6), and is [1mNOT [22mrecommended for human players.
+
+     Without  the  [1m-S  [22mflag, terminating signals will cause the game state to be
+     saved, allowing for the possibility trying to restore the game later.
+
+     The [1m-r [22moption is ignored.
+
+     [1mNOTE[22m: At most only one of the following options may be used on the  command
+     line:
+
+     The  [1m-s  [22moption,  by itself, will print out the list of scores from [1m@SCORE-[0m
+     [1mFILE@[22m, the default score file.
+
+     When using [1m-s [22mwithout a [4mscore_file[24m while also specifying a  [4msave_file[24m,  you
+     must use an [1m-- [22moption before the [4msave_file[24m argument.
 
      The  [1m-s [22mscore_file  option will print out the list of scores from the given
      [4mscore_file[24m.
@@ -41,13 +78,13 @@
 
      The [1m-V [22mwill print the rogue version, release date, and then exit.
 
-     For more detailed directions, read  the  [1mREADME.md  [22mfile  of  the  rogue5.4
-     GitHub repo:
+     The [1m-h [22mwill print a help message, and then exit.
 
-          [4mhttps://github.com/lcn2/rogue5.4#rogue-54[0m
-
-[1mOPTIONS[0m
+[1mROGUE OPTIONS[0m
      The [1mrogue [22mgame options may be displayed and changed by using the [1mo [22mcommand.
+
+     The [1m$ROGUEOPTS [22menvironment variable may be used  to  change  the  [1mrogue  [22mat
+     startup, rather than having to use the [1mo [22mcommand each time you play.
 
      The option names are:
 
@@ -139,8 +176,8 @@
             With [1mclear[22m, the screen is cleared, the list is displayed,  and  then
             the dungeon level is re-displayed.
 
-            Default: [1mclear[0m if the terminal has a clear-to-end-of-line
-            capability (nearly all do), otherwise [1moverwrite[0m
+            Default: [1mclear [22mif the terminal has a clear-to-end-of-line capability
+            (nearly all do), otherwise [1moverwrite[0m
 
             Recommendation: [1moverwrite[0m
 
@@ -174,7 +211,7 @@
 
             The path of the rogue score file.
 
-            [1mIMPORTANT  NOTE:  [22mChanging  the  rogue  score file path without also
+            [1mIMPORTANT NOTE[22m:  Changing  the  rogue  score  file path without also
             changing the rogue lock file path is [1mNOT [22ma good idea.
 
             Default: [1m~/.rogue.scr[0m
@@ -185,7 +222,7 @@
 
             The rogue lock file used to protect the rogue score file.
 
-            [1mIMPORTANT NOTE: [22mChanging the  rogue  lock  file  path  without  also
+            [1mIMPORTANT NOTE[22m: Changing the  rogue  lock  file  path  without  also
             changing the rogue score file path is [1mNOT [22ma good idea.
 
             Default: [1m~/.rogue.lck[0m
@@ -211,18 +248,21 @@
      If  the  [1m$ROGUEOPTS  [22menvironment value is missing or empty, the default op-
      tions will be used.  Unknown options are silently ignored.
 
-     To assist in the debugging of [1mrogomatic, [22mif  the  name  of  your  character
+     To assist in the debugging of [1mrogomatic[22m(6), if the name of  your  character
      (i.e.,  [1mrogue-name[22m)  starts with [1mrogo- [22mwhen [1mrogue [22mstarts, then the environ-
      ment variable [1m$ROGOSEED [22mmay be used to set the rogue dungeon number.
 
-     The [1mv [22mrogue command, in when printing the rogue version, and release  date,
-     also prints the rogue dungeon number.
-
-     [1mNOTE[22m:  Changing the [1mrogue-name [22mwith the [1mo [22mcommand does [1mNOT [22mst in the debug-
-     ging of [1mrogomatic [22mas the [1mrogue-name [22mmust be set, via  the  above  mentioned
-     [1m$ROGUEOPTS [22menvironment variable method [1mBEFORE rogue [22mstarts.  For example:
+     [1mIMPORTANT[22m: Unless the [1mrogue-name [22mstarts with the [1mrogo- [22mthe [1m$ROGOSEED  [22menvi-
+     ronment  variable  will be ignored.  To use the [1m$ROGOSEED [22menvironment vari-
+     able to set the rogue dungeon number, you must set name of  your  character
+     (i.e.,  [1mrogue-name[22m)  with  a string that starts with [1mrogo- [22mat startup.  For
+     example:
 
           ROGUEOPTS="name=rogo-bot" ROGOSEED=1227897957 rogue
+
+     If the [1m$ROGOSEED [22menvironment variable is used to set the rogue dungeon num-
+     ber, then the [1mo [22mcommand will refuse to change the name  of  your  character
+     (i.e., [1mrogue-name[22m) unless the new name starts with [1mrogo-[22m.
 
      See  the [1mrogomatic[22m(6) man page for how rogue dungeon seed debugging is per-
      formed by [1mrogomatic[22m.
@@ -262,14 +302,14 @@
             slot, so the default rogue score file size is 1120 bytes.
 
             Unlike the BSD rogue game on the Vax, rogue keeps track of top rogue
-            scores, whether or not the character won the game.  However, a game
-            in which wizard mode was ever enabled (even if later disabled, or
+            scores, whether or not the character won the game.  However, a  game
+            in  which  wizard  mode was ever enabled (even if later disabled, or
             after a save and restore) is never recorded.
 
             If the rogue score file does not exist, [1mrogue [22mwill create it.
 
             If the rogue score file is corrupted, or the format is too old, then
-            an  error  message  will  be displayed advising that the rogue score
+            an error message will be displayed advising  that  the  rogue  score
             file be removed.
 
             If you enter into [1mwizard mode [22mat any time during the game, then your
@@ -283,14 +323,15 @@
 
      in the form of a GitHub repo.
 
-     The above GitHub repo  is  maintained  by:  [1mLandon Curt Noll  [22m(GitHub  user
+     The  above  GitHub  repo  is  maintained  by: [1mLandon Curt Noll [22m(GitHub user
      @lcn2: [4mhttps://github.com/lcn2[24m).
 
-     The  port  to ISO C 2017 with GNU extensions, the port to various platforms
-     such as NetBSD, Linux, and Cygwin, and many  rogue  bug  fixes  applied  to
-     rogue  version  5.4.5 were made by Landon Curt Noll (chongo), and Anthony C
+     The port to ISO C 2017 with GNU extensions, the port to  various  platforms
+     such  as  NetBSD,  Linux,  and  Cygwin, and many rogue bug fixes applied to
+     rogue version 5.4.5 were made by Landon Curt Noll (chongo), and  Anthony  C
      Howe (SirWumpus).
 
+[1mWIZARD MODE[0m
      [1mBONUS[22m: The historic [1mwizard mode password [22mmay be found in a source code com-
      ment about a defined symbol in the [4mrogue.h[24m header file.  In other words, as
      the expression goes: [1mRTFS [22m([4mhttps://en.wikipedia.org/wiki/RTFS[24m) :-).
@@ -300,11 +341,21 @@
           [4mgithub.com/lcn2/rogue5.4#wizard-mode-spoilers[0m
 
 [1mVERSION 5.4.5[0m
-     The rogue version was changed from 5.4.4 to 5.4.5 to help distinguish  this
-     code from various buggy 5.4.4 code.
+     The  rogue version was changed from 5.4.4 to 5.4.5 to help distinguish this
+     code from various buggy versions of 5.4.4 code.
 
      Rogue version 5.4.5 plays like the original Vax binary that was distributed
      on the BSD 4.3 Reno tapes.
+
+     The [1mv [22mrogue command, in when printing the rogue version, and release  date,
+     also prints the rogue dungeon number.
+
+     If  a potion or scroll is named [1m?[22m, then the canonical potion or scroll name
+     is used.  This is done because the effect of potions and scrolls are widely
+     known, so naming them [1m?  [22mwill cause their well-known "true" name to be set.
+
+     Rogue version 5.4.5 helps support the use, debugging,  and  development  of
+     [1mrogomatic[22m(6).
 
      In  addition to a port to ISO C 2017 with GNU extensions, this version con-
      tains a fair number of significant bug fixes to help avoid the game  crash-
@@ -314,7 +365,7 @@
 
           [4mhttps://github.com/lcn2/rogue5.4#why-yet-another-rogue-repo[0m
 
-     [1mIMPORTANT NOTE  :  [22mThis code is [1mNOT the so-called [4m[22mPublic[24m [4mdomain[24m [4mrogue[24m [1mrogue[0m
+     [1mIMPORTANT NOTE[22m:  This  code  is [1mNOT the so-called [4m[22mPublic[24m [4mdomain[24m [4mrogue[24m [1mrogue[0m
      [1mgame that distributions such as NetBSD imported from 386BSD.  [22mThat  "[4mPublic[0m
      [4mdomain[24m [4mrogue[24m" was an attempt to reverse engineer the original game found on
      the  BSD  distribution  tapes,  and  as such the game play differs from the
@@ -343,11 +394,22 @@
      Probably  infinite  (although  countably infinite).  However, that Ice Mon-
      sters sometimes transfix you permanently is [4mnot[24m a bug.  It's a feature.
 
-     We    very    much    welcome     rogue5.4     GitHub     pull     requests
-     ([4mhttps://github.com/lcn2/rogue5.4/pulls[24m)  to  fix  any failures to compile,
+     That this version of rogue doesn't play like the NetBSD rogue, or  that  it
+     isn't  bug compatible with version 5.4.4 (or earlier) is [1mNOT [22ma bug, it is a
+     feature! :-)
+
+     Finding the Amulet of Yendor, and then getting out of the  dungeon  is  [1mNOT[0m
+     easy.   The  statement  near  the  top  of  this  man page that "[4mNobody[24m [4mhas[0m
+     [4machieved[24m [4mthis[24m [4myet[24m" is hyperbole and not intended to imply that  nobody  has
+     achieved  the goal.  [1mLandon Curt Noll [22mhas completed the goal (won) at least
+     3 times (without using wizard mode), and reached a  maximum  dungeon  depth
+     (and successful return to level 0) of 31.
+
+     We     very     much     welcome     rogue5.4    GitHub    pull    requests
+     ([4mhttps://github.com/lcn2/rogue5.4/pulls[24m) to fix any  failures  to  compile,
      compiler warning messages, and/or program crashes.
 
-     You    may    also    file     a     rogue5.4     GitHub     bug     report
+     You     may     also     file     a     rogue5.4    GitHub    bug    report
      ([4mhttps://github.com/lcn2/rogue5.4/issues/new?template=bug_report.md[24m).
 
-4th Berkeley Distribution          2026 Mar 18                          [4mROGUE[24m(6)
+4th Berkeley Distribution          2026 Oct 04                          [4mROGUE[24m(6)

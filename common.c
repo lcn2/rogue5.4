@@ -5,7 +5,7 @@
  *
  * See the file LICENSE for full copyright and licensing information.
  *
- * @(#)main.c	4.22 (Berkeley) 02/05/99
+ * @(#)main.c   4.22 (Berkeley) 02/05/99
  */
 
 #include <stdlib.h>
@@ -19,12 +19,12 @@
 
 /*
  * NOTE: A number of non-main functions were in main.c. However, tools such as findpw and scedit needed them too,
- *	 and those tools have their own main() function.  So we moved them into a new common.c file.
+ *       and those tools have their own main() function.  So we moved them into a new common.c file.
  */
 
 /*
  * endit:
- *	Exit the program abnormally.
+ *      Exit the program abnormally.
  */
 
 void
@@ -37,7 +37,7 @@ endit(int sig)
 
 /*
  * fatal:
- *	Exit the program, printing a message.
+ *      Exit the program, printing a message.
  */
 
 void
@@ -50,7 +50,7 @@ fatal(const char *s)
 
 /*
  * rnd:
- *	Pick a very random number.
+ *      Pick a very random number.
  */
 int
 rnd(int range)
@@ -60,7 +60,7 @@ rnd(int range)
 
 /*
  * roll:
- *	Roll a number of dice
+ *      Roll a number of dice
  */
 int
 roll(int number, int sides)
@@ -68,14 +68,14 @@ roll(int number, int sides)
     int dtotal = 0;
 
     while (number--) {
-	dtotal += rnd(sides) + 1;
+        dtotal += rnd(sides) + 1;
     }
     return dtotal;
 }
 
 /*
  * tstp:
- *	Handle stop and start signals
+ *      Handle stop and start signals
  */
 
 void
@@ -114,8 +114,8 @@ tstp(int ignored)
 
 /*
  * playit:
- *	The main loop of the program.  Loop until the game is over,
- *	refreshing things and looking at the proper times.
+ *      The main loop of the program.  Loop until the game is over,
+ *      refreshing things and looking at the proper times.
  */
 
 void
@@ -128,33 +128,33 @@ playit(void)
      */
 
     if (baudrate() <= 1200) {
-	terse = true;
-	jump = true;
-	see_floor = false;
+        terse = true;
+        jump = true;
+        see_floor = false;
     }
 
     if (md_hasclreol()) {
-	inv_type = INV_CLEAR;
+        inv_type = INV_CLEAR;
     }
 
     /*
      * parse environment declaration of options
      */
     if ((opts = getenv("ROGUEOPTS")) != NULL) {
-	parse_opts(opts);
+        parse_opts(opts);
     }
 
     oldpos = hero;
     oldrp = roomin(&hero);
     while (playing) {
-	command(); /* Command execution */
+        command(); /* Command execution */
     }
     endit(0);
 }
 
 /*
  * quit:
- *	Have player make certain, then exit.
+ *      Have player make certain, then exit.
  */
 
 void
@@ -181,66 +181,66 @@ quit(int sig)
      * Reset the signal in case we got here via an interrupt
      */
     if (!q_comm) {
-	mpos = 0;
+        mpos = 0;
     }
     getyx(curscr, oy, ox);
     msg("really quit?");
     ch = readchar();
     if (ch == 'y' || ch == 'Y') {
-	/*
-	 * temporarily disable SIGHUP, SIGINT, SIGQUIT, and SIGTERM
-	 */
+        /*
+         * temporarily disable SIGHUP, SIGINT, SIGQUIT, and SIGTERM
+         */
 #if defined(SIGHUP)
-	sig_hup = signal(SIGHUP, SIG_IGN);
+        sig_hup = signal(SIGHUP, SIG_IGN);
 #endif
 #if defined(SIGINT)
-	sig_int = signal(SIGINT, SIG_IGN);
+        sig_int = signal(SIGINT, SIG_IGN);
 #endif
 #if defined(SIGQUIT)
-	sig_quit = signal(SIGQUIT, SIG_IGN);
+        sig_quit = signal(SIGQUIT, SIG_IGN);
 #endif
 #if defined(SIGTERM)
-	sig_term = signal(SIGTERM, SIG_IGN);
+        sig_term = signal(SIGTERM, SIG_IGN);
 #endif
 
-	clear();
-	mvprintw(LINES - 2, 0, "You quit with %d gold pieces", purse);
-	move(LINES - 1, 0);
-	refresh();
-	score(purse, 1, 0);
+        clear();
+        mvprintw(LINES - 2, 0, "You quit with %d gold pieces", purse);
+        move(LINES - 1, 0);
+        refresh();
+        score(purse, 1, 0);
 
-	/*
-	 * restore SIGHUP, SIGINT, SIGQUIT, and SIGTERM
-	 */
+        /*
+         * restore SIGHUP, SIGINT, SIGQUIT, and SIGTERM
+         */
 #if defined(SIGINT)
-	signal(SIGINT, sig_hup);
+        signal(SIGINT, sig_hup);
 #endif
 #if defined(SIGINT)
-	signal(SIGINT, sig_int);
+        signal(SIGINT, sig_int);
 #endif
 #if defined(SIGQUIT)
-	signal(SIGQUIT, sig_quit);
+        signal(SIGQUIT, sig_quit);
 #endif
 #if defined(SIGTERM)
-	signal(SIGTERM, sig_term);
+        signal(SIGTERM, sig_term);
 #endif
-	my_exit(0);
+        my_exit(0);
     } else {
-	move(0, 0);
-	clrtoeol();
-	status();
-	move(oy, ox);
-	refresh();
-	mpos = 0;
-	count = 0;
-	to_death = false;
+        move(0, 0);
+        clrtoeol();
+        status();
+        move(oy, ox);
+        refresh();
+        mpos = 0;
+        count = 0;
+        to_death = false;
     }
     return;
 }
 
 /*
  * leave:
- *	Leave quickly, but courteously
+ *      Leave quickly, but courteously
  */
 
 void
@@ -257,7 +257,7 @@ leave(int sig)
 
 /*
  * shell:
- *	Let them escape for a while
+ *      Let them escape for a while
  */
 
 void
@@ -289,7 +289,7 @@ shell(void)
 
 /*
  * my_exit:
- *	Leave the process properly
+ *      Leave the process properly
  */
 
 void

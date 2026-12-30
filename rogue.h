@@ -1,7 +1,7 @@
 /*
  * Rogue definitions and variable declarations
  *
- * @(#)rogue.h	5.42 (Berkeley) 08/06/83
+ * @(#)rogue.h  5.42 (Berkeley) 08/06/83
  *
  * Rogue: Exploring the Dungeons of Doom
  * Copyright (C) 1980-1983, 1985, 1999 Michael Toy, Ken Arnold and Glenn Wichman
@@ -165,7 +165,7 @@
 #  define ISKNOW 0000002  /* player knows details about the object */
 #  define ISMISL 0000004  /* object is a missile type */
 #  define ISMANY 0000010  /* object comes in groups */
-/*	ISFOUND 0000020		...is used for both objects and creatures */
+/*      ISFOUND 0000020         ...is used for both objects and creatures */
 #  define ISPROT 0000040 /* armor is permanently protected */
 
 /* flags for creatures */
@@ -179,26 +179,26 @@
 #  define ISHASTE 0000100 /* creature has been hastened */
 #  define ISTARGET 000200 /* creature is the target of an 'f' command */
 #  define ISHELD 0000400  /* creature has been held */
-#  define ISHUH 0001000	  /* creature is confused */
+#  define ISHUH 0001000   /* creature is confused */
 #  define ISINVIS 0002000 /* creature is invisible */
 #  define ISMEAN 0004000  /* creature can wake when player enters room */
 #  define ISHALU 0004000  /* hero is on acid trip */
 #  define ISREGEN 0010000 /* creature can regenerate */
-#  define ISRUN 0020000	  /* creature is running at the player */
+#  define ISRUN 0020000   /* creature is running at the player */
 #  define SEEMONST 040000 /* hero can detect unseen monsters */
-#  define ISFLY 0040000	  /* creature can fly */
+#  define ISFLY 0040000   /* creature can fly */
 #  define ISSLOW 0100000  /* creature has been slowed */
 
 /*
  * Flags for level map
  */
-#  define F_PASS 0x80	 /* is a passageway */
-#  define F_SEEN 0x40	 /* have seen this spot before */
+#  define F_PASS 0x80    /* is a passageway */
+#  define F_SEEN 0x40    /* have seen this spot before */
 #  define F_DROPPED 0x20 /* object was dropped here */
-#  define F_LOCKED 0x20	 /* door is locked */
-#  define F_REAL 0x10	 /* what you see is what you get */
-#  define F_PNUM 0x0f	 /* passage number mask */
-#  define F_TMASK 0x07	 /* trap number mask */
+#  define F_LOCKED 0x20  /* door is locked */
+#  define F_REAL 0x10    /* what you see is what you get */
+#  define F_PNUM 0x0f    /* passage number mask */
+#  define F_TMASK 0x07   /* trap number mask */
 
 /*
  * Trap types
@@ -373,13 +373,13 @@ struct room {
  */
 #  define MAX_DMG_STR 14
 struct stats {
-    int s_str;			 /* Strength */
-    int s_exp;			 /* Experience */
-    int s_class;		 /* Base class */
-    int s_arm;			 /* Armor class */
-    int s_hpt;			 /* Hit points */
+    int s_str;                   /* Strength */
+    int s_exp;                   /* Experience */
+    int s_class;                 /* Base class */
+    int s_arm;                   /* Armor class */
+    int s_hpt;                   /* Hit points */
     char s_dmg[MAX_DMG_STR + 1]; /* String describing damage done, +1 for paranoia */
-    int s_maxhp;		 /* Max hit points */
+    int s_maxhp;                 /* Max hit points */
 };
 
 /*
@@ -388,36 +388,36 @@ struct stats {
 #  define MAX_THING_DMG_STR 7
 union thing {
     struct {
-	union thing *_l_next, *_l_prev; /* Next pointer in link */
-	coord _t_pos;			/* Position */
-	int _t_turn;			/* If slowed, is it a turn to move */
-	int _t_type;			/* What it is */
-	int _t_disguise;		/* What mimic looks like */
-	int _t_oldch;			/* Character that was where it was */
-	const coord *_t_dest;		/* Where it is running to */
-	int _t_flags;			/* State word */
-	struct stats _t_stats;		/* Physical description */
-	struct room *_t_room;		/* Current room for thing */
-	union thing *_t_pack;		/* What the thing is carrying */
-	int _t_reserved;
+        union thing *_l_next, *_l_prev; /* Next pointer in link */
+        coord _t_pos;                   /* Position */
+        int _t_turn;                    /* If slowed, is it a turn to move */
+        int _t_type;                    /* What it is */
+        int _t_disguise;                /* What mimic looks like */
+        int _t_oldch;                   /* Character that was where it was */
+        const coord *_t_dest;           /* Where it is running to */
+        int _t_flags;                   /* State word */
+        struct stats _t_stats;          /* Physical description */
+        struct room *_t_room;           /* Current room for thing */
+        union thing *_t_pack;           /* What the thing is carrying */
+        int _t_reserved;
     } _t;
     struct {
-	union thing *_l_next, *_l_prev;		/* Next pointer in link */
-	int _o_type;				/* What kind of object it is */
-	coord _o_pos;				/* Where it lives on the screen */
-	char *_o_text;				/* What it says if you read it */
-	int _o_launch;				/* What you need to launch it */
-	int _o_packch;				/* What character it is in the pack */
-	char _o_damage[MAX_THING_DMG_STR + 1];	/* Damage if used like sword, +1 for paranoia */
-	char _o_hurldmg[MAX_THING_DMG_STR + 1]; /* Damage if thrown, +1 for paranoia */
-	int _o_count;				/* count for plural objects */
-	int _o_which;				/* Which object of a type it is */
-	int _o_hplus;				/* Pluses to hit */
-	int _o_dplus;				/* Pluses to damage */
-	int _o_arm;				/* Armor protection */
-	int _o_flags;				/* information about objects */
-	int _o_group;				/* group number for this object */
-	char *_o_label;				/* Label for object */
+        union thing *_l_next, *_l_prev;         /* Next pointer in link */
+        int _o_type;                            /* What kind of object it is */
+        coord _o_pos;                           /* Where it lives on the screen */
+        char *_o_text;                          /* What it says if you read it */
+        int _o_launch;                          /* What you need to launch it */
+        int _o_packch;                          /* What character it is in the pack */
+        char _o_damage[MAX_THING_DMG_STR + 1];  /* Damage if used like sword, +1 for paranoia */
+        char _o_hurldmg[MAX_THING_DMG_STR + 1]; /* Damage if thrown, +1 for paranoia */
+        int _o_count;                           /* count for plural objects */
+        int _o_which;                           /* Which object of a type it is */
+        int _o_hplus;                           /* Pluses to hit */
+        int _o_dplus;                           /* Pluses to damage */
+        int _o_arm;                             /* Armor protection */
+        int _o_flags;                           /* information about objects */
+        int _o_group;                           /* group number for this object */
+        char *_o_label;                         /* Label for object */
     } _o;
 };
 
@@ -467,9 +467,9 @@ typedef struct PLACE {
  * Array containing information on all the various types of monsters
  */
 struct monster {
-    const char *m_name;	  /* What to call the monster */
-    int m_carry;	  /* Probability of carrying something */
-    int m_flags;	  /* things about the monster */
+    const char *m_name;   /* What to call the monster */
+    int m_carry;          /* Probability of carrying something */
+    int m_flags;          /* things about the monster */
     struct stats m_stats; /* Initial stats */
 };
 
@@ -506,7 +506,7 @@ extern int passgo, playing, q_comm, running, save_msg, see_floor, seenstairs,
     cNSTONES, cNCOLORS, rogo_name_required;
 
 extern char file_name[MAXSTR + 1]; /* +1 for paranoia */
-extern char huh[MAXSTR + 1];	   /* +1 for paranoia */
+extern char huh[MAXSTR + 1];       /* +1 for paranoia */
 extern char *Numname, outbuf[], *ws_type[], *s_names[];
 
 extern const char *ws_made[], *inv_t_name[], *p_colors[], *r_stones[], version[],
@@ -532,20 +532,20 @@ extern const struct h_list helpstr[];
 
 extern struct room *oldrp;
 extern struct room passages[MAXPASS + 1]; /* +1 for paranoia */
-extern struct room rooms[MAXROOMS + 1];	  /* +1 for paranoia */
+extern struct room rooms[MAXROOMS + 1];   /* +1 for paranoia */
 
 extern struct stats max_stats;
 
 extern struct monster monsters[MAXMONSTERS + 1]; /* +1 for paranoia */
 
-extern struct obj_info arm_info[MAXARMORS + 1];	      /* +1 for paranoia */
+extern struct obj_info arm_info[MAXARMORS + 1];       /* +1 for paranoia */
 extern struct obj_info pot_info[MAXPOTIONS + 1];      /* +1 for paranoia */
-extern struct obj_info ring_info[MAXRINGS + 1];	      /* +1 for paranoia */
-extern struct obj_info arm_info[MAXARMORS + 1];	      /* +1 for paranoia */
+extern struct obj_info ring_info[MAXRINGS + 1];       /* +1 for paranoia */
+extern struct obj_info arm_info[MAXARMORS + 1];       /* +1 for paranoia */
 extern struct obj_info pot_info[MAXPOTIONS + 1];      /* +1 for paranoia */
 extern struct obj_info scr_info[MAXSCROLLS + 1];      /* +1 for paranoia */
-extern struct obj_info things[NUMTHINGS + 1];	      /* +1 for paranoia */
-extern struct obj_info ws_info[MAXSTICKS + 1];	      /* +1 for paranoia */
+extern struct obj_info things[NUMTHINGS + 1];         /* +1 for paranoia */
+extern struct obj_info ws_info[MAXSTICKS + 1];        /* +1 for paranoia */
 extern struct obj_info weap_info[MAXWEAPONS + 1 + 1]; /* +1 for fake entry for dragon's breath, +1 for paranoia */
 
 extern struct delayed_action d_list[MAXDAEMONS + 1]; /* +1 for paranoia */
@@ -689,7 +689,7 @@ void move_msg(const THING *obj);
 int msg(const char *fmt, ...);
 void my_exit(int sig);
 void nameit(const THING *obj, const char *type, const char *which, const struct obj_info *op,
-	    const char *(*prfunc)(const THING *));
+            const char *(*prfunc)(const THING *));
 THING *new_thing_ptr(void);
 void new_level(void);
 void new_monster(THING *tp, int type, const coord *cp);

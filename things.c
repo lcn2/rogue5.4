@@ -2,7 +2,7 @@
  * Contains functions for dealing with things like potions, scrolls,
  * and other items.
  *
- * @(#)things.c	4.53 (Berkeley) 02/05/99
+ * @(#)things.c 4.53 (Berkeley) 02/05/99
  *
  * Rogue: Exploring the Dungeons of Doom
  * Copyright (C) 1980-1983, 1985, 1999 Michael Toy, Ken Arnold and Glenn Wichman
@@ -25,8 +25,8 @@
 
 /*
  * inv_name:
- *	Return the name of something as it would appear in an
- *	inventory.
+ *      Return the name of something as it would appear in an
+ *      inventory.
  */
 char *
 inv_name(const THING *obj, int drop)
@@ -40,132 +40,132 @@ inv_name(const THING *obj, int drop)
     which = obj->o_which;
     switch (obj->o_type) {
     case POTION:
-	nameit(obj, "potion", p_colors[which], &pot_info[which], nullstr);
-	break;
+        nameit(obj, "potion", p_colors[which], &pot_info[which], nullstr);
+        break;
     case RING:
-	nameit(obj, "ring", r_stones[which], &ring_info[which], ring_num);
-	break;
+        nameit(obj, "ring", r_stones[which], &ring_info[which], ring_num);
+        break;
     case STICK:
-	nameit(obj, ws_type[which], ws_made[which], &ws_info[which], charge_str);
-	break;
+        nameit(obj, ws_type[which], ws_made[which], &ws_info[which], charge_str);
+        break;
     case SCROLL:
-	if (obj->o_count == 1) {
-	    strcpy(pb, "A scroll ");
-	    pb = &prbuf[9];
-	} else {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d scrolls ", obj->o_count);
-	    pb = &prbuf[strlen(prbuf)];
-	}
-	op = &scr_info[which];
-	if (op->oi_know) {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "of %s", op->oi_name);
-	} else if (op->oi_guess) {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "called %s", op->oi_guess);
-	} else {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "titled '%s'", s_names[which]);
-	}
-	break;
+        if (obj->o_count == 1) {
+            strcpy(pb, "A scroll ");
+            pb = &prbuf[9];
+        } else {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d scrolls ", obj->o_count);
+            pb = &prbuf[strlen(prbuf)];
+        }
+        op = &scr_info[which];
+        if (op->oi_know) {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "of %s", op->oi_name);
+        } else if (op->oi_guess) {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "called %s", op->oi_guess);
+        } else {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "titled '%s'", s_names[which]);
+        }
+        break;
     case FOOD:
-	if (which == 1) {
-	    if (obj->o_count == 1) {
-		snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "A%s %s", vowelstr(fruit), fruit);
-	    } else {
-		snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d %ss", obj->o_count, fruit);
-	    }
-	} else if (obj->o_count == 1) {
-	    strcpy(pb, "Some food");
-	} else {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d rations of food", obj->o_count);
-	}
-	break;
+        if (which == 1) {
+            if (obj->o_count == 1) {
+                snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "A%s %s", vowelstr(fruit), fruit);
+            } else {
+                snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d %ss", obj->o_count, fruit);
+            }
+        } else if (obj->o_count == 1) {
+            strcpy(pb, "Some food");
+        } else {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d rations of food", obj->o_count);
+        }
+        break;
     case WEAPON:
-	sp = weap_info[which].oi_name;
-	if (obj->o_count > 1) {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d ", obj->o_count);
-	} else {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "A%s ", vowelstr(sp));
-	}
-	pb = &prbuf[strlen(prbuf)];
-	if (obj->o_flags & ISKNOW) {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%s %s", num(obj->o_hplus, obj->o_dplus, WEAPON), sp);
-	} else {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%s", sp);
-	}
-	if (obj->o_count > 1) {
-	    strcat(pb, "s");
-	}
-	if (obj->o_label != NULL) {
-	    pb = &prbuf[strlen(prbuf)];
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), " called %s", obj->o_label);
-	}
+        sp = weap_info[which].oi_name;
+        if (obj->o_count > 1) {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d ", obj->o_count);
+        } else {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "A%s ", vowelstr(sp));
+        }
+        pb = &prbuf[strlen(prbuf)];
+        if (obj->o_flags & ISKNOW) {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%s %s", num(obj->o_hplus, obj->o_dplus, WEAPON), sp);
+        } else {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%s", sp);
+        }
+        if (obj->o_count > 1) {
+            strcat(pb, "s");
+        }
+        if (obj->o_label != NULL) {
+            pb = &prbuf[strlen(prbuf)];
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), " called %s", obj->o_label);
+        }
 #ifdef MASTER
-	if (wizard) {
-	    if (obj->o_flags & ISCURSED) {
-		strcat(pb, " (cursed)");
-	    }
-	    if (obj->o_flags & ISPROT) {
-		strcat(pb, " (protected)");
-	    }
-	}
+        if (wizard) {
+            if (obj->o_flags & ISCURSED) {
+                strcat(pb, " (cursed)");
+            }
+            if (obj->o_flags & ISPROT) {
+                strcat(pb, " (protected)");
+            }
+        }
 #endif
-	break;
+        break;
     case ARMOR:
-	sp = arm_info[which].oi_name;
-	if (obj->o_flags & ISKNOW) {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%s %s [", num(a_class[which] - obj->o_arm, 0, ARMOR), sp);
-	    if (!terse) {
-		strcat(pb, "protection ");
-	    }
-	    pb = &prbuf[strlen(prbuf)];
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d]", 10 - obj->o_arm);
-	} else {
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%s", sp);
-	}
-	if (obj->o_label != NULL) {
-	    pb = &prbuf[strlen(prbuf)];
-	    snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), " called %s", obj->o_label);
-	}
+        sp = arm_info[which].oi_name;
+        if (obj->o_flags & ISKNOW) {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%s %s [", num(a_class[which] - obj->o_arm, 0, ARMOR), sp);
+            if (!terse) {
+                strcat(pb, "protection ");
+            }
+            pb = &prbuf[strlen(prbuf)];
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%d]", 10 - obj->o_arm);
+        } else {
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "%s", sp);
+        }
+        if (obj->o_label != NULL) {
+            pb = &prbuf[strlen(prbuf)];
+            snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), " called %s", obj->o_label);
+        }
 #ifdef MASTER
-	if (wizard) {
-	    if (obj->o_flags & ISCURSED) {
-		strcat(pb, " (cursed)");
-	    }
-	    if (obj->o_flags & ISPROT) {
-		strcat(pb, " (protected)");
-	    }
-	}
+        if (wizard) {
+            if (obj->o_flags & ISCURSED) {
+                strcat(pb, " (cursed)");
+            }
+            if (obj->o_flags & ISPROT) {
+                strcat(pb, " (protected)");
+            }
+        }
 #endif
-	break;
+        break;
     case AMULET:
-	strcpy(pb, "The Amulet of Yendor");
-	break;
+        strcpy(pb, "The Amulet of Yendor");
+        break;
     case GOLD:
-	snprintf(prbuf, sizeof(prbuf), "%d Gold pieces", obj->o_goldval);
-	break;
+        snprintf(prbuf, sizeof(prbuf), "%d Gold pieces", obj->o_goldval);
+        break;
     default:
 #ifdef MASTER
-	if (wizard) {
-	    msg("Picked up something funny %s", unctrl(obj->o_type));
-	}
-	snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "Something bizarre %s", unctrl(obj->o_type));
+        if (wizard) {
+            msg("Picked up something funny %s", unctrl(obj->o_type));
+        }
+        snprintf(pb, sizeof(prbuf) - ((size_t)(pb - prbuf)), "Something bizarre %s", unctrl(obj->o_type));
 #endif
     }
     if (inv_describe) {
-	if (obj == cur_armor) {
-	    strcat(pb, " (being worn)");
-	} else if (obj == cur_weapon) {
-	    strcat(pb, " (weapon in hand)");
-	}
-	if (obj == cur_ring[LEFT]) {
-	    strcat(pb, " (on left hand)");
-	} else if (obj == cur_ring[RIGHT]) {
-	    strcat(pb, " (on right hand)");
-	}
+        if (obj == cur_armor) {
+            strcat(pb, " (being worn)");
+        } else if (obj == cur_weapon) {
+            strcat(pb, " (weapon in hand)");
+        }
+        if (obj == cur_ring[LEFT]) {
+            strcat(pb, " (on left hand)");
+        } else if (obj == cur_ring[RIGHT]) {
+            strcat(pb, " (on right hand)");
+        }
     }
     if (drop && isupper((int)prbuf[0])) {
-	prbuf[0] = (char)tolower(prbuf[0]);
+        prbuf[0] = (char)tolower(prbuf[0]);
     } else if (!drop && islower((int)*prbuf)) {
-	*prbuf = (char)toupper(*prbuf);
+        *prbuf = (char)toupper(*prbuf);
     }
     prbuf[MAXSTR - 1] = '\0';
     return prbuf;
@@ -173,7 +173,7 @@ inv_name(const THING *obj, int drop)
 
 /*
  * drop:
- *	Put something down
+ *      Put something down
  */
 
 void
@@ -184,15 +184,15 @@ drop(void)
 
     ch = chat(hero.y, hero.x);
     if (ch != FLOOR && ch != PASSAGE) {
-	after = false;
-	msg("there is something there already");
-	return;
+        after = false;
+        msg("there is something there already");
+        return;
     }
     if ((obj = get_item("drop", 0)) == NULL) {
-	return;
+        return;
     }
     if (!dropcheck(obj)) {
-	return;
+        return;
     }
     obj = leave_pack(obj, true, !ISMULT(obj->o_type));
     /*
@@ -203,51 +203,51 @@ drop(void)
     flat(hero.y, hero.x) |= F_DROPPED;
     obj->o_pos = hero;
     if (obj->o_type == AMULET) {
-	amulet = false;
+        amulet = false;
     }
     msg("dropped %s", inv_name(obj, true));
 }
 
 /*
  * dropcheck:
- *	Do special checks for dropping or unwielding|unwearing|unringing
+ *      Do special checks for dropping or unwielding|unwearing|unringing
  */
 int
 dropcheck(const THING *obj)
 {
     if (obj == NULL) {
-	return true;
+        return true;
     }
     if (obj != cur_armor && obj != cur_weapon && obj != cur_ring[LEFT] && obj != cur_ring[RIGHT]) {
-	return true;
+        return true;
     }
     if (obj->o_flags & ISCURSED) {
-	msg("you can't.  It appears to be cursed");
-	return false;
+        msg("you can't.  It appears to be cursed");
+        return false;
     }
     if (obj == cur_weapon) {
-	cur_weapon = NULL;
+        cur_weapon = NULL;
     } else if (obj == cur_armor) {
-	waste_time();
-	cur_armor = NULL;
+        waste_time();
+        cur_armor = NULL;
     } else {
-	cur_ring[obj == cur_ring[LEFT] ? LEFT : RIGHT] = NULL;
-	switch (obj->o_which) {
-	case R_ADDSTR:
-	    chg_str(-obj->o_arm);
-	    break;
-	case R_SEEINVIS:
-	    unsee(0);
-	    extinguish(unsee);
-	    break;
-	}
+        cur_ring[obj == cur_ring[LEFT] ? LEFT : RIGHT] = NULL;
+        switch (obj->o_which) {
+        case R_ADDSTR:
+            chg_str(-obj->o_arm);
+            break;
+        case R_SEEINVIS:
+            unsee(0);
+            extinguish(unsee);
+            break;
+        }
     }
     return true;
 }
 
 /*
  * new_thing:
- *	Return a new thing
+ *      Return a new thing
  */
 THING *
 new_thing(void)
@@ -270,71 +270,71 @@ new_thing(void)
      */
     switch (no_food > 3 ? 2 : pick_one(things, NUMTHINGS)) {
     case 0:
-	cur->o_type = POTION;
-	cur->o_which = pick_one(pot_info, MAXPOTIONS);
-	break;
+        cur->o_type = POTION;
+        cur->o_which = pick_one(pot_info, MAXPOTIONS);
+        break;
     case 1:
-	cur->o_type = SCROLL;
-	cur->o_which = pick_one(scr_info, MAXSCROLLS);
-	break;
+        cur->o_type = SCROLL;
+        cur->o_which = pick_one(scr_info, MAXSCROLLS);
+        break;
     case 2:
-	cur->o_type = FOOD;
-	no_food = 0;
-	if (rnd(10) != 0) {
-	    cur->o_which = 0;
-	} else {
-	    cur->o_which = 1;
-	}
-	break;
+        cur->o_type = FOOD;
+        no_food = 0;
+        if (rnd(10) != 0) {
+            cur->o_which = 0;
+        } else {
+            cur->o_which = 1;
+        }
+        break;
     case 3:
-	init_weapon(cur, pick_one(weap_info, MAXWEAPONS));
-	if ((r = rnd(100)) < 10) {
-	    cur->o_flags |= ISCURSED;
-	    cur->o_hplus -= rnd(3) + 1;
-	} else if (r < 15) {
-	    cur->o_hplus += rnd(3) + 1;
-	}
-	break;
+        init_weapon(cur, pick_one(weap_info, MAXWEAPONS));
+        if ((r = rnd(100)) < 10) {
+            cur->o_flags |= ISCURSED;
+            cur->o_hplus -= rnd(3) + 1;
+        } else if (r < 15) {
+            cur->o_hplus += rnd(3) + 1;
+        }
+        break;
     case 4:
-	cur->o_type = ARMOR;
-	cur->o_which = pick_one(arm_info, MAXARMORS);
-	cur->o_arm = a_class[cur->o_which];
-	if ((r = rnd(100)) < 20) {
-	    cur->o_flags |= ISCURSED;
-	    cur->o_arm += rnd(3) + 1;
-	} else if (r < 28) {
-	    cur->o_arm -= rnd(3) + 1;
-	}
-	break;
+        cur->o_type = ARMOR;
+        cur->o_which = pick_one(arm_info, MAXARMORS);
+        cur->o_arm = a_class[cur->o_which];
+        if ((r = rnd(100)) < 20) {
+            cur->o_flags |= ISCURSED;
+            cur->o_arm += rnd(3) + 1;
+        } else if (r < 28) {
+            cur->o_arm -= rnd(3) + 1;
+        }
+        break;
     case 5:
-	cur->o_type = RING;
-	cur->o_which = pick_one(ring_info, MAXRINGS);
-	switch (cur->o_which) {
-	case R_ADDSTR:
-	case R_PROTECT:
-	case R_ADDHIT:
-	case R_ADDDAM:
-	    if ((cur->o_arm = rnd(3)) == 0) {
-		cur->o_arm = -1;
-		cur->o_flags |= ISCURSED;
-	    }
-	    break;
-	case R_AGGR:
-	case R_TELEPORT:
-	    cur->o_flags |= ISCURSED;
-	}
-	break;
+        cur->o_type = RING;
+        cur->o_which = pick_one(ring_info, MAXRINGS);
+        switch (cur->o_which) {
+        case R_ADDSTR:
+        case R_PROTECT:
+        case R_ADDHIT:
+        case R_ADDDAM:
+            if ((cur->o_arm = rnd(3)) == 0) {
+                cur->o_arm = -1;
+                cur->o_flags |= ISCURSED;
+            }
+            break;
+        case R_AGGR:
+        case R_TELEPORT:
+            cur->o_flags |= ISCURSED;
+        }
+        break;
     case 6:
-	cur->o_type = STICK;
-	cur->o_which = pick_one(ws_info, MAXSTICKS);
-	fix_stick(cur);
-	break;
+        cur->o_type = STICK;
+        cur->o_which = pick_one(ws_info, MAXSTICKS);
+        fix_stick(cur);
+        break;
     default:
 #ifdef MASTER
-	if (wizard) {
-	    msg("Picked a bad kind of object");
-	}
-	wait_for(stdscr, ' ');
+        if (wizard) {
+            msg("Picked a bad kind of object");
+        }
+        wait_for(stdscr, ' ');
 #endif
     }
     return cur;
@@ -342,7 +342,7 @@ new_thing(void)
 
 /*
  * pick_one:
- *	Pick an item out of a list of nitems possible objects
+ *      Pick an item out of a list of nitems possible objects
  */
 int
 pick_one(const struct obj_info *info, int nitems)
@@ -353,27 +353,27 @@ pick_one(const struct obj_info *info, int nitems)
 
     start = info;
     for (end = &info[nitems], i = rnd(100); info < end; info++) {
-	if (i < info->oi_prob) {
-	    break;
-	}
+        if (i < info->oi_prob) {
+            break;
+        }
     }
     if (info == end) {
 #ifdef MASTER
-	if (wizard) {
-	    msg("bad pick_one: %d from %d items", i, nitems);
-	    for (info = start; info < end; info++) {
-		msg("%s: %d%%", info->oi_name, info->oi_prob);
-	    }
-	}
+        if (wizard) {
+            msg("bad pick_one: %d from %d items", i, nitems);
+            for (info = start; info < end; info++) {
+                msg("%s: %d%%", info->oi_name, info->oi_prob);
+            }
+        }
 #endif
-	info = start;
+        info = start;
     }
     return (int)(info - start);
 }
 
 /*
  * discovered:
- *	list what the player has discovered in this game of a certain type
+ *      list what the player has discovered in this game of a certain type
  */
 static int line_cnt = 0;
 
@@ -388,54 +388,54 @@ discovered(void)
     int disc_list;
 
     do {
-	disc_list = false;
-	if (!terse) {
-	    addmsg("for ");
-	}
-	addmsg("what type");
-	if (!terse) {
-	    addmsg(" of object do you want a list");
-	}
-	msg("? (* for all)");
-	ch = readchar();
-	switch (ch) {
-	case ESCAPE:
-	    msg("");
-	    return;
-	case POTION:
-	case SCROLL:
-	case RING:
-	case STICK:
-	case '*':
-	    disc_list = true;
-	    break;
-	default:
-	    if (terse) {
-		msg("Not a type");
-	    } else {
-		msg("Please type one of %c%c%c%c (ESCAPE to quit)", POTION, SCROLL, RING, STICK);
-	    }
-	}
+        disc_list = false;
+        if (!terse) {
+            addmsg("for ");
+        }
+        addmsg("what type");
+        if (!terse) {
+            addmsg(" of object do you want a list");
+        }
+        msg("? (* for all)");
+        ch = readchar();
+        switch (ch) {
+        case ESCAPE:
+            msg("");
+            return;
+        case POTION:
+        case SCROLL:
+        case RING:
+        case STICK:
+        case '*':
+            disc_list = true;
+            break;
+        default:
+            if (terse) {
+                msg("Not a type");
+            } else {
+                msg("Please type one of %c%c%c%c (ESCAPE to quit)", POTION, SCROLL, RING, STICK);
+            }
+        }
     } while (!disc_list);
     if (ch == '*') {
-	print_disc(POTION);
-	add_line("", NULL);
-	print_disc(SCROLL);
-	add_line("", NULL);
-	print_disc(RING);
-	add_line("", NULL);
-	print_disc(STICK);
-	end_line();
+        print_disc(POTION);
+        add_line("", NULL);
+        print_disc(SCROLL);
+        add_line("", NULL);
+        print_disc(RING);
+        add_line("", NULL);
+        print_disc(STICK);
+        end_line();
     } else {
-	print_disc(ch);
-	end_line();
+        print_disc(ch);
+        end_line();
     }
     msg("");
 }
 
 /*
  * print_disc:
- *	Print what we've discovered of type 'type'
+ *      Print what we've discovered of type 'type'
  */
 
 #define MAX4(a, b, c, d) (a > b ? (a > c ? (a > d ? a : d) : (c > d ? c : d)) : (b > c ? (b > d ? b : d) : (c > d ? c : d)))
@@ -450,42 +450,42 @@ print_disc(int type)
 
     switch (type) {
     case SCROLL:
-	maxnum = MAXSCROLLS;
-	info = scr_info;
-	break;
+        maxnum = MAXSCROLLS;
+        info = scr_info;
+        break;
     case POTION:
-	maxnum = MAXPOTIONS;
-	info = pot_info;
-	break;
+        maxnum = MAXPOTIONS;
+        info = pot_info;
+        break;
     case RING:
-	maxnum = MAXRINGS;
-	info = ring_info;
-	break;
+        maxnum = MAXRINGS;
+        info = ring_info;
+        break;
     case STICK:
-	maxnum = MAXSTICKS;
-	info = ws_info;
-	break;
+        maxnum = MAXSTICKS;
+        info = ws_info;
+        break;
     }
     set_order(order, maxnum);
     obj.o_count = 1;
     obj.o_flags = 0;
     num_found = 0;
     for (i = 0; i < maxnum; i++) {
-	if (info[order[i]].oi_know || info[order[i]].oi_guess) {
-	    obj.o_type = type;
-	    obj.o_which = order[i];
-	    add_line("%s", inv_name(&obj, false));
-	    num_found++;
-	}
+        if (info[order[i]].oi_know || info[order[i]].oi_guess) {
+            obj.o_type = type;
+            obj.o_which = order[i];
+            add_line("%s", inv_name(&obj, false));
+            num_found++;
+        }
     }
     if (num_found == 0) {
-	add_line(nothing(type), NULL);
+        add_line(nothing(type), NULL);
     }
 }
 
 /*
  * set_order:
- *	Set up order for list
+ *      Set up order for list
  */
 
 void
@@ -494,20 +494,20 @@ set_order(int *order, int numthings)
     int i, r, t;
 
     for (i = 0; i < numthings; i++) {
-	order[i] = i;
+        order[i] = i;
     }
 
     for (i = numthings; i > 0; i--) {
-	r = rnd(i);
-	t = order[i - 1];
-	order[i - 1] = order[r];
-	order[r] = t;
+        r = rnd(i);
+        t = order[i - 1];
+        order[i - 1] = order[r];
+        order[r] = t;
     }
 }
 
 /*
  * add_line:
- *	Add a line to the list of discoveries
+ *      Add a line to the list of discoveries
  */
 /* VARARGS1 */
 int
@@ -519,97 +519,97 @@ add_line(const char *fmt, const char *arg)
     static int maxlen = -1;
 
     if (line_cnt == 0) {
-	wclear(hw);
-	if (inv_type == INV_SLOW) {
-	    mpos = 0;
-	}
+        wclear(hw);
+        if (inv_type == INV_SLOW) {
+            mpos = 0;
+        }
     }
     if (inv_type == INV_SLOW) {
-	if (*fmt != '\0') {
-	    if (msg(fmt, arg) == ESCAPE) {
-		return ESCAPE;
-	    }
-	}
-	line_cnt++;
+        if (*fmt != '\0') {
+            if (msg(fmt, arg) == ESCAPE) {
+                return ESCAPE;
+            }
+        }
+        line_cnt++;
     } else {
-	if (maxlen < 0) {
-	    maxlen = (int)strlen(prompt);
-	}
-	if (line_cnt >= LINES - 1 || fmt == NULL) {
-	    if (inv_type == INV_OVER && fmt == NULL && !newpage) {
-		msg("");
-		refresh();
-		tw = newwin(line_cnt + 1, maxlen + 2, 0, COLS - maxlen - 3);
-		sw = subwin(tw, line_cnt + 1, maxlen + 1, 0, COLS - maxlen - 2);
-		for (y = 0; y <= line_cnt; y++) {
-		    wmove(sw, y, 0);
-		    for (x = 0; x <= maxlen; x++) {
-			waddch(sw, mvwinch(hw, y, x));
-		    }
-		}
-		wmove(tw, line_cnt, 1);
-		waddstr(tw, prompt);
-		/*
-		 * if there are lines below, use 'em
-		 */
-		if (LINES > NUMLINES) {
-		    if (NUMLINES + line_cnt > LINES) {
-			mvwin(tw, LINES - (line_cnt + 1), COLS - maxlen - 3);
-		    } else {
-			mvwin(tw, NUMLINES, 0);
-		    }
-		}
-		touchwin(tw);
-		wrefresh(tw);
-		wait_for(tw, ' ');
-		if (md_hasclreol()) {
-		    werase(tw);
-		    leaveok(tw, true);
-		    wrefresh(tw);
-		}
-		delwin(tw);
-		touchwin(stdscr);
-	    } else {
-		wmove(hw, LINES - 1, 0);
-		waddstr(hw, prompt);
-		wrefresh(hw);
-		wait_for(hw, ' ');
-		clearok(curscr, true);
-		wclear(hw);
-		touchwin(stdscr);
-	    }
-	    newpage = true;
-	    line_cnt = 0;
-	    maxlen = (int)strlen(prompt);
-	}
-	if (fmt != NULL && !(line_cnt == 0 && *fmt == '\0')) {
-	    mvwprintw(hw, line_cnt++, 0, fmt, arg);
-	    getyx(hw, y, x);
-	    if (maxlen < x) {
-		maxlen = x;
-	    }
-	    lastfmt = fmt;
-	    lastarg = arg;
-	}
+        if (maxlen < 0) {
+            maxlen = (int)strlen(prompt);
+        }
+        if (line_cnt >= LINES - 1 || fmt == NULL) {
+            if (inv_type == INV_OVER && fmt == NULL && !newpage) {
+                msg("");
+                refresh();
+                tw = newwin(line_cnt + 1, maxlen + 2, 0, COLS - maxlen - 3);
+                sw = subwin(tw, line_cnt + 1, maxlen + 1, 0, COLS - maxlen - 2);
+                for (y = 0; y <= line_cnt; y++) {
+                    wmove(sw, y, 0);
+                    for (x = 0; x <= maxlen; x++) {
+                        waddch(sw, mvwinch(hw, y, x));
+                    }
+                }
+                wmove(tw, line_cnt, 1);
+                waddstr(tw, prompt);
+                /*
+                 * if there are lines below, use 'em
+                 */
+                if (LINES > NUMLINES) {
+                    if (NUMLINES + line_cnt > LINES) {
+                        mvwin(tw, LINES - (line_cnt + 1), COLS - maxlen - 3);
+                    } else {
+                        mvwin(tw, NUMLINES, 0);
+                    }
+                }
+                touchwin(tw);
+                wrefresh(tw);
+                wait_for(tw, ' ');
+                if (md_hasclreol()) {
+                    werase(tw);
+                    leaveok(tw, true);
+                    wrefresh(tw);
+                }
+                delwin(tw);
+                touchwin(stdscr);
+            } else {
+                wmove(hw, LINES - 1, 0);
+                waddstr(hw, prompt);
+                wrefresh(hw);
+                wait_for(hw, ' ');
+                clearok(curscr, true);
+                wclear(hw);
+                touchwin(stdscr);
+            }
+            newpage = true;
+            line_cnt = 0;
+            maxlen = (int)strlen(prompt);
+        }
+        if (fmt != NULL && !(line_cnt == 0 && *fmt == '\0')) {
+            mvwprintw(hw, line_cnt++, 0, fmt, arg);
+            getyx(hw, y, x);
+            if (maxlen < x) {
+                maxlen = x;
+            }
+            lastfmt = fmt;
+            lastarg = arg;
+        }
     }
     return ~ESCAPE;
 }
 
 /*
  * end_line:
- *	End the list of lines
+ *      End the list of lines
  */
 
 void
 end_line(void)
 {
     if (inv_type != INV_SLOW) {
-	if (line_cnt == 1 && !newpage) {
-	    mpos = 0;
-	    msg(lastfmt, lastarg);
-	} else {
-	    add_line(NULL, NULL);
-	}
+        if (line_cnt == 1 && !newpage) {
+            mpos = 0;
+            msg(lastfmt, lastarg);
+        } else {
+            add_line(NULL, NULL);
+        }
     }
     line_cnt = 0;
     newpage = false;
@@ -617,7 +617,7 @@ end_line(void)
 
 /*
  * nothing:
- *	Set up prbuf so that message for "nothing found" is there
+ *      Set up prbuf so that message for "nothing found" is there
  */
 const char *
 nothing(int type)
@@ -626,33 +626,33 @@ nothing(int type)
 
     memset(prbuf, 0, sizeof(prbuf)); /* paranoia */
     if (terse) {
-	snprintf(prbuf, sizeof(prbuf), "Nothing");
+        snprintf(prbuf, sizeof(prbuf), "Nothing");
     } else {
-	snprintf(prbuf, sizeof(prbuf), "Haven't discovered anything");
+        snprintf(prbuf, sizeof(prbuf), "Haven't discovered anything");
     }
     if (type != '*') {
-	sp = &prbuf[strlen(prbuf)];
-	switch (type) {
-	case POTION:
-	    tystr = "potion";
-	    break;
-	case SCROLL:
-	    tystr = "scroll";
-	    break;
-	case RING:
-	    tystr = "ring";
-	    break;
-	case STICK:
-	    tystr = "stick";
-	}
-	snprintf(sp, sizeof(prbuf) - strlen(prbuf), " about any %ss", tystr);
+        sp = &prbuf[strlen(prbuf)];
+        switch (type) {
+        case POTION:
+            tystr = "potion";
+            break;
+        case SCROLL:
+            tystr = "scroll";
+            break;
+        case RING:
+            tystr = "ring";
+            break;
+        case STICK:
+            tystr = "stick";
+        }
+        snprintf(sp, sizeof(prbuf) - strlen(prbuf), " about any %ss", tystr);
     }
     return prbuf;
 }
 
 /*
  * nameit:
- *	Give the proper name to a potion, stick, or ring
+ *      Give the proper name to a potion, stick, or ring
  */
 
 void
@@ -662,27 +662,27 @@ nameit(const THING *obj, const char *type, const char *which, const struct obj_i
 
     memset(prbuf, 0, sizeof(prbuf)); /* paranoia */
     if (op->oi_know || op->oi_guess) {
-	if (obj->o_count == 1) {
-	    snprintf(prbuf, sizeof(prbuf), "A %s ", type);
-	} else {
-	    snprintf(prbuf, sizeof(prbuf), "%d %ss ", obj->o_count, type);
-	}
-	pb = &prbuf[strlen(prbuf)];
-	if (op->oi_know) {
-	    snprintf(pb, sizeof(prbuf) - strlen(prbuf), "of %s%s(%s)", op->oi_name, (*prfunc)(obj), which);
-	} else if (op->oi_guess) {
-	    snprintf(pb, sizeof(prbuf) - strlen(prbuf), "called %s%s(%s)", op->oi_guess, (*prfunc)(obj), which);
-	}
+        if (obj->o_count == 1) {
+            snprintf(prbuf, sizeof(prbuf), "A %s ", type);
+        } else {
+            snprintf(prbuf, sizeof(prbuf), "%d %ss ", obj->o_count, type);
+        }
+        pb = &prbuf[strlen(prbuf)];
+        if (op->oi_know) {
+            snprintf(pb, sizeof(prbuf) - strlen(prbuf), "of %s%s(%s)", op->oi_name, (*prfunc)(obj), which);
+        } else if (op->oi_guess) {
+            snprintf(pb, sizeof(prbuf) - strlen(prbuf), "called %s%s(%s)", op->oi_guess, (*prfunc)(obj), which);
+        }
     } else if (obj->o_count == 1) {
-	snprintf(prbuf, sizeof(prbuf), "A%s %s %s", vowelstr(which), which, type);
+        snprintf(prbuf, sizeof(prbuf), "A%s %s %s", vowelstr(which), which, type);
     } else {
-	snprintf(prbuf, sizeof(prbuf), "%d %s %ss", obj->o_count, which, type);
+        snprintf(prbuf, sizeof(prbuf), "%d %s %ss", obj->o_count, which, type);
     }
 }
 
 /*
  * nullstr:
- *	Return a pointer to a null-length string
+ *      Return a pointer to a null-length string
  */
 const char *
 nullstr(const THING *ignored)
@@ -694,7 +694,7 @@ nullstr(const THING *ignored)
 #ifdef MASTER
 /*
  * pr_list:
- *	List possible potions, scrolls, etc. for wizard.
+ *      List possible potions, scrolls, etc. for wizard.
  */
 
 void
@@ -703,42 +703,42 @@ pr_list(void)
     int ch;
 
     if (!terse) {
-	addmsg("for ");
+        addmsg("for ");
     }
     addmsg("what type");
     if (!terse) {
-	addmsg(" of object do you want a list");
+        addmsg(" of object do you want a list");
     }
     msg("? ");
     ch = readchar();
     msg("");
     switch (ch) {
     case POTION:
-	pr_spec(pot_info, MAXPOTIONS);
-	break;
+        pr_spec(pot_info, MAXPOTIONS);
+        break;
     case SCROLL:
-	pr_spec(scr_info, MAXSCROLLS);
-	break;
+        pr_spec(scr_info, MAXSCROLLS);
+        break;
     case RING:
-	pr_spec(ring_info, MAXRINGS);
-	break;
+        pr_spec(ring_info, MAXRINGS);
+        break;
     case STICK:
-	pr_spec(ws_info, MAXSTICKS);
-	break;
+        pr_spec(ws_info, MAXSTICKS);
+        break;
     case ARMOR:
-	pr_spec(arm_info, MAXARMORS);
-	break;
+        pr_spec(arm_info, MAXARMORS);
+        break;
     case WEAPON:
-	pr_spec(weap_info, MAXWEAPONS);
-	break;
+        pr_spec(weap_info, MAXWEAPONS);
+        break;
     default:
-	return;
+        return;
     }
 }
 
 /*
  * pr_spec:
- *	Print specific list of possible items to choose from
+ *      Print specific list of possible items to choose from
  */
 
 void
@@ -750,14 +750,14 @@ pr_spec(const struct obj_info *info, int nitems)
     endp = &info[nitems];
     lastprob = 0;
     for (i = '0'; info < endp; i++) {
-	if (i == '9' + 1) {
-	    i = 'a';
-	}
-	memset(prbuf, 0, sizeof(prbuf)); /* paranoia */
-	snprintf(prbuf, sizeof(prbuf), "%c: %%s (%d%%%%)", i, info->oi_prob - lastprob);
-	lastprob = info->oi_prob;
-	add_line(prbuf, info->oi_name);
-	info++;
+        if (i == '9' + 1) {
+            i = 'a';
+        }
+        memset(prbuf, 0, sizeof(prbuf)); /* paranoia */
+        snprintf(prbuf, sizeof(prbuf), "%c: %%s (%d%%%%)", i, info->oi_prob - lastprob);
+        lastprob = info->oi_prob;
+        add_line(prbuf, info->oi_name);
+        info++;
     }
     end_line();
 }

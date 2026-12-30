@@ -5,7 +5,7 @@
  *
  * See the file LICENSE for full copyright and licensing information.
  *
- * @(#)main.c	4.22 (Berkeley) 02/05/99
+ * @(#)main.c   4.22 (Berkeley) 02/05/99
  */
 
 #include <stdlib.h>
@@ -31,41 +31,41 @@
 static char *program = "rogue"; /* our name */
 
 static char *usage = "usage: %s [\"\"] [-S] [-r] [-s [ score_file ] | -d | -V | -h] [ save_file ]\n"
-		     "\n"
-		     "\t\"\"\t\tempty option MUST be the first option: attempt to enter into wizard mode\n"
-		     "\n"
-		     "\t-S\t\tquit game catching a terminating signal (def: save game)\n"
-		     "\n"
-		     "\t-r\t\tthis option is ignored and is here for backward compatibility only\n"
-		     "\n"
-		     "\t-s\t\tprint out the list of scores from: %s\n"
-		     "\t-s score_file\tprint out the list of scores from score_file\n"
-		     "\n"
-		     "\t-d\t\tkill the rogue and try to add the rogue to the score file\n"
-		     "\n"
-		     "\t-h\t\toutput this message and exit\n"
-		     "\n"
-		     "\t-V\t\tprint version string and exit\n"
-		     "\n"
-		     "\t[ save_file ]\tset the save file path (def save file path: %s)\n"
-		     "\n"
-		     "Exit codes:\n"
-		     "     0   rogue exited normally, all OK\n"
-		     "     2   -h and help string printed or -V and version string printed\n"
-		     "     3   invalid command line, invalid option or option missing an argument\n"
-		     "     4   score file path too long\n"
-		     "     5   failed to restore game\n"
-		     "     6   failed to open rogue pid file for writing\n"
-		     "     7   screen too small to restore game\n"
-		     " >= 10   internal rogue error\n"
-		     "\n"
-		     "rogue version: %s %s (chongo was here)";
+                     "\n"
+                     "\t\"\"\t\tempty option MUST be the first option: attempt to enter into wizard mode\n"
+                     "\n"
+                     "\t-S\t\tquit game catching a terminating signal (def: save game)\n"
+                     "\n"
+                     "\t-r\t\tthis option is ignored and is here for backward compatibility only\n"
+                     "\n"
+                     "\t-s\t\tprint out the list of scores from: %s\n"
+                     "\t-s score_file\tprint out the list of scores from score_file\n"
+                     "\n"
+                     "\t-d\t\tkill the rogue and try to add the rogue to the score file\n"
+                     "\n"
+                     "\t-h\t\toutput this message and exit\n"
+                     "\n"
+                     "\t-V\t\tprint version string and exit\n"
+                     "\n"
+                     "\t[ save_file ]\tset the save file path (def save file path: %s)\n"
+                     "\n"
+                     "Exit codes:\n"
+                     "     0   rogue exited normally, all OK\n"
+                     "     2   -h and help string printed or -V and version string printed\n"
+                     "     3   invalid command line, invalid option or option missing an argument\n"
+                     "     4   score file path too long\n"
+                     "     5   failed to restore game\n"
+                     "     6   failed to open rogue pid file for writing\n"
+                     "     7   screen too small to restore game\n"
+                     " >= 10   internal rogue error\n"
+                     "\n"
+                     "rogue version: %s %s (chongo was here)";
 
 char whoami[MAX_USERNAME + 1] = {'\0'}; /* Name of player, +1 for paranoia */
 
 /*
  * main:
- *	The main program, of course
+ *      The main program, of course
  */
 int
 main(int argc, char **argv)
@@ -74,7 +74,7 @@ main(int argc, char **argv)
     struct timeval tp;
     int len;
     extern char *optarg; /* option argument */
-    extern int optind;	 /* argv index of the next arg */
+    extern int optind;   /* argv index of the next arg */
     int i;
 
     /*
@@ -106,15 +106,15 @@ main(int argc, char **argv)
      */
     if (argc >= 2 && argv[1] != NULL && argv[1][0] == '\0') {
 
-	/* ask them to prove they are a wizard */
-	if (strcmp(WIZARD_MODE, md_getpass("wizard's password: ")) == 0) {
-	    wizard = true;
-	    player.t_flags |= SEEMONST;
-	}
+        /* ask them to prove they are a wizard */
+        if (strcmp(WIZARD_MODE, md_getpass("wizard's password: ")) == 0) {
+            wizard = true;
+            player.t_flags |= SEEMONST;
+        }
 
-	/* skip the empty string, regardless */
-	argv++;
-	argc--;
+        /* skip the empty string, regardless */
+        argv++;
+        argc--;
     }
 #endif
 
@@ -132,10 +132,10 @@ main(int argc, char **argv)
     memset(whoami, 0, sizeof(whoami)); /* paranoia */
     env = getenv("ROGUEOPTS");
     if (env != NULL) {
-	/*
-	 * parse ROGUEOPTS
-	 */
-	parse_opts(env);
+        /*
+         * parse ROGUEOPTS
+         */
+        parse_opts(env);
     }
 
     /*
@@ -149,13 +149,13 @@ main(int argc, char **argv)
      * in case that login name is empty, then rogue name will be "nobody".
      */
     if (whoami[0] == '\0') {
-	char *username;
+        char *username;
 
-	username = md_getusername();
-	if (username == NULL || username[0] == '\0') {
-	    username = "nobody"; /* paranoia */
-	}
-	strlcpy(whoami, username, MAX_USERNAME);
+        username = md_getusername();
+        if (username == NULL || username[0] == '\0') {
+            username = "nobody"; /* paranoia */
+        }
+        strlcpy(whoami, username, MAX_USERNAME);
     }
 
     /*
@@ -163,7 +163,7 @@ main(int argc, char **argv)
      */
 #ifdef MASTER
     if (wizard) {
-	noscore = true;
+        noscore = true;
     }
 #endif
 
@@ -172,53 +172,53 @@ main(int argc, char **argv)
      */
     memset(&tp, 0, sizeof(tp));
     if (gettimeofday(&tp, NULL) < 0) {
-	dnum = time(NULL);
+        dnum = time(NULL);
     } else {
-	dnum = ((unsigned int)(tp.tv_sec) ^ (((unsigned int)tp.tv_usec) << 12));
+        dnum = ((unsigned int)(tp.tv_sec) ^ (((unsigned int)tp.tv_usec) << 12));
     }
     dnum += (unsigned int)md_getpid();
     dnum += (unsigned int)md_getuid();
     /* whoami rogue name starting with rogo- may use $ROGOSEED to set dungeon number for rogomatic debugging */
     if (strncmp(whoami, "rogo-", strlen("rogo-")) == 0) {
-	env = getenv("ROGOSEED");
-	if (env != NULL) {
-	    long ret; /* $ROGOSEED as a long */
+        env = getenv("ROGOSEED");
+        if (env != NULL) {
+            long ret; /* $ROGOSEED as a long */
 
-	    /*
-	     * convert $ROGOSEED into dungeon number, if possible
-	     */
-	    errno = 0;
-	    ret = strtol(env, NULL, 0);
-	    if (errno == 0) {
-		dnum = (unsigned int)ret;
-		rogo_name_required = true; /* rogue name must start with rogo- when $ROGOSEED is used  */
-	    } else {
-		fprintf(stderr, "ERROR: whoami: %s unable to convert $ROGOSEED into dungeon number: %s error: %s\n", whoami, env,
-			strerror(errno));
-	    }
-	}
+            /*
+             * convert $ROGOSEED into dungeon number, if possible
+             */
+            errno = 0;
+            ret = strtol(env, NULL, 0);
+            if (errno == 0) {
+                dnum = (unsigned int)ret;
+                rogo_name_required = true; /* rogue name must start with rogo- when $ROGOSEED is used  */
+            } else {
+                fprintf(stderr, "ERROR: whoami: %s unable to convert $ROGOSEED into dungeon number: %s error: %s\n", whoami, env,
+                        strerror(errno));
+            }
+        }
     }
 #ifdef MASTER
     if (wizard) {
-	/*
-	 * wizard's can use $SEED to force a given dungeon number
-	 */
-	env = getenv("SEED");
-	if (env != NULL) {
-	    long ret; /* $SEED as a long */
+        /*
+         * wizard's can use $SEED to force a given dungeon number
+         */
+        env = getenv("SEED");
+        if (env != NULL) {
+            long ret; /* $SEED as a long */
 
-	    /*
-	     * convert $SEED into dungeon number, if possible
-	     */
-	    errno = 0;
-	    ret = strtol(env, NULL, 0);
-	    if (errno == 0) {
-		dnum = (unsigned int)ret;
-	    } else {
-		fprintf(stderr, "ERROR: as wizard, unable to convert $SEED into dungeon number: %s error: %s\n", env,
-			strerror(errno));
-	    }
-	}
+            /*
+             * convert $SEED into dungeon number, if possible
+             */
+            errno = 0;
+            ret = strtol(env, NULL, 0);
+            if (errno == 0) {
+                dnum = (unsigned int)ret;
+            } else {
+                fprintf(stderr, "ERROR: as wizard, unable to convert $SEED into dungeon number: %s error: %s\n", env,
+                        strerror(errno));
+            }
+        }
     }
 #endif
 
@@ -226,153 +226,153 @@ main(int argc, char **argv)
      * parse args
      */
     while ((i = getopt(argc, argv, ":Srs:dVh")) != -1) {
-	switch (i) {
-	case 'S': /* -S ==> terminating signal will quit the game */
-	    signal_quit = true;
-	    break;
+        switch (i) {
+        case 'S': /* -S ==> terminating signal will quit the game */
+            signal_quit = true;
+            break;
 
-	case 'r': /* -r ==>  option ignored */
-	    break;
+        case 'r': /* -r ==>  option ignored */
+            break;
 
-	case 's': /* -s score_file ==> list of scores from score_file */
-	    if (optarg != NULL && (strcmp(optarg, "--") != 0)) {
-		/*
-		 * By overriding score_path below, the subsequent call to open_score() will read that score file path.
-		 * Then when we "-s ==> check for print-score option", the call to score(0, -1, 0) will cause us
-		 * to print the scores from that particular score file path.
-		 */
-		len = strlen(optarg);
-		if (len > MAXSTR) {
-		    fprintf(stderr, "ERROR: score path length: %d > MAXSTR: %d\n", len, MAXSTR);
-		    exit(4); /*ooo*/
-		}
-		strncpy(score_path, optarg, len + 1);
-		score_path[len] = '\0'; /* paranoia */
-	    }
+        case 's': /* -s score_file ==> list of scores from score_file */
+            if (optarg != NULL && (strcmp(optarg, "--") != 0)) {
+                /*
+                 * By overriding score_path below, the subsequent call to open_score() will read that score file path.
+                 * Then when we "-s ==> check for print-score option", the call to score(0, -1, 0) will cause us
+                 * to print the scores from that particular score file path.
+                 */
+                len = strlen(optarg);
+                if (len > MAXSTR) {
+                    fprintf(stderr, "ERROR: score path length: %d > MAXSTR: %d\n", len, MAXSTR);
+                    exit(4); /*ooo*/
+                }
+                strncpy(score_path, optarg, len + 1);
+                score_path[len] = '\0'; /* paranoia */
+            }
 
-	    /*
-	     * print score file and exit
-	     */
-	    noscore = true;
-	    open_score();
-	    score(0, -1, 0);
-	    exit(0); /*ooo*/
-	    break;
+            /*
+             * print score file and exit
+             */
+            noscore = true;
+            open_score();
+            score(0, -1, 0);
+            exit(0); /*ooo*/
+            break;
 
-	case 'd': /* -d ==> die immediately by bat (or random monster if wizard mode) */
-	    /*
-	     * throw away some rnd()s to break patterns
-	     */
-	    {
-		unsigned int rnum = rnd(100) + 1;
-		while (--rnum > 0) {
-		    rnd(100);
-		}
-	    }
+        case 'd': /* -d ==> die immediately by bat (or random monster if wizard mode) */
+            /*
+             * throw away some rnd()s to break patterns
+             */
+            {
+                unsigned int rnum = rnd(100) + 1;
+                while (--rnum > 0) {
+                    rnd(100);
+                }
+            }
 
-	    /*
-	     * set the level
-	     */
-	    if (wizard) {
-		level = rnd(30) + 1;
-	    } else {
-		level = 1;
-	    }
+            /*
+             * set the level
+             */
+            if (wizard) {
+                level = rnd(30) + 1;
+            } else {
+                level = 1;
+            }
 
-	    /*
-	     * set the purse size
-	     */
-	    purse = GOLDCALC;
+            /*
+             * set the purse size
+             */
+            purse = GOLDCALC;
 
-	    /*
-	     * setup the screen
-	     */
-	    initscr();
-	    getltchars();
+            /*
+             * setup the screen
+             */
+            initscr();
+            getltchars();
 
-	    /*
-	     * die due to a monster
-	     */
-	    if (wizard) {
-		death(death_monst());
-	    } else {
-		death('B');
-	    }
-	    exit(0); /*ooo*/
-	    break;
+            /*
+             * die due to a monster
+             */
+            if (wizard) {
+                death(death_monst());
+            } else {
+                death('B');
+            }
+            exit(0); /*ooo*/
+            break;
 
-	case 'V': /* -V ==> print the rogue version, release date, and then exit */
-	    /* Due to atexit(), a newline will be printed, so we don't print a newline now */
-	    printf("%s %s", version, release);
-	    fflush(stdout);
-	    exit(2); /*ooo*/
+        case 'V': /* -V ==> print the rogue version, release date, and then exit */
+            /* Due to atexit(), a newline will be printed, so we don't print a newline now */
+            printf("%s %s", version, release);
+            fflush(stdout);
+            exit(2); /*ooo*/
 
-	case 'h': /* -h ==> print usage message and exit */
-	    /* Due to atexit(), a newline will be printed, so we don't print a newline now */
-	    fflush(stdout);
-	    fprintf(stderr, usage, program, score_path, file_name, version, release);
-	    fflush(stderr);
-	    exit(2); /*ooo*/
+        case 'h': /* -h ==> print usage message and exit */
+            /* Due to atexit(), a newline will be printed, so we don't print a newline now */
+            fflush(stdout);
+            fprintf(stderr, usage, program, score_path, file_name, version, release);
+            fflush(stderr);
+            exit(2); /*ooo*/
 
-	case ':':
-	    /*
-	     * case: -s without an argument
-	     */
-	    if (optopt == 's') {
-		/*
-		 * print score file and exit
-		 */
-		noscore = true;
-		open_score();
-		score(0, -1, 0);
-		exit(0); /*ooo*/
-	    }
+        case ':':
+            /*
+             * case: -s without an argument
+             */
+            if (optopt == 's') {
+                /*
+                 * print score file and exit
+                 */
+                noscore = true;
+                open_score();
+                score(0, -1, 0);
+                exit(0); /*ooo*/
+            }
 
-	    /*
-	     * otherwise report missing argument
-	     */
-	    fflush(stdout);
-	    (void)fprintf(stderr, "%s: ERROR: requires an argument -- %c\n", program, optopt);
-	    (void)fprintf(stderr, usage, program, score_path, file_name, version, release);
-	    fflush(stderr);
-	    exit(3); /* ooo */
-	    /*NOTREACHED*/
-	    break;
+            /*
+             * otherwise report missing argument
+             */
+            fflush(stdout);
+            (void)fprintf(stderr, "%s: ERROR: requires an argument -- %c\n", program, optopt);
+            (void)fprintf(stderr, usage, program, score_path, file_name, version, release);
+            fflush(stderr);
+            exit(3); /* ooo */
+            /*NOTREACHED*/
+            break;
 
-	case '?':
-	    /*
-	     * case: -s without an argument
-	     */
-	    if (optopt == 's') {
-		/*
-		 * print score file and exit
-		 */
-		noscore = true;
-		open_score();
-		score(0, -1, 0);
-		exit(0); /*ooo*/
-	    }
+        case '?':
+            /*
+             * case: -s without an argument
+             */
+            if (optopt == 's') {
+                /*
+                 * print score file and exit
+                 */
+                noscore = true;
+                open_score();
+                score(0, -1, 0);
+                exit(0); /*ooo*/
+            }
 
-	    /*
-	     * otherwise report illegal argument
-	     */
-	    fflush(stdout);
-	    (void)fprintf(stderr, "%s: ERROR: illegal option -- %c\n", program, optopt);
-	    (void)fprintf(stderr, usage, program, score_path, file_name, version, release);
-	    fflush(stderr);
-	    exit(3); /* ooo */
-	    /*NOTREACHED*/
-	    break;
+            /*
+             * otherwise report illegal argument
+             */
+            fflush(stdout);
+            (void)fprintf(stderr, "%s: ERROR: illegal option -- %c\n", program, optopt);
+            (void)fprintf(stderr, usage, program, score_path, file_name, version, release);
+            fflush(stderr);
+            exit(3); /* ooo */
+            /*NOTREACHED*/
+            break;
 
-	default:
-	    fflush(stdout);
-	    (void)fprintf(stderr, "%s: ERROR: invalid -flag\n", program);
-	    (void)fprintf(stderr, usage, program, score_path, file_name, version, release);
-	    fflush(stderr);
-	    exit(3); /* ooo */
-	    /*NOTREACHED*/
-	    break;
-	}
+        default:
+            fflush(stdout);
+            (void)fprintf(stderr, "%s: ERROR: invalid -flag\n", program);
+            (void)fprintf(stderr, usage, program, score_path, file_name, version, release);
+            fflush(stderr);
+            exit(3); /* ooo */
+            /*NOTREACHED*/
+            break;
+        }
     }
     /* skip over command line options */
     argv += optind;
@@ -400,10 +400,10 @@ main(int argc, char **argv)
      * use any remaining command line option as the save_file to restore from
      */
     if (argc > 0) {
-	/* if restore works, it will never return */
-	if (!restore(argv[0])) {
-	    my_exit(5); /*ooo*/
-	}
+        /* if restore works, it will never return */
+        if (!restore(argv[0])) {
+            my_exit(5); /*ooo*/
+        }
     }
 
     /*
@@ -411,9 +411,9 @@ main(int argc, char **argv)
      */
 #ifdef MASTER
     if (wizard) {
-	printf("Hello %s, welcome to dungeon #%u", whoami, dnum);
+        printf("Hello %s, welcome to dungeon #%u", whoami, dnum);
     } else {
-	printf("Hello %s, just a moment while I dig the dungeon #%u...", whoami, dnum);
+        printf("Hello %s, just a moment while I dig the dungeon #%u...", whoami, dnum);
     }
 #else
     printf("Hello %s, just a moment while I dig the dungeon #%u...", whoami, dnum);
@@ -447,16 +447,16 @@ main(int argc, char **argv)
     FILE *pidfp;
 
     if (getenv("GETROGUEPID") != NULL) {
-	pid = md_getpid();
-	memset(pidfilename, '\0', sizeof(pidfilename));
-	snprintf(pidfilename, SHORTSTR, "roguepid.%d", pid);
-	if ((pidfp = fopen(pidfilename, "w")) == NULL) {
-	    fflush(stdout);
-	    fprintf(stderr, "Can't open '%s'.\n", pidfilename);
-	    fflush(stderr);
-	    exit(6); /*ooo*/
-	}
-	fclose(pidfp);
+        pid = md_getpid();
+        memset(pidfilename, '\0', sizeof(pidfilename));
+        snprintf(pidfilename, SHORTSTR, "roguepid.%d", pid);
+        if ((pidfp = fopen(pidfilename, "w")) == NULL) {
+            fflush(stdout);
+            fprintf(stderr, "Can't open '%s'.\n", pidfilename);
+            fflush(stderr);
+            exit(6); /*ooo*/
+        }
+        fclose(pidfp);
     }
 
     /*
@@ -471,12 +471,12 @@ main(int argc, char **argv)
      * We output carriage return before newline in case we are in cooked mode.
      */
     if (LINES < NUMLINES || COLS < NUMCOLS) {
-	endwin_and_ncurses_cleanup();
-	fflush(stdout);
-	fprintf(stderr, "\r\nSorry, the current screen only has %d lines and %d columns.\r\n", LINES, COLS);
-	fprintf(stderr, "The screen must have at least %d lines and %d columns.\r\n", NUMLINES, NUMCOLS);
-	fflush(stderr);
-	my_exit(7); /*ooo*/
+        endwin_and_ncurses_cleanup();
+        fflush(stdout);
+        fprintf(stderr, "\r\nSorry, the current screen only has %d lines and %d columns.\r\n", LINES, COLS);
+        fprintf(stderr, "The screen must have at least %d lines and %d columns.\r\n", NUMLINES, NUMCOLS);
+        fflush(stderr);
+        my_exit(7); /*ooo*/
     }
 
     /*
@@ -502,7 +502,7 @@ main(int argc, char **argv)
     idlok(hw, true);
 #ifdef MASTER
     if (wizard) {
-	noscore = true;
+        noscore = true;
     }
 #endif
 
