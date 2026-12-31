@@ -62,6 +62,9 @@ do_zap(void)
     int monster, oldch;
     THING bolt;
 
+    /* zeroize bolt */
+    memset((void *)&bolt, 0, sizeof(bolt));
+
     if ((obj = get_item("zap with", STICK)) == NULL) {
         return;
     }
@@ -317,8 +320,9 @@ fire_bolt(const coord *start, coord *dir, const char *name)
     coord spotpos[BOLT_LENGTH];
     THING bolt;
 
-    /* zeroize bolt */
+    /* zeroize */
     memset((void *)&bolt, 0, sizeof(bolt));
+    memset((void *)&spotpos, 0, sizeof(spotpos));
 
     bolt.o_type = WEAPON;
     bolt.o_which = FLAME;
