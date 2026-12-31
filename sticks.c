@@ -317,6 +317,9 @@ fire_bolt(const coord *start, coord *dir, const char *name)
     coord spotpos[BOLT_LENGTH];
     THING bolt;
 
+    /* zeroize bolt */
+    memset((void *)&bolt, 0, sizeof(bolt));
+
     bolt.o_type = WEAPON;
     bolt.o_which = FLAME;
     strlcpy(bolt.o_hurldmg, "6x6", sizeof(bolt.o_hurldmg) - 1);
