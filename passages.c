@@ -126,6 +126,36 @@ do_passages(void)
 }
 
 /*
+ * edge_pass:
+ *     Check if the only passage(s) are on the edges
+ *     rp->r_pos.x OR rp->r_pos.x + rp->r_max.x - 1
+ *
+ * Returns:
+ *      true ==> passage(s) only in the edge position(s)
+ *      false ==> there exists at least one passage between the edges
+ */
+static int
+edge_pass(const struct room *rp)
+{
+    int y;
+    int x;
+    int left;
+    int right;
+
+    y = rp->r_pos.y + rp->r_max.y - 1;
+    left = rp->r_pos.x;
+    right = rp->r_pos.x + rp->r_max.x - 1;
+
+    for (x = left + 1; x <= right - 1; x++) {
+        if ((flat(y, x) & F_PASS)) { /* found a passage between edges? */
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/*
  * conn:
  *      Draw a corridor from a room in a certain direction.
  */
@@ -171,10 +201,20 @@ conn(int r1, int r2)
         epos.x = rpt->r_pos.x; /* end of move */
         epos.y = rpt->r_pos.y;
         if (!(rpf->r_flags & ISGONE)) { /* if not gone pick door pos */
-            do {
+            spos.y = rpf->r_pos.y + rpf->r_max.y - 1;
+            if ((rpf->r_flags & ISMAZE)) { /* maze? */
+                if (edge_pass(rpf)) {      /* passage only on the edges? */
+                    do {                   /* choose an edge passage at random */
+                        spos.x = rnd(2) ? rpf->r_pos.x : rpf->r_pos.x + rpf->r_max.x - 1;
+                    } while (!(flat(spos.y, spos.x) & F_PASS));
+                } else {
+                    do { /* choose a non-edge passage at random */
+                        spos.x = rpf->r_pos.x + rnd(rpf->r_max.x - 2) + 1;
+                    } while (!(flat(spos.y, spos.x) & F_PASS));
+                }
+            } else { /* non-maze room */
                 spos.x = rpf->r_pos.x + rnd(rpf->r_max.x - 2) + 1;
-                spos.y = rpf->r_pos.y + rpf->r_max.y - 1;
-            } while ((rpf->r_flags & ISMAZE) && !(flat(spos.y, spos.x) & F_PASS));
+            }
         }
         if (!(rpt->r_flags & ISGONE)) {
             do {
