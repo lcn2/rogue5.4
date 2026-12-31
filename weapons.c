@@ -20,8 +20,6 @@
 #include "extern.h"
 #include "rogue.h"
 
-#define NO_WEAPON -1
-
 #define NUMBUF_LEN 16
 
 // clang-format off
