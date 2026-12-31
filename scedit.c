@@ -312,7 +312,6 @@ add_score(void)
         if (new.sc_flags < '0' || new.sc_flags > '3') {
             printf("\nInvalid reason: must be a number: 0 thru 3\n\n");
             fflush(stdout);
-            ungetc(new.sc_flags, stdin);
             continue;
         }
 
