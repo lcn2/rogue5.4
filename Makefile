@@ -31,6 +31,8 @@
 #
 # Share and enjoy!  :-)
 
+.DELETE_ON_ERROR:
+
 
 #############
 # utilities #
@@ -440,7 +442,7 @@ clang-format: .clang-format ${C_SRC} ${H_SRC}
 #       isn't a clang front end (be SURE this is the case, and that due to the order you installed clang and gcc,
 #       or due to your $PATH value that gcc isn't just an arg converting front end for clang!).  Then try:
 #
-#               make all CC='/path/to/gcc' CCWARN='-Wall -pedantic -Werror' COPT='-O0' DEBUG='-g2'
+#               make all CC='/path/to/gcc' CCWARN='-Wall -pedantic -Werror' COPT='-O0' DEBUG='-ggdb3'
 #
 #       So where does all these comments leave us?
 #
@@ -679,13 +681,20 @@ rogue.html: rogue.html.in
 
 rogue.doc: rogue.me rogue.doc.in
 	${RM} -f $@
-	@-if test "x${GROFF}" != "x" -a "x${SED}" != "x" ; then \
+	@if test -n "${GROFF}" -a -n "${SED}" && \
+	      command -v "${GROFF}" >/dev/null 2>&1 && \
+	      command -v "${SED}" >/dev/null 2>&1 ; then \
 	    echo "${GROFF} -P-c -t -me -Tascii rogue.me | LC_ALL=C ${SED} -e 's/.\x08//g' > $@" ; \
+	    set -o pipefail ; \
 	    ${GROFF} -P-c -t -me -Tascii rogue.me | LC_ALL=C ${SED} -e 's/.\x08//g' > $@ ; \
-	elif test "x${NROFF}" != "x" -a "x${TBL}" != "x" -a "x${COLCRT}" != "x" ; then \
-	    echo "${TBL} rogue.me | ${NROFF} -me | colcrt - > $@" ; \
-	    ${TBL} rogue.me | ${NROFF} -me | colcrt - > $@ ; \
-        else \
+	elif test -n "${NROFF}" -a -n "${TBL}" -a -n "${COLCRT}" && \
+	       command -v "${NROFF}" >/dev/null 2>&1 && \
+	       command -v "${TBL}" >/dev/null 2>&1 && \
+	       command -v "${COLCRT}" >/dev/null 2>&1 ; then \
+	    echo "${TBL} rogue.me | ${NROFF} -me | ${COLCRT} - > $@" ; \
+	    set -o pipefail ; \
+	    ${TBL} rogue.me | ${NROFF} -me | ${COLCRT} - > $@ ; \
+	else \
 	    echo "LC_ALL=C ${SED} -e 's;${AT}PROGRAM${AT};rogue;' \
 			      -e 's;${AT}LOCKFILE${AT};${ROGUEDIR}/${LOCKFILE_BASENAME};' \
 			      -e 's;${AT}SAVEFILE${AT};${ROGUEDIR}/${SAVEFILE_BASENAME};' \
@@ -700,13 +709,19 @@ rogue.doc: rogue.me rogue.doc.in
 
 rogue.cat: rogue.6 rogue.cat.in
 	${RM} -f $@
-	@-if test "x${GROFF}" != "x" -a "x${SED}" != "x" ; then \
+	@if test -n "${GROFF}" -a -n "${SED}" && \
+	      command -v "${GROFF}" >/dev/null 2>&1 && \
+	      command -v "${SED}" >/dev/null 2>&1 ; then \
 	    echo "${GROFF} -Tascii -man rogue.6 | LC_ALL=C ${SED} -e 's/.\x08//g' > $@" ; \
+	    set -o pipefail ; \
 	    ${GROFF} -Tascii -man rogue.6 | LC_ALL=C ${SED} -e 's/.\x08//g' > $@ ; \
-	elif test "x${NROFF}" != "x" -a "x${TBL}" != "x" -a "x${COLCRT}" != "x" ; then \
+	elif test -n "${NROFF}" -a -n "${COLCRT}" && \
+	       command -v "${NROFF}" >/dev/null 2>&1 && \
+	       command -v "${COLCRT}" >/dev/null 2>&1 ; then \
 	    echo "${NROFF} -man rogue.6 | ${COLCRT} - > $@" ; \
+	    set -o pipefail ; \
 	    ${NROFF} -man rogue.6 | ${COLCRT} - > $@ ; \
-        else \
+	else \
 	    echo "LC_ALL=C ${SED} -e 's;${AT}PROGRAM${AT};rogue;' \
 			      -e 's;${AT}LOCKFILE${AT};${ROGUEDIR}/${LOCKFILE_BASENAME};' \
 			      -e 's;${AT}SAVEFILE${AT};${ROGUEDIR}/${SAVEFILE_BASENAME};' \
@@ -1195,11 +1210,15 @@ scedit.o: extern.h
 scedit.o: modern_curses.h
 scedit.o: scedit.c
 scedit.o: score.h
+scmisc.o: extern.h
 scmisc.o: have_strlcat.h
 scmisc.o: have_strlcpy.h
+scmisc.o: modern_curses.h
 scmisc.o: scmisc.c
 scmisc.o: score.h
 scmisc.o: strl.h
+score.o: extern.h
+score.o: modern_curses.h
 scrolls.o: config.h
 scrolls.o: extern.h
 scrolls.o: modern_curses.h
