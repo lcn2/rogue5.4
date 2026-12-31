@@ -392,5 +392,5 @@ do_pot(int type, int knowit)
     } else {
         lengthen(pp->pa_daemon, t);
     }
-    msg(choose_str(pp->pa_high, pp->pa_straight));
+    msg("%s", choose_str(pp->pa_high, pp->pa_straight));
 }
