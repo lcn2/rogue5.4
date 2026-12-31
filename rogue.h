@@ -258,6 +258,7 @@
 /*
  * Weapon types
  */
+#  define NO_WEAPON (-1)
 #  define MACE 0
 #  define SWORD 1
 #  define BOW 2
