@@ -36,12 +36,12 @@ char *s_vowelstr(char *str);
 static char printbuf[MAXLINE + PAD]; /* buffer for sprintfs */
 
 // clang-format off
-static MONST    monsters[] = {
+static MONST    monsters[26] = {
         { "aquator" }, { "bat" }, { "centaur" }, { "dragon" }, { "emu" },
         { "venus flytrap" }, { "griffin" }, { "hobgoblin" }, { "ice monster" },
-        { "jabberwock" }, { "kobold" }, { "leprechaun" }, { "medusa" },
-        { "nymph" }, { "orc" }, { "phantom" }, { "quasit" }, { "rattlesnake" },
-        { "snake" }, { "troll" }, { "ur-vile" }, { "vampire" }, { "wraith" },
+        { "jabberwock" }, { "kestrel" }, { "leprechaun" }, { "medusa" },
+        { "nymph" }, { "orc" }, { "phantom" }, { "quagga" }, { "rattlesnake" },
+        { "snake" }, { "troll" }, { "black unicorn" }, { "vampire" }, { "wraith" },
         { "xeroc" }, { "yeti" }, { "zombie" }
 };
 // clang-format on
