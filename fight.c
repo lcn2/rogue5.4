@@ -444,13 +444,19 @@ roll_em(const THING *thatt, THING *thdef, const THING *weap, int hurl)
             }
         }
     }
+
     /*
      * If the creature being attacked is not running (asleep or held)
      * then the attacker gets a plus four bonus to hit.
+     *
+     * ISRUN cannot be used for player because its clear when player is
+     * awake, such as at the start of the game and after becoming hungry.
+     * Player is only helpless when no_command is counting down.
      */
-    if (!on(*thdef, ISRUN)) {
+    if (thdef == &player ? no_command : !on(*thdef, ISRUN)) {
         hplus += 4;
     }
+
     def_arm = def->s_arm;
     if (def == &pstats) {
         if (cur_armor != NULL) {
