@@ -1249,6 +1249,13 @@ md_readchar(WINDOW *win)
 
         count = 0; /* reset input error count     */
 
+#if defined(KEY_RESIZE)
+        if (ch == KEY_RESIZE) {
+            /* resize not supported, discard input and continue */
+            continue;
+        }
+#endif
+
         if (mode == M_TRAIL) {
             if (ch == '^') { /* msys console  : 7,5,6,8: modified*/
                 ch = CTRL(toupper(lastch));
