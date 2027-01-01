@@ -18,7 +18,7 @@
 #include "rogue.h"
 
 /*
- * NOTE: A number of non-main functions were in main.c. However, tools such as findpw and scedit needed them too,
+ * NOTE: A number of non-main functions were in main.c. However, tools such as scedit needed them too,
  *       and those tools have their own main() function.  So we moved them into a new common.c file.
  */
 
