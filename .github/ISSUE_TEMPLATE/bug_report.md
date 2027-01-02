@@ -22,20 +22,8 @@ A clear and concise description of what you expected to happen.
 
 **Desktop (please complete the following information):**
  - OS: [e.g., macOS 27.3.1]
- - rogomatic version: [e.g., 14.3.2 2026-12-29]
+ - rogue version: [e.g., 5.4.5 2027-01-01]
  - C compiler version: [e.g., clang version 21.0.0]
-
- NOTE: To determine your rogomatic version:
-
- ```bash
- rogomatic -V
- ```
-
- NOTE: To determine your C compiler version:
-
- ```bash
- cc --version
- ```
 
 **Additional context**
 Add any other context about the problem here.
